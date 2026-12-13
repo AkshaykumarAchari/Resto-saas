@@ -1,0 +1,24 @@
+{
+  "start": "2026-12-12T18:29:45.211307+05:30",
+  "end": "2026-12-12T18:30:40.910209+05:30",
+  "cwd": ".",
+  "command": [
+    "node",
+    "docs\\evidence\\step-4b-01-r1\\guarded-lane.cjs",
+    "browser-indexed"
+  ],
+  "exit": 1,
+  "firestore": "127.0.0.1:48085",
+  "listenersAfter": [],
+  "counts": {
+    "tests": 1,
+    "pass": 0,
+    "fail": 1,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "log": "docs/evidence/step-4b-01-r1/browser-indexed.log",
+  "logSha256": "c2d7449d4606c4ad0d073f8194e2927120a352420d99313a0ed35e7b6b791365",
+  "inputs": "docs/evidence/step-4b-01-r1/browser-indexed.inputs.sha256",
+  "inputsSha256": "aef5749a6cadfea58e9db18289651eba3642f5cf02f9d6eeba3b66f71e2db3ed"
+}

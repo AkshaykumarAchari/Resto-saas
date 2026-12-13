@@ -1,0 +1,496 @@
+--- a/backend/ordering.js
++++ b/backend/ordering.js
+@@ -103,7 +103,6 @@
+       const fresh = await security.revalidate(tx, actor, state.session, state.table);
+       requireCapability(fresh, 'order.create');
+       await resources.serviceScope(fresh, { ...state.session, _id: input.sessionId }, ref => tx.get(ref));
+-      if (![state.session.tableName, state.table.tableName].includes(input.tableNumber)) fail(403, 'FORBIDDEN', 'Access denied');
+       const previous = await tx.get(receipt);
+       if (previous.exists) {
+         const saved = previous.data();
+@@ -118,6 +117,8 @@
+         }
+         return { id: original.id, order, replayed: true };
+       }
++      // Display labels are admission hints for new commands, not durable replay identity.
++      if (![state.session.tableName, state.table.tableName].includes(input.tableNumber)) fail(403, 'FORBIDDEN', 'Access denied');
+       if (checkoutHeld(state.session, now())) fail(409, 'CHECKOUT_IN_PROGRESS', 'Checkout is in progress for this sitting');
+       // New orders also update the sitting revision, serializing admissions on retry.
+       await sessions.requireOrderCapacity(tx, state.doc.id, fresh.restaurantId);
+--- a/backend/payments.js
++++ b/backend/payments.js
+@@ -44,8 +44,9 @@
+ const sittingPaymentId = (tenant, sessionId) => `sitting-${hash([tenant, sessionId])}`;
+ 
+ // The reader must return records from one snapshot. Only the canonical document
+-// and its bounded references can prove a settlement; display labels never do.
+-async function validateCommittedPayment(tenant, sessionId, session, read) {
++// and the complete bounded sitting membership can prove a settlement.
++// Both readers must share a transaction snapshot; display labels never prove identity.
++async function validateCommittedPayment(tenant, sessionId, session, read, readRows) {
+   const id = sittingPaymentId(tenant, sessionId);
+   const payment = await read('payments', id);
+   if (payment === undefined) return { state: 'missing' };
+@@ -61,17 +62,38 @@
+       !validPaymentOrderIds(payment.orderIds)) return inconsistent;
+   const table = await read('tables', session.tableDocId);
+   if (table?.restaurantId !== tenant) return inconsistent;
+-  const orders = await Promise.all(payment.orderIds.map(orderId => read('orders', orderId)));
+-  const valid = orders.every(order => order && orderInSitting(order, tenant, sessionId, session, session.tableDocId) &&
+-    order.paymentId === id && order.financialStatus === 'Paid' &&
+-    (!Object.hasOwn(order, 'status') || ['Paid', 'Completed'].includes(order.status)) &&
+-    (!Object.hasOwn(order, 'paidAt') || order.paidAt === payment.paidAt));
+-  return valid ? { state: 'committed', payment, orders } : inconsistent;
++  const rows = await readRows(tenant, sessionId);
++  if (!Array.isArray(rows) || rows.length > MAX_SITTING_ORDERS) return inconsistent;
++  const paid = new Map();
++  const seen = new Set();
++  for (const { id: orderId, order } of rows) {
++    if (!isIdentifier(orderId) || seen.has(orderId) || !order || !orderInSitting(order, tenant, sessionId, session, session.tableDocId)) return inconsistent;
++    seen.add(orderId);
++    // Settlement never changes valid historical redemption/adjustment rows.
++    // Classify them with the pre-settlement parent fields, without changing storage.
++    if (billRowKind(order, tenant, sessionId, { ...session, paidAt: null, paymentId: null }, session.tableDocId) === 'adjustment') continue;
++    if (order.paymentId !== id || order.financialStatus !== 'Paid' ||
++        (Object.hasOwn(order, 'status') && !['Paid', 'Completed'].includes(order.status)) ||
++        (Object.hasOwn(order, 'paidAt') && order.paidAt !== payment.paidAt)) return inconsistent;
++    paid.set(orderId, order);
++  }
++  if (paid.size !== payment.orderIds.length || !payment.orderIds.every(orderId => paid.has(orderId))) return inconsistent;
++  return { state: 'committed', payment, orders: payment.orderIds.map(orderId => paid.get(orderId)) };
++}
++
++// Same tenant/sitting query and sentinel as the existing settlement admission.
++// At most 121 documents, including historical adjustments; no new index or schema.
++async function readSittingPaymentRows(db, read, tenant, sessionId) {
++  const query = db.collection('orders').where('restaurantId', '==', tenant)
++    .where('sessionId', '==', sessionId).limit(MAX_SITTING_ORDERS + 1);
++  return (await read(query)).docs.map(doc => ({ id: doc.id, order: doc.data() }));
+ }
+ 
+ function committedPaymentInTransaction(db, tx, tenant, sessionId, session) {
+-  return validateCommittedPayment(tenant, sessionId, session, async (collection, id) =>
+-    (await tx.get(db.collection(collection).doc(id))).data());
++  const read = ref => tx.get(ref);
++  return validateCommittedPayment(tenant, sessionId, session,
++    async (collection, id) => (await read(db.collection(collection).doc(id))).data(),
++    (tenant, sid) => readSittingPaymentRows(db, read, tenant, sid));
+ }
+ 
+ function matchesCommittedResult(cached, payment) {
+@@ -99,12 +121,12 @@
+ }
+ 
+ // A queued recipient can observe a later snapshot than the publishing worker.
+-async function currentPaymentNotice(tenant, id, existing, read) {
++async function currentPaymentNotice(tenant, id, existing, read, readRows) {
+   const payment = await read('payments', id);
+   const sid = payment?.sessionId;
+   if (!isIdentifier(sid) || sittingPaymentId(tenant, sid) !== id) return null;
+   const session = await read('tableSessions', sid);
+-  const proof = await validateCommittedPayment(tenant, sid, session, (name, key) => name === 'payments' ? payment : read(name, key));
++  const proof = await validateCommittedPayment(tenant, sid, session, (name, key) => name === 'payments' ? payment : read(name, key), readRows);
+   if (proof.state !== 'committed') return null;
+   const { notice } = paymentPublication(proof, session);
+   return !existing.deletedAt && samePaymentNotice(existing, notice) ? { ...notice, read: existing.read === true, id } : null;
+@@ -453,4 +475,4 @@
+   return { settle, recover, recoverGuest, review, checkout, guestUpi, dispatch, drain };
+ }
+ 
+-module.exports = { createPayments, ownedBillingConfig, settlementHold, validateCommittedPayment, committedPaymentInTransaction, validPaymentOrderIds, currentPaymentNotice };
++module.exports = { createPayments, ownedBillingConfig, settlementHold, validateCommittedPayment, committedPaymentInTransaction, validPaymentOrderIds, currentPaymentNotice, readSittingPaymentRows };
+--- a/backend/security-policy.js
++++ b/backend/security-policy.js
+@@ -406,10 +406,9 @@
+     if (body.sessionId !== undefined && path !== '/api/payments/:restaurantId') await resources.activeSession(body.sessionId, p);
+     if (path === '/api/orders' && method === 'POST') {
+       const session = await resources.activeSession(body.sessionId, p);
+-      const table = await resources.owned('tables', session.tableDocId, p);
+-      if (![session.tableName, table.tableName].includes(body.tableNumber)) fail(403, 'FORBIDDEN', 'Access denied');
+-      // Existing sitting labels are historical snapshots; identity is the table ID.
+-      req.body.tableNumber = session.tableName;
++      await resources.owned('tables', session.tableDocId, p);
++      // The ordering transaction checks the display label only for a NEW command.
++      // Keep the submitted hint intact; exact recovery uses stable physical identity.
+       if (Number(body.pointsRedeemed || 0) !== 0 || Number(body.discountApplied || 0) !== 0) fail(403, 'FEATURE_DISABLED', 'Loyalty and promotion redemption are unavailable');
+       if (!Array.isArray(body.items) || !body.items.length) fail(400, 'INVALID_INPUT', 'An order requires items');
+       for (const item of body.items) {
+--- a/backend/security-realtime.js
++++ b/backend/security-realtime.js
+@@ -3,7 +3,7 @@
+ // Transport boundary only. Business handlers and HTTP share identity, resource
+ // ownership and projections; no socket-specific credential or settlement model.
+ const { billRowKind } = require('./order-history');
+-const { committedPaymentInTransaction, validPaymentOrderIds, currentPaymentNotice } = require('./payments');
++const { committedPaymentInTransaction, validPaymentOrderIds, currentPaymentNotice, readSittingPaymentRows } = require('./payments');
+ const { publishableOrder } = require('./ordering');
+ const { fail, identifier, requireCapability, SecurityError } = require('./security');
+ const { createResourcePolicy, projectOrder, pick } = require('./security-policy');
+@@ -202,7 +202,7 @@
+       const notice = await resources.owned('notifications', value.id, p, read);
+       if (notice.deletedAt) return null;
+       if (notice.type === 'cash_payment' || value.id.startsWith('sitting-')) {
+-        const payload = await currentPaymentNotice(tenant, value.id, notice, dataReader(read));
++        const payload = await currentPaymentNotice(tenant, value.id, notice, dataReader(read), (tenant, sid) => readSittingPaymentRows(db, read, tenant, sid));
+         return payload ? { payload } : null;
+       }
+       if (notice.type === 'new_order' || value.id.startsWith('order-')) {
+--- a/backend/test/baseline.test.cjs
++++ b/backend/test/baseline.test.cjs
+@@ -159,6 +159,9 @@
+     return validateCommittedPayment('r', 's', parent, (collection, key) => {
+       reads.push([collection, key]);
+       return (changes[collection] ?? records[collection])[key];
++    }, (tenant, sid) => {
++      reads.push(['sittingOrders', tenant, sid]);
++      return Object.entries(changes.orders ?? records.orders).filter(([, order]) => order.restaurantId === tenant && order.sessionId === sid).slice(0, 121).map(([id, order]) => ({ id, order }));
+     });
+   };
+   assert.deepEqual(await check(), { state: 'committed', payment, orders: [order] });
+@@ -185,7 +188,10 @@
+     orders: Object.fromEntries(ids.map(key => [key, complete])) });
+   assert.equal(maximum.state, 'committed');
+   assert.equal(maximum.orders.length, 120);
+-  assert.equal(reads.length, 122);
++  assert.deepEqual(reads, [['payments', id], ['tables', 't'], ['sittingOrders', 'r', 's']]);
++  assert.equal((await check({ payments: { [id]: { ...payment, orderIds: ids } }, orders: { ...Object.fromEntries(ids.map(key => [key, complete])), extra: complete } })).state, 'inconsistent');
++  assert.equal((await check({ orders: { order, omitted: order } })).state, 'inconsistent');
++  assert.equal((await check({ orders: { order, unpaid: { ...order, financialStatus: 'Unpaid' } } })).state, 'inconsistent');
+ });
+ 
+ test('guest receipt recovery uses only reads for both valid and contradictory evidence', async () => {
+@@ -197,10 +203,14 @@
+     amount: 16, amountMinor: 1600, paymentId, paidAt, orderIds: ['o'] };
+   const rows = { 'tableSessions/s': sitting, ['payments/' + paymentId]: payment, 'tables/t': { restaurantId: 'r' },
+     'orders/o': { restaurantId: 'r', sessionId: 's', status: 'Paid', financialStatus: 'Paid', paymentId, paidAt } };
+-  const db = { collection: name => ({ doc: id => name + '/' + id }),
++  function query(name, filters = [], max = Infinity) {
++    return { doc: id => name + '/' + id, where: (field, op, value) => { assert.equal(op, '=='); return query(name, [...filters, [field, value]], max); },
++      limit: n => query(name, filters, n), docs: () => Object.entries(rows).filter(([key, row]) => key.startsWith(name + '/') && filters.every(([field, value]) => row[field] === value)).slice(0, max).map(([key, row]) => ({ id: key.slice(name.length + 1), data: () => row })) };
++  }
++  const db = { collection: name => query(name),
+     runTransaction: (fn, options) => {
+       assert.deepEqual(options, { readOnly: true });
+-      return fn({ get: key => ({ data: () => rows[key] }) });
++      return fn({ get: key => typeof key === 'string' ? { data: () => rows[key] } : { docs: key.docs() } });
+     } };
+   const guest = { restaurantId: 'r', tableDocId: 't', tableSessionStatus: 'closed', capabilities: ['bill.read'] };
+   const security = { revalidateGuestReceipt: (_tx, actor, sid) => {
+--- a/backend/test/deferred-integrity.test.cjs
++++ b/backend/test/deferred-integrity.test.cjs
+@@ -59,7 +59,7 @@
+       const writes = [];
+       const read = async ref => {
+         assert.equal(writes.length, 0, 'Firestore requires reads before writes');
+-        return snapshot(ref);
++        return typeof ref.get === 'function' && !ref.key ? ref.get() : snapshot(ref);
+       };
+       const tx = {
+         get: read,
+@@ -106,7 +106,8 @@
+ };
+ const clock = Date.parse('2026-01-01T00:00:00Z');
+ const timestamp = new Date(clock).toISOString();
+-function orderFixture() {
++function orderFixture(principal = actor) {
++  let authorized = true;
+   const session = {
+     restaurantId: 'r',
+     tableDocId: 't',
+@@ -147,25 +148,24 @@
+         tableDoc: {
+           id: 't'
+         },
+-        table: {
+-          tableName: 'Current'
+-        },
++        table: (await tx.get(m.db.collection('tables').doc('t'))).data(),
+         session: (await tx.get(m.db.collection('tableSessions').doc('s'))).data()
+       }),
+       requireOrderCapacity: async () => {}
+     },
+     security: {
+-      revalidate: async () => actor
++      revalidate: async () => principal
+     },
+     resources: {
+-      serviceScope: async () => {}
++      serviceScope: async () => { if (!authorized) require('../security').fail(403, 'FORBIDDEN', 'Access denied'); }
+     },
+     now: () => clock
+   });
+   return {
+     ...m,
+     ordering,
+-    body
++    body,
++    revoke: () => { authorized = false; }
+   };
+ }
+ function paymentFixture() {
+@@ -224,6 +224,8 @@
+     advance: () => time += 120000,
+     payments: createPayments({
+       db: m.db,
++      security: { revalidateGuestReceipt: async (_tx, p) => p, revalidate: async (_tx, p) => p },
++      resources: { owned: async (name, key) => m.get(name + '/' + key), serviceScope: async () => {} },
+       now: () => time
+     })
+   };
+@@ -642,3 +644,68 @@
+   });
+   assert.equal(await f.ordering.dispatch(original.id, () => assert.fail('contradictory sale published')), false);
+ });
++
++// V3: combine lifecycle transitions, not just isolated commands.
++test('staff replay survives two table renames without authorizing a new stale-label command', async () => {
++  const staff = { kind: 'staff', userId: 'waiter', restaurantId: 'r', capabilities: ['order.create'] };
++  const f = orderFixture(staff);
++  f.set('tableSessions/s', { ...f.get('tableSessions/s'), tableName: 'A' });
++  f.set('tables/t', { ...f.get('tables/t'), tableName: 'B' });
++  const intent = { ...f.body, tableNumber: 'B' };
++  const original = await f.ordering.create(intent, staff);
++  f.set('tables/t', { ...f.get('tables/t'), tableName: 'C' });
++  const recovered = await f.ordering.create(intent, staff);
++  assert.equal(recovered.id, original.id);
++  assert.equal(recovered.replayed, true);
++  assert.equal(f.get('orders/' + original.id).subtotalMinor, 1000);
++  assert.equal(f.get('tableSessions/s').revision, 1);
++  await assert.rejects(f.ordering.create({ ...intent, commandId: 'new' }, staff), { status: 403 });
++  await assert.rejects(f.ordering.create({ ...intent, items: [{ id: 'tea', quantity: 2 }] }, staff), { code: 'COMMAND_CONFLICT' });
++  f.revoke();
++  await assert.rejects(f.ordering.create(intent, staff), { status: 403 });
++  assert.equal(f.get('tableSessions/s').revision, 1);
++});
++
++const receiptGuest = { kind: 'guest', userId: 'guest', restaurantId: 'r', tableDocId: 't', tableSessionStatus: 'closed', capabilities: ['bill.read'] };
++function secondPaidOrder(f, complete = true) {
++  f.set('orders/o2', { ...f.get('orders/o'), orderNumber: 'Ord-2' });
++  const header = f.get('payments/' + f.id);
++  const result = { ...f.result, orderIds: ['o', 'o2'] };
++  if (complete) f.set('payments/' + f.id, { ...header, orderIds: result.orderIds });
++  f.set('paymentOutbox/' + f.id, { ...f.get('paymentOutbox/' + f.id), result });
++  const cashier = { kind: 'staff', restaurantId: 'r', userId: 'cashier', capabilities: ['payment.settle'] };
++  f.set('paymentCommands/' + hash(['r', 'cashier', 'settle']), { restaurantId: 'r', actorId: 'cashier', scope: { restaurantId: 'r', tableDocId: 't' }, result, fingerprint: hash([['o', 'o2'], 'UPI', 1600]) });
++  return cashier;
++}
++test('two-order full bill agrees across guest, cashier and deferred notification', async () => {
++  const f = paymentFixture(), cashier = secondPaidOrder(f);
++  f.set('orders/adjustment', { restaurantId: 'r', sessionId: 's', tableDocId: 't', status: 'Redeemed', totalAmount: 0, items: [], discountApplied: 4, pointsRedeemed: 8, consumed: false });
++  f.set('orders/foreign', { restaurantId: 'foreign', sessionId: 's', paymentId: f.id, financialStatus: 'Paid' });
++  assert.deepEqual(await f.payments.recoverGuest(receiptGuest, 's'), { ok: true, receipt: { paidAt: timestamp } });
++  assert.deepEqual((await f.payments.recover(cashier, 'settle')).orderIds, ['o', 'o2']);
++  const events = []; await f.payments.dispatch(f.id, result => events.push(result));
++  assert.equal(events.length, 1); assert.deepEqual(events[0].orderIds, ['o', 'o2']);
++});
++test('truncated historical full-bill header never affirms payment', async () => {
++  const f = paymentFixture(), cashier = secondPaidOrder(f, false);
++  const before = ['orders/o', 'orders/o2', 'payments/' + f.id].map(key => [key, f.get(key)]);
++  assert.deepEqual(await f.payments.recoverGuest(receiptGuest, 's'), { ok: true, receipt: null });
++  await assert.rejects(f.payments.recover(cashier, 'settle'), { code: 'PAYMENT_RECONCILIATION_REQUIRED' });
++  let events = 0; await f.payments.dispatch(f.id, () => events++);
++  assert.equal(events, 0); assert.equal(f.get('notifications/' + f.id), undefined);
++  for (const [key, value] of before) assert.deepEqual(f.get(key), value);
++});
++
++test('recipient projection rechecks full membership even for previously stored payment notice', async () => {
++  const { currentPaymentNotice, readSittingPaymentRows } = require('../payments');
++  const f = paymentFixture(); secondPaidOrder(f);
++  await f.payments.dispatch(f.id, () => {});
++  const notice = f.get('notifications/' + f.id);
++  const project = () => f.db.runTransaction(tx => currentPaymentNotice('r', f.id, notice,
++    async (name, key) => (await tx.get(f.db.collection(name).doc(key))).data(),
++    (tenant, sid) => readSittingPaymentRows(f.db, ref => tx.get(ref), tenant, sid)));
++  assert.equal((await project()).id, f.id);
++  f.set('payments/' + f.id, { ...f.get('payments/' + f.id), orderIds: ['o'] });
++  assert.equal(await project(), null);
++  assert.deepEqual(f.get('notifications/' + f.id), notice);
++});
+--- a/backend/test/frontend-security.test.cjs
++++ b/backend/test/frontend-security.test.cjs
+@@ -473,21 +473,30 @@
+     await step('assigned staff can order; unsafe drawer checkout remains explicitly unavailable', async () => {
+       const attempts = await loseNextOrderResponse(pages.staff);
+       await pages.staff.getByRole('button', { name: "OK, I'm on it", exact: true }).click();
+-      await pages.staff.locator('.card').filter({ hasText: 'T1' }).first().click();
++      const rename = tableName => browserCall(pages.admin, 'PATCH', `/api/tables/${tenant}/${tableId}`, { tableName });
++      assert.equal((await rename('Recovery B')).status, 200);
++      await pages.staff.locator('.card').filter({ hasText: 'Recovery B' }).first().click();
+       assert.equal(await pages.staff.getByRole('button', { name: /Checkout.*P0-05/ }).isDisabled(), true);
+       await pages.staff.getByRole('button', { name: '+ Add Items', exact: true }).click();
+       await pages.staff.locator('.modal').getByRole('button', { name: 'Add', exact: true }).first().click();
+       await pages.staff.getByRole('button', { name: 'Send to Kitchen', exact: true }).first().click();
+       await until(async () => (await db.collection('orders').where('restaurantId', '==', tenant).get()).size === 2, 'durable staff order');
+       await until(async () => await pages.staff.getByRole('button', { name: 'Send to Kitchen', exact: true }).first().isEnabled(), 'uncertain staff submission released');
++      assert.equal(attempts[0].tableNumber, 'Recovery B');
++      assert.equal((await rename('Recovery C')).status, 200);
+       await pages.staff.reload();
+-      await pages.staff.locator('.card').filter({ hasText: 'T1' }).first().click();
++      await pages.staff.locator('.card').filter({ hasText: 'Recovery C' }).first().click();
+       await pages.staff.getByRole('button', { name: '+ Add Items', exact: true }).click();
+       await pages.staff.getByRole('button', { name: 'Send to Kitchen', exact: true }).first().click();
+       await until(() => attempts.length === 2, 'restored staff order retry');
++      assert.equal(attempts[1].tableNumber, 'Recovery C');
+       assert.equal(attempts[0].commandId, attempts[1].commandId);
+       await until(() => apiResponses.some(r => r.name === 'staff' && r.url.endsWith('/api/orders') && r.status === 200), 'idempotent staff recovery response');
+       assert.equal((await db.collection('orders').where('restaurantId', '==', tenant).get()).size, 2);
++      const staffOrders = (await db.collection('orders').where('restaurantId', '==', tenant).get()).docs.filter(d => d.data().createdBy?.kind === 'staff');
++      assert.equal(staffOrders.length, 1); assert.equal(staffOrders[0].data().subtotalMinor, 1000);
++      assert.equal((await db.collection('sessionCommands').where('orderId', '==', staffOrders[0].id).get()).size, 1);
++      assert.equal((await rename('T1')).status, 200); // Restore shared fixture label for later browser cases.
+       await pages.kitchen.getByRole('button', { name: 'START COOKING', exact: true }).first().waitFor();
+     });
+     await step('network reconnect verifies auth, rejoins and refreshes the authoritative snapshot', async () => {
+--- a/backend/test/ordering.test.cjs
++++ b/backend/test/ordering.test.cjs
+@@ -231,10 +231,21 @@
+       const principal = await security.authenticate(signed.cookie.split('=')[1]);
+       const assignment = doc('staffAssignments', randomUUID());
+       await assignment.set({ restaurantId: tenant, staffId, area: 'Floor', tableDocId: f.tableId, tableId: f.body.tableNumber, date: new Date().toISOString().slice(0, 10) });
+-      const accepted = await ordering.create(f.body, principal); assert.equal(accepted.order.createdBy.kind, 'staff');
++      const auth = { cookie: signed.cookie, csrf: signed.data.csrfToken };
++      const rename = name => call('PATCH', `/api/tables/${tenant}/${f.tableId}`, { tableName: name }, owner);
++      assert.equal((await rename('Recovery B')).status, 200);
++      const intent = { ...f.body, tableNumber: 'Recovery B' };
++      const accepted = await ordering.create(intent, principal); assert.equal(accepted.order.createdBy.kind, 'staff');
++      assert.equal((await rename('Recovery C')).status, 200);
++      const recovered = await call('POST', '/api/orders', intent, auth);
++      assert.equal(recovered.status, 200, JSON.stringify(recovered.data)); assert.equal(recovered.data._id, accepted.id);
++      assert.equal((await call('POST', '/api/orders', { ...intent, commandId: randomUUID() }, auth)).status, 403);
+       await assignment.update({ disabled: true });
+       await assert.rejects(ordering.create({ ...f.body, commandId: randomUUID() }, principal), { status: 403 });
++      assert.equal((await call('POST', '/api/orders', intent, auth)).status, 403);
+       assert.equal((await ownOrders(f)).size, 1);
++      assert.equal((await db.collection('sessionCommands').where('orderId', '==', accepted.id).get()).size, 1);
++      assert.equal((await data('orders', accepted.id)).subtotalMinor, 20050);
+     });
+     await t.test('inconsistent durable command linkage withholds replay and deferred order delivery', async () => {
+       const f = await fixture();
+--- a/backend/test/socket-security.test.cjs
++++ b/backend/test/socket-security.test.cjs
+@@ -946,6 +946,51 @@
+       assert.deepEqual(result.data.orders.map(row => row._id), expected.reverse());
+       assert.equal(JSON.stringify(result.data).includes('private-window'), false);
+     });
++    await t.test('truncated full-bill membership suppresses guest and staff receipts and actual recipient delivery', async () => {
++      const diner = await guest(a, 'Full-bill-membership'), sid = diner.sessionId;
++      const orders = db.collection('orders'); const meal = orders.doc(), second = orders.doc(), adjustment = orders.doc();
++      await db.batch().create(meal, { restaurantId: a, sessionId: sid, status: 'New', items: [], totalAmount: 10, orderNumber: 'Full-1' })
++        .create(second, { restaurantId: a, sessionId: sid, status: 'New', items: [], totalAmount: 10, orderNumber: 'Full-2' })
++        .create(adjustment, { restaurantId: a, sessionId: sid, tableDocId: diner.tableId, status: 'Redeemed', totalAmount: 0, items: [], discountApplied: 4, pointsRedeemed: 8 }).commit();
++      const route = '/api/payments/' + a;
++      const intent = { commandId: randomUUID(), sessionId: sid, orderIds: [meal.id, second.id], method: 'UPI', amount: 16, verifiedFullBill: true };
++      const settled = await http('POST', route, intent, cashier); assert.equal(settled.status, 200, JSON.stringify(settled.data));
++      const { paymentId, paidAt } = settled.data;
++      const header = db.collection('payments').doc(paymentId), outbox = db.collection('paymentOutbox').doc(paymentId), notice = db.collection('notifications').doc(paymentId);
++      const receipt = () => http('GET', '/api/sessions/' + sid + '/receipt', undefined, diner);
++      const recover = () => http('GET', route + '/' + intent.commandId, undefined, cashier);
++      // Let the initial durable worker finish before making the disposable historical fixture inconsistent.
++      const deadline = Date.now() + 6000;
++      while (!(await outbox.get()).data()?.sent && Date.now() < deadline) await new Promise(resolve => setTimeout(resolve, 50));
++      assert.equal((await outbox.get()).data().sent, true);
++      await barrier(sc, sa);
++      const originalNotice = (await notice.get()).data(); assert.ok(originalNotice);
++      const originalHeader = (await header.get()).data();
++      const projected = async () => {
++        const start = [sc.received.length, sa.received.length];
++        application.io.to('restaurant:' + a).emit('payment_confirmed', { restaurantId: a, sessionId: sid, paymentId });
++        application.io.to('restaurant:' + a).emit('new_notification', { restaurantId: a, id: notice.id });
++        await barrier(sc, sa);
++        return [sc.received.slice(start[0]).filter(e => e.name === 'payment_confirmed' && e.payload.sessionId === sid),
++          sa.received.slice(start[1]).filter(e => e.name === 'new_notification' && e.payload.id === notice.id)];
++      };
++      assert.deepEqual((await receipt()).data, { ok: true, receipt: { paidAt } });
++      assert.deepEqual(new Set((await recover()).data.orderIds), new Set(intent.orderIds));
++      assert.deepEqual((await projected()).map(events => events.length), [1, 1]);
++      await db.batch().update(header, { orderIds: [meal.id] }).update(outbox, { sent: false, dueAt: 0, leaseUntil: 0 }).commit();
++      const refs = [header, meal, second, adjustment, notice];
++      const before = await Promise.all(refs.map(ref => ref.get()));
++      assert.deepEqual((await receipt()).data, { ok: true, receipt: null });
++      const denied = await recover(); assert.equal(denied.status, 409); assert.equal(denied.data.code, 'PAYMENT_RECONCILIATION_REQUIRED');
++      assert.deepEqual((await projected()).map(events => events.length), [0, 0]);
++      const worker = require('../payments').createPayments({ db });
++      await worker.dispatch(paymentId, () => assert.fail('incomplete payment published'));
++      assert.equal((await outbox.get()).data().reconciliationRequired, true);
++      const after = await Promise.all(refs.map(ref => ref.get()));
++      for (let i = 0; i < refs.length; i++) { assert.deepEqual(after[i].data(), before[i].data()); assert.deepEqual(after[i].updateTime, before[i].updateTime); }
++      assert.deepEqual((await notice.get()).data(), originalNotice);
++      assert.equal(originalHeader.orderIds.length, 2);
++    });
+     await t.test('valid reconnect reauthenticates; revoked guest cannot reconnect or receive events', async () => {
+       sg2.disconnect(); sg2 = await connect(ga2);
+       const disconnected = event(sg2, 'disconnect');
+--- a/frontend/src/utils/apiFetch.ts
++++ b/frontend/src/utils/apiFetch.ts
+@@ -232,14 +232,17 @@
+   sessionStorage.setItem(key, JSON.stringify(saved)); // Persist before any write request.
+   try {
+     const response = await apiFetch('/orders', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+-      body: JSON.stringify({ ...saved.body, commandId: saved.commandId }) });
++      body: JSON.stringify({ ...saved.body, ...(previous && typeof body.tableNumber === 'string' ? { tableNumber: body.tableNumber } : {}), commandId: saved.commandId }) });
+     const order = await response.json();
+     if (typeof order?._id !== 'string') throw new Error('Order outcome could not be confirmed');
+     sessionStorage.removeItem(key);
+     return order;
+   } catch (error) {
+     // A dependency/transport failure can follow commit. Keep that exact request.
+-    if (error instanceof ApiError && [400, 403, 404, 409].includes(error.status) && error.code !== 'COMMAND_CONFLICT') sessionStorage.removeItem(key);
++    // A denial on recovery does not establish that the earlier attempt failed.
++    // Keep its command until a confirmed result or authorized resolution.
++    if (!previous && error instanceof ApiError && [400, 403, 404, 409].includes(error.status) &&
++        !['COMMAND_CONFLICT', 'ORDER_RECONCILIATION_REQUIRED'].includes(error.code)) sessionStorage.removeItem(key);
+     throw error;
+   }
+ }
+--- a/frontend/test/security-transport.test.cjs
++++ b/frontend/test/security-transport.test.cjs
+@@ -291,3 +291,49 @@
+   t.selectClient('platform'); await assert.rejects(t.apiFetch('/platform/administrators/invite', { method: 'POST', body: '{}' }));
+   assert.equal(calls.length, 2); assert.equal(calls[1][1].headers.get('X-Reztro-CSRF'), 'a'.repeat(64));
+ });
++
++test('uncertain order retains its command after a denied recovery, rename and reload', async () => {
++  const storage = new Map(); const requests = []; let stage = 0;
++  const fetch = async (url, init) => {
++    if (String(url).endsWith('/session')) return response(value());
++    requests.push(JSON.parse(init.body));
++    if (stage === 0) throw new TypeError('Acknowledgement lost');
++    if (stage === 1) return response({ code: 'FORBIDDEN', error: 'Access denied' }, 403);
++    return response({ _id: 'original-order' });
++  };
++  const body = { sessionId: 'sitting-a', tableNumber: 'B', items: [{ id: 'tea', quantity: 1 }] };
++  const t = transport(fetch, storage); await t.refreshSession();
++  await assert.rejects(t.submitOrder('table:a', body));
++  stage = 1; await assert.rejects(t.submitOrder('table:a', { ...body, tableNumber: 'C' }));
++  assert.equal(t.pendingOrder('table:a').commandId, requests[0].commandId);
++  const restarted = transport(fetch, storage); await restarted.refreshSession();
++  stage = 2; assert.equal((await restarted.submitOrder('table:a', { ...body, tableNumber: 'C' }))._id, 'original-order');
++  assert.ok(requests.every(r => r.commandId === requests[0].commandId));
++  assert.equal(storage.size, 0);
++});
++test('first response requiring reconciliation keeps the exact command', async () => {
++  const storage = new Map(); const t = transport(async url => String(url).endsWith('/session') ? response(value()) : response({ code: 'ORDER_RECONCILIATION_REQUIRED', error: 'Review' }, 409), storage);
++  await t.refreshSession();
++  const body = { sessionId: 'sitting-a', items: [{ id: 'tea', quantity: 1 }] };
++  await assert.rejects(t.submitOrder('table:a', body));
++  assert.equal(storage.size, 1);
++});
++
++test('negative recovery responses never clear an earlier uncertain order', async () => {
++  for (const [status, code] of [[400, 'INVALID_INPUT'], [404, 'NOT_FOUND'], [409, 'CHECKOUT_IN_PROGRESS'], [409, 'COMMAND_CONFLICT'], [403, 'SESSION_CLOSED'], [401, 'UNAUTHENTICATED']]) {
++    const storage = new Map(); let first = true; const commands = [];
++    const t = transport(async (url, init) => {
++      if (String(url).endsWith('/session')) return response(value());
++      commands.push(JSON.parse(init.body).commandId);
++      if (first) { first = false; throw new TypeError('Uncertain first result'); }
++      return response({ code, error: 'Denied' }, status);
++    }, storage);
++    await t.refreshSession();
++    const body = { sessionId: 'sitting-a', items: [{ id: 'tea', quantity: 1 }] };
++    await assert.rejects(t.submitOrder('table:a', body));
++    await assert.rejects(t.submitOrder('table:a', body));
++    assert.equal(storage.size, 1, code);
++    assert.equal(JSON.parse([...storage.values()][0]).commandId, commands[0]);
++    assert.equal(commands[1], commands[0]);
++  }
++});

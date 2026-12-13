@@ -1,0 +1,687 @@
+{
+  "requiredSuites": 28,
+  "pendingOrFailed": [],
+  "protectedMatched": 51,
+  "matchedV5": 261,
+  "changedV5": [
+    "DECISION_REGISTER.md",
+    "ENGINEERING_ROADMAP.md",
+    "IMPLEMENTATION_GUARDRAILS.md",
+    "P0_ROUTE_EVENT_INVENTORY.md",
+    "backend/employee-access.js",
+    "backend/platform-reporting.js",
+    "backend/platform.js",
+    "backend/scripts/run-emulator.cjs",
+    "backend/scripts/run-tests.cjs",
+    "backend/security-policy.js",
+    "backend/security.js",
+    "backend/server.js",
+    "backend/test/frontend-security.test.cjs",
+    "backend/test/platform.test.cjs",
+    "docs/route-event-inventory.json",
+    "frontend/src/pages/admin/ProfileSidebar.tsx",
+    "frontend/src/pages/admin/sub-pages/StaffManagement/EmployeeAccess.tsx",
+    "frontend/src/pages/admin/sub-pages/StaffManagement/StaffManagementApp.tsx",
+    "frontend/src/pages/admin/sub-pages/StaffManagement/employeeBulkAccess.ts",
+    "frontend/src/pages/kitchen/KitchenApp.tsx",
+    "frontend/src/pages/kitchen/KitchenGatekeeper.tsx",
+    "frontend/src/pages/platform/PlatformApp.tsx",
+    "frontend/src/pages/staff-dashboard/StaffApp.tsx",
+    "frontend/src/pages/staff-dashboard/StaffGatekeeper.tsx",
+    "frontend/src/utils/apiFetch.ts",
+    "frontend/src/utils/employeeSignIn.ts"
+  ],
+  "runs": [
+    {
+      "filesChangedSinceStart": [
+        "DECISION_REGISTER.md",
+        "ENGINEERING_ROADMAP.md"
+      ],
+      "suite": "syntax+final",
+      "command": "npm.cmd --prefix backend run check:syntax",
+      "log": "backend/node_modules/.cache/reztro-4a-f1/syntax+final.log",
+      "logSha256": "42e7543f4372de31971d26da102f4877feade88a7294033d43cdaba165987ad9",
+      "tests": null,
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "cancelled": null,
+      "started": "2026-12-10T20:06:43.780739+05:30",
+      "finished": "2026-12-10T20:07:42.588403+05:30",
+      "exit": 0,
+      "ports": [],
+      "newChrome": [],
+      "inputs": "6991ffabe4b9e427efa4ee228233b6648c9050159cd2a7e923d6f95cf6e61186"
+    },
+    {
+      "filesChangedSinceStart": [
+        "DECISION_REGISTER.md",
+        "ENGINEERING_ROADMAP.md"
+      ],
+      "suite": "backend+final",
+      "command": "npm.cmd --prefix backend test",
+      "log": "backend/node_modules/.cache/reztro-4a-f1/backend+final.log",
+      "logSha256": "36325378ff13072d3c705c6d89ac676a7c8b283ba416252d1e29e624d5712a30",
+      "tests": 67,
+      "passed": 67,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "started": "2026-12-10T20:06:22.034728+05:30",
+      "finished": "2026-12-10T20:06:34.986098+05:30",
+      "exit": 0,
+      "ports": [],
+      "newChrome": [],
+      "inputs": "6991ffabe4b9e427efa4ee228233b6648c9050159cd2a7e923d6f95cf6e61186"
+    },
+    {
+      "filesChangedSinceStart": [
+        "DECISION_REGISTER.md",
+        "ENGINEERING_ROADMAP.md"
+      ],
+      "suite": "frontend+resume2",
+      "command": "npm.cmd --prefix frontend test",
+      "log": "backend/node_modules/.cache/reztro-4a-f1/frontend+resume2.log",
+      "logSha256": "4f806df06abc654f1923515b69162debb74e55e183dd183d24ae35cdec62dda1",
+      "tests": 68,
+      "passed": 68,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "started": "2026-12-10T20:16:32.444671+05:30",
+      "finished": "2026-12-10T20:16:41.787210+05:30",
+      "exit": 0,
+      "ports": [],
+      "newChrome": [],
+      "inputs": "368ba40e94cec700e9f100c5f0ee22c0115319b2a23f250e92597d290ed6ea88"
+    },
+    {
+      "filesChangedSinceStart": [
+        "DECISION_REGISTER.md",
+        "ENGINEERING_ROADMAP.md"
+      ],
+      "suite": "focused+final",
+      "command": "node --test backend/test/kitchen-preparation.test.cjs",
+      "log": "backend/node_modules/.cache/reztro-4a-f1/focused+final.log",
+      "logSha256": "fd319bef47e08e81755109facd5311143b1de2f4169d8caa0c5073f90aa3b145",
+      "tests": 8,
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "started": "2026-12-10T20:06:35.094077+05:30",
+      "finished": "2026-12-10T20:06:37.131731+05:30",
+      "exit": 0,
+      "ports": [],
+      "newChrome": [],
+      "inputs": "6991ffabe4b9e427efa4ee228233b6648c9050159cd2a7e923d6f95cf6e61186"
+    },
+    {
+      "filesChangedSinceStart": [
+        "DECISION_REGISTER.md",
+        "ENGINEERING_ROADMAP.md",
+        "backend/identifier-migration.js",
+        "backend/test/public-identifier-integration.test.cjs",
+        "backend/test/public-identifiers.test.cjs"
+      ],
+      "suite": "types+resume",
+      "command": "npm.cmd --prefix frontend run typecheck:baseline",
+      "log": "backend/node_modules/.cache/reztro-4a-f1/types+resume.log",
+      "logSha256": "333b6e56967bf09dd6627a9ef1a09fc88a3374cbcb4ada2f3fec5aa07be380b5",
+      "tests": null,
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "cancelled": null,
+      "started": "2026-12-10T20:01:43.503864+05:30",
+      "finished": "2026-12-10T20:01:55.414395+05:30",
+      "exit": 0,
+      "ports": [],
+      "newChrome": [],
+      "inputs": "0f869f754cdfb1b11de21c4cd0d147d20996624337d18f695c4b660269c76ae0"
+    },
+    {
+      "filesChangedSinceStart": [
+        "DECISION_REGISTER.md",
+        "ENGINEERING_ROADMAP.md",
+        "backend/identifier-migration.js",
+        "backend/test/public-identifier-integration.test.cjs",
+        "backend/test/public-identifiers.test.cjs"
+      ],
+      "suite": "build+resume",
+      "command": "npm.cmd --prefix frontend run build:verify",
+      "log": "backend/node_modules/.cache/reztro-4a-f1/build+resume.log",
+      "logSha256": "80dad49ed66031173daa34509767353a87ecd3c674ccf2d0f21ce28510b78959",
+      "tests": null,
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "cancelled": null,
+      "started": "2026-12-10T20:01:37.403440+05:30",
+      "finished": "2026-12-10T20:01:51.077326+05:30",
+      "exit": 0,
+      "ports": [],
+      "newChrome": [],
+      "inputs": "0f869f754cdfb1b11de21c4cd0d147d20996624337d18f695c4b660269c76ae0"
+    },
+    {
+      "filesChangedSinceStart": [
+        "DECISION_REGISTER.md",
+        "ENGINEERING_ROADMAP.md"
+      ],
+      "suite": "inventory+final",
+      "command": "npm.cmd --prefix backend run inventory:check",
+      "log": "backend/node_modules/.cache/reztro-4a-f1/inventory+final.log",
+      "logSha256": "7437ceaacba4560807c915d04c3b37b90d16a714a3a187564f1f34c8659f7e12",
+      "tests": null,
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "cancelled": null,
+      "started": "2026-12-10T20:06:37.244893+05:30",
+      "finished": "2026-12-10T20:06:43.679321+05:30",
+      "exit": 0,
+      "ports": [],
+      "newChrome": [],
+      "inputs": "6991ffabe4b9e427efa4ee228233b6648c9050159cd2a7e923d6f95cf6e61186"
+    },
+    {
+      "filesChangedSinceStart": [
+        "DECISION_REGISTER.md",
+        "ENGINEERING_ROADMAP.md"
+      ],
+      "suite": "access+resume",
+      "command": "npm.cmd --prefix backend run test:emulator -- --access",
+      "log": "backend/node_modules/.cache/reztro-4a-f1/access+resume.log",
+      "logSha256": "053a9b9c42953476324c5b751f7ae952dc9de0348fa40a95be5393aef5ff98e1",
+      "tests": 7,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "started": "2026-12-11T01:05:47.454971+05:30",
+      "finished": "2026-12-11T01:06:25.892303+05:30",
+      "exit": 0,
+      "ports": [],
+      "newChrome": [
+        "13596"
+      ],
+      "inputs": "368ba40e94cec700e9f100c5f0ee22c0115319b2a23f250e92597d290ed6ea88"
+    },
+    {
+      "filesChangedSinceStart": [
+        "DECISION_REGISTER.md",
+        "ENGINEERING_ROADMAP.md"
+      ],
+      "suite": "auth+resume",
+      "command": "npm.cmd --prefix backend run test:emulator -- --auth",
+      "log": "backend/node_modules/.cache/reztro-4a-f1/auth+resume.log",
+      "logSha256": "a046abe44a432f43af7a1bfa04cbc3e507a45cf0404fa5468cc0f5e52ca0e898",
+      "tests": 9,
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "started": "2026-12-11T01:06:26.223854+05:30",
+      "finished": "2026-12-11T01:06:57.398663+05:30",
+      "exit": 0,
+      "ports": [],
+      "newChrome": [
+        "2172"
+      ],
+      "inputs": "368ba40e94cec700e9f100c5f0ee22c0115319b2a23f250e92597d290ed6ea88"
+    },
+    {
+      "filesChangedSinceStart": [
+        "DECISION_REGISTER.md",
+        "ENGINEERING_ROADMAP.md"
+      ],
+      "suite": "socket+resume",
+      "command": "npm.cmd --prefix backend run test:emulator -- --socket",
+      "log": "backend/node_modules/.cache/reztro-4a-f1/socket+resume.log",
+      "logSha256": "368d594b6887665747113b29d78e1e863e4a7a8faddacfb01a95525604e1fa49",
+      "tests": 38,
+      "passed": 38,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "started": "2026-12-11T01:06:57.760775+05:30",
+      "finished": "2026-12-11T01:08:13.407088+05:30",
+      "exit": 0,
+      "ports": [],
+      "newChrome": [
+        "13272",
+        "13340",
+        "21068",
+        "25856"
+      ],
+      "inputs": "368ba40e94cec700e9f100c5f0ee22c0115319b2a23f250e92597d290ed6ea88"
+    },
+    {
+      "filesChangedSinceStart": [
+        "DECISION_REGISTER.md",
+        "ENGINEERING_ROADMAP.md",
+        "backend/identifier-migration.js",
+        "backend/test/public-identifier-integration.test.cjs",
+        "backend/test/public-identifiers.test.cjs"
+      ],
+      "suite": "review-browser+resume",
+      "command": "node backend/test/phase4a-auth-independent-browser.cjs",
+      "log": "backend/node_modules/.cache/reztro-4a-f1/review-browser+resume.log",
+      "logSha256": "242a915997b65475756c0f44477476a62a9c35611ef8540d5125d929f9025286",
+      "tests": 50,
+      "passed": 50,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "started": "2026-12-10T20:00:35.330686+05:30",
+      "finished": "2026-12-10T20:04:10.731644+05:30",
+      "exit": 0,
+      "ports": [],
+      "newChrome": [
+        "17084"
+      ],
+      "inputs": "0f869f754cdfb1b11de21c4cd0d147d20996624337d18f695c4b660269c76ae0"
+    },
+    {
+      "filesChangedSinceStart": [
+        "DECISION_REGISTER.md",
+        "ENGINEERING_ROADMAP.md"
+      ],
+      "suite": "probes+resume",
+      "command": "node backend/test/phase4a-independent.cjs",
+      "log": "backend/node_modules/.cache/reztro-4a-f1/probes+resume.log",
+      "logSha256": "5038378ea86b841d82a8ad26a9745f6ab6fba10b7edd26a19b1532880309c520",
+      "tests": 8,
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "started": "2026-12-11T01:08:13.739662+05:30",
+      "finished": "2026-12-11T01:08:47.761818+05:30",
+      "exit": 0,
+      "ports": [],
+      "newChrome": [
+        "4072"
+      ],
+      "inputs": "368ba40e94cec700e9f100c5f0ee22c0115319b2a23f250e92597d290ed6ea88"
+    },
+    {
+      "filesChangedSinceStart": [
+        "DECISION_REGISTER.md",
+        "ENGINEERING_ROADMAP.md"
+      ],
+      "suite": "extra+resume",
+      "command": "node backend/test/phase4a-reacceptance.cjs",
+      "log": "backend/node_modules/.cache/reztro-4a-f1/extra+resume.log",
+      "logSha256": "54e5cd89e65453312e09ac9056ebd06fff5fc222667c90258c8f7fc4394ae534",
+      "tests": 7,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "started": "2026-12-11T01:08:48.080857+05:30",
+      "finished": "2026-12-11T01:09:23.418267+05:30",
+      "exit": 0,
+      "ports": [],
+      "newChrome": [
+        "26996"
+      ],
+      "inputs": "368ba40e94cec700e9f100c5f0ee22c0115319b2a23f250e92597d290ed6ea88"
+    },
+    {
+      "filesChangedSinceStart": [
+        "DECISION_REGISTER.md",
+        "ENGINEERING_ROADMAP.md"
+      ],
+      "suite": "adjacent+resume",
+      "command": "node backend/test/phase4a-reacceptance-v2.cjs",
+      "log": "backend/node_modules/.cache/reztro-4a-f1/adjacent+resume.log",
+      "logSha256": "6057190120b8cc4f9fde64ad5c4a2b17ebb841793c46c7782be6e59f8b831857",
+      "tests": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "started": "2026-12-11T01:09:23.752473+05:30",
+      "finished": "2026-12-11T01:09:40.168873+05:30",
+      "exit": 0,
+      "ports": [],
+      "newChrome": [
+        "16056"
+      ],
+      "inputs": "368ba40e94cec700e9f100c5f0ee22c0115319b2a23f250e92597d290ed6ea88"
+    },
+    {
+      "filesChangedSinceStart": [
+        "DECISION_REGISTER.md",
+        "ENGINEERING_ROADMAP.md"
+      ],
+      "suite": "write-audit+resume",
+      "command": "npm.cmd --prefix backend run test:emulator -- --write-audit",
+      "log": "backend/node_modules/.cache/reztro-4a-f1/write-audit+resume.log",
+      "logSha256": "112e4fcb87a4eeec31d5936895b2a9fec98b98aa09a9ee19a789eb3fb090b253",
+      "tests": 175,
+      "passed": 175,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "started": "2026-12-11T01:09:40.577952+05:30",
+      "finished": "2026-12-11T01:13:01.234186+05:30",
+      "exit": 0,
+      "ports": [],
+      "newChrome": [
+        "2164",
+        "23936",
+        "25972",
+        "31852"
+      ],
+      "inputs": "368ba40e94cec700e9f100c5f0ee22c0115319b2a23f250e92597d290ed6ea88"
+    },
+    {
+      "filesChangedSinceStart": [
+        "DECISION_REGISTER.md",
+        "ENGINEERING_ROADMAP.md",
+        "backend/test/public-identifier-integration.test.cjs",
+        "backend/test/public-identifiers.test.cjs"
+      ],
+      "suite": "platform+resume",
+      "command": "npm.cmd --prefix backend run test:emulator -- --platform",
+      "log": "backend/node_modules/.cache/reztro-4a-f1/platform+resume.log",
+      "logSha256": "ab4e47d7b5673fc3f0ddb835e4c521dd242e2b6c46843f9a51c4a2d0dc97a3e1",
+      "tests": 47,
+      "passed": 47,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "started": "2026-12-10T20:04:11.040939+05:30",
+      "finished": "2026-12-10T20:06:12.927255+05:30",
+      "exit": 0,
+      "ports": [],
+      "newChrome": [
+        "29784"
+      ],
+      "inputs": "a1fe57389a3079a6bb96a0e371fae39c5816c04f9655123e35760951f502e810"
+    },
+    {
+      "filesChangedSinceStart": [
+        "DECISION_REGISTER.md",
+        "ENGINEERING_ROADMAP.md",
+        "backend/test/public-identifiers.test.cjs"
+      ],
+      "suite": "firestore+resume",
+      "command": "npm.cmd --prefix backend run test:emulator",
+      "log": "backend/node_modules/.cache/reztro-4a-f1/firestore+resume.log",
+      "logSha256": "ad7072a463fb16a4344a8bb3eb8415436c16038be9934a1811bd3f87f7dc7d4f",
+      "tests": 397,
+      "passed": 397,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "started": "2026-12-10T20:06:13.193627+05:30",
+      "finished": "2026-12-10T20:18:39.119373+05:30",
+      "exit": 0,
+      "ports": [],
+      "newChrome": [
+        "20008"
+      ],
+      "inputs": "85da6362794e92b0e036514a26cee67523c1ec8944dce758fceb0479cf615f16"
+    },
+    {
+      "filesChangedSinceStart": [
+        "DECISION_REGISTER.md",
+        "ENGINEERING_ROADMAP.md",
+        "backend/identifier-migration.js",
+        "backend/test/public-identifier-integration.test.cjs",
+        "backend/test/public-identifiers.test.cjs"
+      ],
+      "suite": "focused-review-all+resume",
+      "command": "node --test frontend/test/employee-bulk-access.test.cjs frontend/test/employee-access-operations.test.cjs",
+      "log": "backend/node_modules/.cache/reztro-4a-f1/focused-review-all+resume.log",
+      "logSha256": "9db24b39e92dea0bbc3abe70c3ff5f5b0260ed752dd5b7b575ab37b96dd10bf7",
+      "tests": 29,
+      "passed": 29,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "started": "2026-12-10T20:01:55.559492+05:30",
+      "finished": "2026-12-10T20:01:59.090795+05:30",
+      "exit": 0,
+      "ports": [],
+      "newChrome": [],
+      "inputs": "0f869f754cdfb1b11de21c4cd0d147d20996624337d18f695c4b660269c76ae0"
+    },
+    {
+      "filesChangedSinceStart": [
+        "DECISION_REGISTER.md",
+        "ENGINEERING_ROADMAP.md",
+        "backend/identifier-migration.js",
+        "backend/test/public-identifier-integration.test.cjs",
+        "backend/test/public-identifiers.test.cjs"
+      ],
+      "suite": "model-replay+resume",
+      "command": "node --test backend/node_modules/.cache/reztro-4a-access-v5-20261205/red-model.cjs",
+      "log": "backend/node_modules/.cache/reztro-4a-f1/model-replay+resume.log",
+      "logSha256": "060b09c272b9991036fd310688ebc6d7083b3def925a14d0ea70b0e7f460f971",
+      "tests": 6,
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "started": "2026-12-10T20:01:59.262225+05:30",
+      "finished": "2026-12-10T20:02:01.694767+05:30",
+      "exit": 0,
+      "ports": [],
+      "newChrome": [],
+      "inputs": "cf14abd87d0f8a1e4a6d33082832cad11dd54b1c268ea70e87cf561626c4c778"
+    },
+    {
+      "filesChangedSinceStart": [
+        "DECISION_REGISTER.md",
+        "ENGINEERING_ROADMAP.md"
+      ],
+      "suite": "capacity+resume",
+      "command": "node backend/node_modules/.cache/reztro-4a-access-independent-v4-20261205/independent-storage.cjs",
+      "log": "backend/node_modules/.cache/reztro-4a-f1/capacity+resume.log",
+      "logSha256": "51f8426512dab52cf5efcc0468997aada00a88402954211e8764306d0dd536b6",
+      "tests": 5,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "started": "2026-12-11T01:04:49.994540+05:30",
+      "finished": "2026-12-11T01:05:23.142339+05:30",
+      "exit": 0,
+      "ports": [],
+      "newChrome": [
+        "11516"
+      ],
+      "inputs": "b7752c4f0b09fb96481c9e99dea54afbf1b147b13909194034e93466ae90cf4c"
+    },
+    {
+      "filesChangedSinceStart": [
+        "DECISION_REGISTER.md",
+        "ENGINEERING_ROADMAP.md"
+      ],
+      "suite": "storage-browser+resume",
+      "command": "node backend/test/employee-access-acknowledgement-browser.cjs",
+      "log": "backend/node_modules/.cache/reztro-4a-f1/storage-browser+resume.log",
+      "logSha256": "3f02bc6b0937dcacedb6cff79cf1117035ec4e842ec96fd4db3c41316d0bdd28",
+      "tests": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "started": "2026-12-11T01:02:45.694014+05:30",
+      "finished": "2026-12-11T01:03:16.474852+05:30",
+      "exit": 0,
+      "ports": [],
+      "newChrome": [
+        "16436",
+        "21480",
+        "22208",
+        "31856"
+      ],
+      "inputs": "368ba40e94cec700e9f100c5f0ee22c0115319b2a23f250e92597d290ed6ea88"
+    },
+    {
+      "filesChangedSinceStart": [
+        "DECISION_REGISTER.md",
+        "ENGINEERING_ROADMAP.md"
+      ],
+      "suite": "boundary-retry1+resume",
+      "command": "node backend/node_modules/.cache/reztro-4a-access-independent-v5-20261206/independent-boundary-retry.cjs",
+      "log": "backend/node_modules/.cache/reztro-4a-f1/boundary-retry1+resume.log",
+      "logSha256": "505f6401e0e1ac991ec34f9a4621e53f840e67c458099179f6d0e6de11e14a95",
+      "tests": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "started": "2026-12-11T01:05:23.470146+05:30",
+      "finished": "2026-12-11T01:05:47.087094+05:30",
+      "exit": 0,
+      "ports": [],
+      "newChrome": [
+        "13180"
+      ],
+      "inputs": "bc23c57a19d12b0875d2e3e51322b344ff20eaffbfdf2f190f38e9363ea69476"
+    },
+    {
+      "filesChangedSinceStart": [
+        "DECISION_REGISTER.md",
+        "ENGINEERING_ROADMAP.md"
+      ],
+      "suite": "independent-outcomes+resume",
+      "command": "node backend/node_modules/.cache/reztro-4a-access-independent-v3-20261205/independent-outcomes.cjs",
+      "log": "backend/node_modules/.cache/reztro-4a-f1/independent-outcomes+resume.log",
+      "logSha256": "de01befd1492d81e6848751695d3b270e0f8e6995faedd82c4ccaccd99acecdc",
+      "tests": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "started": "2026-12-11T01:03:49.210803+05:30",
+      "finished": "2026-12-11T01:04:18.891285+05:30",
+      "exit": 0,
+      "ports": [],
+      "newChrome": [
+        "9604"
+      ],
+      "inputs": "f5b5b6de15bff169e500e16a083dc58e49204f81dde65e3123f20c326dd2d198"
+    },
+    {
+      "filesChangedSinceStart": [
+        "DECISION_REGISTER.md",
+        "ENGINEERING_ROADMAP.md"
+      ],
+      "suite": "review-recovery+resume",
+      "command": "node backend/test/employee-access-outcomes-browser.cjs",
+      "log": "backend/node_modules/.cache/reztro-4a-f1/review-recovery+resume.log",
+      "logSha256": "b009105aa75937b55700a69720fae91166726b5ae976e9b0c64129d230f2c84e",
+      "tests": 7,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "started": "2026-12-11T01:02:04.978728+05:30",
+      "finished": "2026-12-11T01:02:45.363075+05:30",
+      "exit": 0,
+      "ports": [],
+      "newChrome": [],
+      "inputs": "368ba40e94cec700e9f100c5f0ee22c0115319b2a23f250e92597d290ed6ea88"
+    },
+    {
+      "filesChangedSinceStart": [
+        "DECISION_REGISTER.md",
+        "ENGINEERING_ROADMAP.md"
+      ],
+      "suite": "review-v2+resume",
+      "command": "node backend/test/employee-access-review-browser.cjs",
+      "log": "backend/node_modules/.cache/reztro-4a-f1/review-v2+resume.log",
+      "logSha256": "e4c021a648a2c80b0eac37a5e0061ebec0b79480b4f5d01cb01da25322bec0b4",
+      "tests": 9,
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "started": "2026-12-11T01:01:18.587822+05:30",
+      "finished": "2026-12-11T01:02:04.633945+05:30",
+      "exit": 0,
+      "ports": [],
+      "newChrome": [
+        "29944"
+      ],
+      "inputs": "368ba40e94cec700e9f100c5f0ee22c0115319b2a23f250e92597d290ed6ea88"
+    },
+    {
+      "filesChangedSinceStart": [
+        "DECISION_REGISTER.md",
+        "ENGINEERING_ROADMAP.md"
+      ],
+      "suite": "independent-extra+resume",
+      "command": "node backend/node_modules/.cache/reztro-4a-access-independent-v2-20261205/independent-extra.cjs",
+      "log": "backend/node_modules/.cache/reztro-4a-f1/independent-extra+resume.log",
+      "logSha256": "5576f1e400b74b26c57825033abf1253bc10a1f338338a9a139a0b32ca9e9c9e",
+      "tests": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "started": "2026-12-11T01:03:16.866086+05:30",
+      "finished": "2026-12-11T01:03:48.814375+05:30",
+      "exit": 0,
+      "ports": [],
+      "newChrome": [
+        "15824"
+      ],
+      "inputs": "ff1e7ea97cb87d05d2bc2b719fcc13fc6f4fbd28ed988ce0f537847e6c01aefb"
+    },
+    {
+      "filesChangedSinceStart": [
+        "DECISION_REGISTER.md",
+        "ENGINEERING_ROADMAP.md"
+      ],
+      "suite": "original-recheck+resume",
+      "command": "node backend/node_modules/.cache/reztro-4a-access-reacceptance-20261205/review-adjacent-confirm.cjs",
+      "log": "backend/node_modules/.cache/reztro-4a-f1/original-recheck+resume.log",
+      "logSha256": "fcb94f9a0d0a40fb2acdf700ff42d69806dacf83565630231224d1f7edb51969",
+      "tests": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "started": "2026-12-11T01:04:19.263769+05:30",
+      "finished": "2026-12-11T01:04:49.660893+05:30",
+      "exit": 0,
+      "ports": [],
+      "newChrome": [
+        "22088"
+      ],
+      "inputs": "66af556148878ad755120de56006a4596056f487eaf9468ff4361093fce9f53a"
+    },
+    {
+      "filesChangedSinceStart": [
+        "DECISION_REGISTER.md",
+        "ENGINEERING_ROADMAP.md"
+      ],
+      "suite": "review-access+resume",
+      "command": "node backend/node_modules/.cache/reztro-4a-access-v2-20261205/review-access-v2.cjs",
+      "log": "backend/node_modules/.cache/reztro-4a-f1/review-access+resume.log",
+      "logSha256": "fd5fe080d3d24623950f6bc23f54053c0ae54961e581fd632927e1637591ebe3",
+      "tests": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "started": "2026-12-11T01:00:27.019605+05:30",
+      "finished": "2026-12-11T01:01:18.219400+05:30",
+      "exit": 0,
+      "ports": [],
+      "newChrome": [
+        "27484"
+      ],
+      "inputs": "ca0dd008c8878b206b0b21f1db83bfe46a2fd99efb0d0929e0c3e86060d5cf1b"
+    }
+  ]
+}

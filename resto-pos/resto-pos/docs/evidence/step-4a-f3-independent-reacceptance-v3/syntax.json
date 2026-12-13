@@ -1,0 +1,25 @@
+{
+  "startedAt": "2026-12-12T10:18:59.512100+05:30",
+  "finishedAt": "2026-12-12T10:20:14.917136+05:30",
+  "cwd": "backend",
+  "command": [
+    "cmd.exe",
+    "/d",
+    "/c",
+    "npm.cmd",
+    "run",
+    "check:syntax"
+  ],
+  "exit": 0,
+  "counts": {
+    "tests": null,
+    "pass": null,
+    "fail": null,
+    "skipped": null,
+    "cancelled": null
+  },
+  "log": "docs/evidence/step-4a-f3-independent-reacceptance-v3/syntax.log",
+  "logSha256": "42e7543f4372de31971d26da102f4877feade88a7294033d43cdaba165987ad9",
+  "inputs": "docs/evidence/step-4a-f3-independent-reacceptance-v3/syntax.inputs.sha256",
+  "inputsSha256": "3bb0a94f6f5b927be80da9ace7f832f81e27a125abe9ff2b071c1f5426554c76"
+}

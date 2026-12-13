@@ -1,0 +1,24 @@
+{
+  "start": "2026-12-12T11:34:06.601635+05:30",
+  "end": "2026-12-12T11:34:08.775418+05:30",
+  "cwd": "frontend",
+  "command": [
+    "node",
+    "--test",
+    "test/security-transport.test.cjs"
+  ],
+  "exit": 0,
+  "firestore": null,
+  "listenersAfter": [],
+  "counts": {
+    "tests": 83,
+    "pass": 83,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "log": "docs/evidence/step-4b-01/transport.log",
+  "logSha256": "c8b9092d43a58397d4b6c0bfa2af27b3122e7fc839fef5e528ec8543b076b337",
+  "inputs": "docs/evidence/step-4b-01/transport.inputs.sha256",
+  "inputsSha256": "077f74010d0c52f52fc2cf1632f6a3c89e7a058fa575276754cb2351bd2f6dc1"
+}

@@ -1,0 +1,157 @@
+{
+  "2400": {
+    "knownRecords": 2230,
+    "first": {
+      "requests": 34,
+      "queries": 35,
+      "documentReads": 2415,
+      "maxBytes": 6424,
+      "returned": 15,
+      "authorityDocLookups": 408,
+      "elapsedMs": 7972
+    },
+    "warmOrSameInstance": {
+      "requests": 1,
+      "queries": 1,
+      "documentReads": 15,
+      "maxBytes": 6423,
+      "returned": 15,
+      "authorityDocLookups": 12,
+      "elapsedMs": 148
+    },
+    "before": {
+      "rss": 182374400,
+      "heapUsed": 40484816,
+      "forcedGc": true
+    },
+    "retained": {
+      "rss": 182730752,
+      "heapUsed": 41258768,
+      "forcedGc": true
+    },
+    "delta": {
+      "rss": 356352,
+      "heapUsed": 773952
+    },
+    "coldReplacementReader": {
+      "requests": 34,
+      "queries": 35,
+      "documentReads": 2415,
+      "maxBytes": 6441,
+      "returned": 15,
+      "authorityDocLookups": 408,
+      "elapsedMs": 7881
+    },
+    "evicted": {
+      "requests": 34,
+      "queries": 35,
+      "documentReads": 2415,
+      "maxBytes": 6441,
+      "returned": 15,
+      "authorityDocLookups": 408,
+      "elapsedMs": 7461
+    },
+    "selective": {
+      "dine-in": {
+        "first": {
+          "requests": 34,
+          "queries": 35,
+          "documentReads": 2415,
+          "maxBytes": 6415,
+          "returned": 15,
+          "authorityDocLookups": 408,
+          "elapsedMs": 7664
+        },
+        "continuation": {
+          "requests": 1,
+          "queries": 1,
+          "documentReads": 15,
+          "maxBytes": 6414,
+          "returned": 15,
+          "authorityDocLookups": 12,
+          "elapsedMs": 152
+        }
+      },
+      "online": {
+        "first": {
+          "requests": 34,
+          "queries": 35,
+          "documentReads": 2415,
+          "maxBytes": 6460,
+          "returned": 15,
+          "authorityDocLookups": 408,
+          "elapsedMs": 7234
+        },
+        "continuation": {
+          "requests": 1,
+          "queries": 1,
+          "documentReads": 15,
+          "maxBytes": 6459,
+          "returned": 15,
+          "authorityDocLookups": 12,
+          "elapsedMs": 141
+        }
+      }
+    },
+    "completePinned": {
+      "records": 2400,
+      "unknown": 170,
+      "requests": 194,
+      "documentReads": 4800
+    },
+    "activeSampleMilliseconds": {
+      "idle": 436,
+      "overlap": 325
+    }
+  },
+  "10000": {
+    "knownRecords": 9294,
+    "first": {
+      "requests": 139,
+      "queries": 140,
+      "documentReads": 10015,
+      "maxBytes": 6439,
+      "returned": 15,
+      "authorityDocLookups": 1668,
+      "elapsedMs": 96585
+    },
+    "warmOrSameInstance": {
+      "requests": 1,
+      "queries": 1,
+      "documentReads": 15,
+      "maxBytes": 6438,
+      "returned": 15,
+      "authorityDocLookups": 12,
+      "elapsedMs": 115
+    },
+    "before": {
+      "rss": 262479872,
+      "heapUsed": 41617288,
+      "forcedGc": true
+    },
+    "retained": {
+      "rss": 212393984,
+      "heapUsed": 43827504,
+      "forcedGc": true
+    },
+    "delta": {
+      "rss": -50085888,
+      "heapUsed": 2210216
+    },
+    "coldReplacementReader": {
+      "requests": 139,
+      "queries": 140,
+      "documentReads": 10015,
+      "maxBytes": 6456,
+      "returned": 15,
+      "authorityDocLookups": 1668,
+      "elapsedMs": 97775
+    }
+  },
+  "activeCohort": {
+    "eligible": 20,
+    "requests": 2,
+    "orderDocumentReads": 22,
+    "queries": 2
+  }
+}

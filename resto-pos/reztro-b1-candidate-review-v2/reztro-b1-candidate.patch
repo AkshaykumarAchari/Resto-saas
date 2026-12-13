@@ -1,0 +1,406 @@
+diff --git a/backend/ordering.js b/backend/ordering.js
+--- a/backend/ordering.js
++++ b/backend/ordering.js
+@@ -1,7 +1,7 @@
+ 'use strict';
+ // Accepted order subtotal only. No bill, tax, settlement or KDS transition policy.
+ const { randomUUID } = require('node:crypto');
+-const { fail, identifier, digest, requireCapability } = require('./security');
++const { fail, identifier, isIdentifier, digest, requireCapability } = require('./security');
+ const { notificationRecord } = require('./notificationEngine');
+ const { checkoutHeld } = require('./table-sessions');
+ const { orderInSitting } = require('./order-history');
+@@ -35,6 +35,18 @@
+   if (orderType !== 'dine-in') fail(400, 'UNSUPPORTED_ORDER_TYPE', 'This sitting supports dine-in orders');
+   return { items: lines, orderType, name: text(input.name, 120, 'name'), phone: text(input.phone, 40, 'phone').replace(/\D/g, '') };
+ }
++// Both directions of the durable command relationship must agree. A legacy
++// display label or absent physical table field does not replace command proof.
++function orderCommandMatches(order, orderId, receipt, receiptId, tenant, sessionId, session, tableId, actor) {
++  return !!order && !!receipt && isIdentifier(orderId) && isIdentifier(receiptId) &&
++    orderInSitting(order, tenant, sessionId, session, tableId) &&
++    order.commandReceiptId === receiptId && receipt.operation === 'order' &&
++    receipt.orderId === orderId && receipt.restaurantId === tenant && receipt.sessionId === sessionId &&
++    typeof receipt.fingerprint === 'string' && /^[a-f0-9]{64}$/.test(receipt.fingerprint) &&
++    isIdentifier(receipt.actorId) && order.createdBy?.userId === receipt.actorId &&
++    ['guest', 'staff'].includes(order.createdBy?.kind) &&
++    (!actor || (receipt.actorId === actor.userId && order.createdBy.kind === actor.kind));
++}
+ function createOrdering({ db, sessions, security, resources, now = Date.now }) {
+   async function create(input, actor) {
+     const intent = request(input, actor);
+@@ -51,9 +63,11 @@
+       const previous = await tx.get(receipt);
+       if (previous.exists) {
+         if (previous.data().fingerprint !== fingerprint) fail(409, 'COMMAND_CONFLICT', 'This command was used for different order contents');
+-        const original = await tx.get(db.collection('orders').doc(previous.data().orderId));
++        const saved = previous.data();
++        if (!isIdentifier(saved.orderId)) fail(409, 'ORDER_RECONCILIATION_REQUIRED', 'Order recovery requires staff review');
++        const original = await tx.get(db.collection('orders').doc(saved.orderId));
+         const order = original.data();
+-        if (!order || !orderInSitting(order, fresh.restaurantId, state.doc.id, state.session, state.tableDoc.id)) {
++        if (!orderCommandMatches(order, original.id, saved, key, fresh.restaurantId, state.doc.id, state.session, state.tableDoc.id, fresh)) {
+           fail(409, 'ORDER_RECONCILIATION_REQUIRED', 'Order recovery requires staff review');
+         }
+         return { id: original.id, order, replayed: true };
+@@ -104,15 +118,26 @@
+     const ref = db.collection('orderOutbox').doc(identifier(id)); const lease = randomUUID();
+     const claimed = await db.runTransaction(async tx => {
+       const doc = await tx.get(ref); const row = doc.data();
+-      if (!row || row.sent || row.leaseUntil > now() || row.dueAt > now()) return false;
+-      tx.update(ref, { lease, leaseUntil: now() + 30000, attempts: row.attempts + 1 }); return true;
++      if (!row || row.sent || row.reconciliationRequired || row.leaseUntil > now() || row.dueAt > now()) return null;
++      const order = (await tx.get(db.collection('orders').doc(id))).data();
++      const read = async (name, key) => isIdentifier(key) ? (await tx.get(db.collection(name).doc(key))).data() : undefined;
++      const sitting = await read('tableSessions', order?.sessionId);
++      const table = await read('tables', sitting?.tableDocId);
++      const receipt = await read('sessionCommands', order?.commandReceiptId);
++      const notice = await tx.get(db.collection('notifications').doc(`order-${id}`));
++      if (row.orderId !== id || !isIdentifier(row.restaurantId) || table?.restaurantId !== row.restaurantId ||
++          !orderCommandMatches(order, id, receipt, order?.commandReceiptId, row.restaurantId, order?.sessionId, sitting, sitting?.tableDocId)) {
++        tx.update(ref, { reconciliationRequired: true, reconciliationReason: 'order_command_inconsistent', leaseUntil: 0, dueAt: Number.MAX_SAFE_INTEGER });
++        return null;
++      }
++      tx.update(ref, { lease, leaseUntil: now() + 30000, attempts: row.attempts + 1 });
++      const notification = notice.data();
++      return { id, order, notification: notification?.restaurantId === row.restaurantId && notification.meta?.orderId === id && !notification.deletedAt ? { ...notification, id: notice.id } : null };
+     });
+     if (!claimed) return false;
+     let sent = false;
+     try {
+-      const [order, notification] = await Promise.all([db.collection('orders').doc(id).get(), db.collection('notifications').doc(`order-${id}`).get()]);
+-      if (!order.exists) throw new Error('Missing durable order');
+-      await emit({ id, order: order.data(), notification: notification.exists ? { id: notification.id, ...notification.data() } : null });
++      await emit(claimed);
+       sent = true;
+     } catch { /* Durable intent remains pending; HTTP success describes the committed order. */ }
+     await db.runTransaction(async tx => {
+diff --git a/backend/payments.js b/backend/payments.js
+--- a/backend/payments.js
++++ b/backend/payments.js
+@@ -377,25 +377,41 @@
+     const ref = outboxRef(id), lease = randomUUID();
+     const pending = await db.runTransaction(async tx => {
+       const row = (await tx.get(ref)).data();
+-      if (!row || row.sent || row.leaseUntil > now() || row.dueAt > now()) return null;
++      if (!row || row.sent || row.reconciliationRequired || row.leaseUntil > now() || row.dueAt > now()) return null;
++      const cached = row.result;
++      const tenant = row.restaurantId, sid = cached?.sessionId;
++      const linked = isIdentifier(tenant) && isIdentifier(sid) && cached.paymentId === id && sittingPaymentId(tenant, sid) === id;
++      const session = linked ? (await tx.get(db.collection('tableSessions').doc(sid))).data() : undefined;
++      const proof = linked ? await committedPaymentInTransaction(db, tx, tenant, sid, session) : { state: 'inconsistent' };
++      const p = proof.payment;
++      const consistent = proof.state === 'committed' && cached.ok === true && cached.paidAt === p.paidAt && cached.method === p.method &&
++        amountInPaise(cached.amount) === p.amountMinor && validPaymentOrderIds(cached.orderIds) &&
++        hash([...cached.orderIds].sort()) === hash([...p.orderIds].sort());
++      if (!consistent) {
++        tx.update(ref, { reconciliationRequired: true, reconciliationReason: 'payment_evidence_inconsistent', leaseUntil: 0, dueAt: Number.MAX_SAFE_INTEGER });
++        return null;
++      }
++      const result = { ok: true, paymentId: p.paymentId, sessionId: sid, tableNumber: p.tableNumber ?? session.tableName ?? '', orderIds: p.orderIds,
++        orderNumber: p.orderNumber ?? proof.orders[0].orderNumber ?? '', method: p.method, amount: p.amountMinor / 100, paidAt: p.paidAt };
++      const noticeRef = db.collection('notifications').doc(id);
++      const existing = (await tx.get(noticeRef)).data();
++      const notification = notificationRecord(tenant, { type: 'cash_payment', title: 'Payment received',
++        message: `Table ${result.tableNumber} • Order ${result.orderNumber} paid`, link: 'Order Management',
++        meta: { orderIds: result.orderIds, method: result.method } }, result.paidAt);
++      const existingMatches = existing && existing.restaurantId === tenant && existing.type === notification.type &&
++        existing.title === notification.title && existing.message === notification.message && existing.createdAt === notification.createdAt &&
++        existing.meta?.method === result.method && validPaymentOrderIds(existing.meta?.orderIds) &&
++        hash([...existing.meta.orderIds].sort()) === hash([...p.orderIds].sort());
++      if (!existing) tx.create(noticeRef, notification);
++      // Preserve read/deleted state and do not republish contradictory history.
+       tx.update(ref, { lease, leaseUntil: now() + 30000, attempts: row.attempts + 1 });
+-      return row;
++      return { result, restaurantId: tenant, attempts: row.attempts,
++        notification: !existing ? { ...notification, id } : existingMatches && !existing.deletedAt ? { ...existing, id } : null };
+     });
+     if (!pending) return;
+     let sent = false;
+     try {
+-      const result = pending.result;
+-      const notification = notificationRecord(pending.restaurantId, { type: 'cash_payment', title: 'Payment received',
+-        message: `Table ${result.tableNumber} • Order ${result.orderNumber} paid`, link: 'Order Management',
+-        meta: { orderIds: result.orderIds, method: result.method } }, result.paidAt);
+-      try { await db.collection('notifications').doc(id).create(notification); }
+-      catch (error) {
+-        if (error.code !== 6) {
+-          await emit(result, pending.restaurantId, null);
+-          throw error;
+-        }
+-      }
+-      await emit(result, pending.restaurantId, { id, ...notification });
++      await emit(pending.result, pending.restaurantId, pending.notification);
+       sent = true;
+     } finally {
+       await db.runTransaction(async tx => {
+@@ -405,7 +421,7 @@
+     }
+   }
+   async function drain(emit) {
+-    const pending = await db.collection('paymentOutbox').where('sent', '==', false).limit(25).get();
++    const pending = await db.collection('paymentOutbox').where('sent', '==', false).where('dueAt', '<=', now()).limit(25).get();
+     for (const doc of pending.docs) await dispatch(doc.id, emit);
+   }
+   return { settle, recover, recoverGuest, review, checkout, guestUpi, dispatch, drain };
+diff --git a/backend/test/baseline.test.cjs b/backend/test/baseline.test.cjs
+--- a/backend/test/baseline.test.cjs
++++ b/backend/test/baseline.test.cjs
+@@ -43,11 +43,12 @@
+   const state = { doc: { id: 's' }, tableDoc: { id: 't' }, table: { tableName: 'Current' },
+     session: { restaurantId: 'r', tableDocId: 't', tableName: 'Current' } };
+   const fingerprint = digest(JSON.stringify({ items: [{ id: 'item', quantity: 1, notes: '' }], orderType: 'dine-in', name: '', phone: '' }));
+-  const legacy = { restaurantId: 'r', sessionId: 's', tableNumber: 'Historical', customerName: 'Fixture' };
++  const receiptId = digest(JSON.stringify(['order', 'r', 's', 'guest', 'guest', 'cmd']));
++  const legacy = { restaurantId: 'r', sessionId: 's', tableNumber: 'Historical', customerName: 'Fixture', commandReceiptId: receiptId, createdBy: { kind: 'guest', userId: 'guest' } };
+   let stored;
+   const db = { collection: name => ({ doc: id => ({ name, id }) }),
+     runTransaction: fn => fn({ get: ({ name, id }) => {
+-      if (name === 'sessionCommands') return { exists: true, data: () => ({ fingerprint, orderId: 'original' }) };
++      if (name === 'sessionCommands') return { exists: true, data: () => ({ fingerprint, operation: 'order', restaurantId: 'r', sessionId: 's', actorId: 'guest', orderId: 'original' }) };
+       assert.equal(name, 'orders'); assert.equal(id, 'original');
+       return { exists: !!stored, id, data: () => stored };
+     } }) };
+diff --git a/backend/test/deferred-integrity.test.cjs b/backend/test/deferred-integrity.test.cjs
+new file mode 100644
+--- /dev/null
++++ b/backend/test/deferred-integrity.test.cjs
+@@ -0,0 +1,73 @@
++'use strict';
++const test = require('node:test');
++const assert = require('node:assert/strict');
++const { createOrdering } = require('../ordering');
++const { createPayments } = require('../payments');
++const { digest } = require('../security');
++const clone = value => structuredClone(value);
++const hash = value => digest(JSON.stringify(value));
++// Disposable in-memory service double. Stages writes, enforces read-before-write,
++// and discards staged writes on errors. Does not model Firestore concurrency.
++function memory(seed) {
++  const rows = new Map(Object.entries(clone(seed))); let next = 0; let failCreateKey;
++  const snapshot = ref => ({ id: ref.id, ref, exists: rows.has(ref.key), data: () => clone(rows.get(ref.key)) });
++  const db = { collection(name) {
++    const ref = id => { id ??= 'new-' + ++next; assert.equal(typeof id, 'string'); return { id, key: name + '/' + id,
++      get: async () => snapshot(ref(id)), create: async data => { if (rows.has(name+'/'+id)) throw Object.assign(new Error('exists'), {code:6}); rows.set(name+'/'+id, clone(data)); } }; };
++    const query = (filters = [], maximum = Infinity) => ({ where: (field, op, value) => query([...filters,[field,op,value]], maximum), limit: n => query(filters,n), get: async () => ({ docs: [...rows].filter(([k,v]) => k.startsWith(name+'/') && filters.every(([f,o,x]) => o==='=='?v[f]===x:v[f]<=x)).sort((a,b)=>(a[1].dueAt??0)-(b[1].dueAt??0)).slice(0,maximum).map(([k])=>snapshot(ref(k.slice(name.length+1)))) }) });
++    return { doc: ref, ...query() };
++  }, async runTransaction(fn) {
++    const writes = []; const read = async ref => { assert.equal(writes.length,0,'Firestore requires reads before writes'); return snapshot(ref); };
++    const tx = { get: read, update: (ref,data) => writes.push([ref, data, 'update']), create: (ref,data)=>{ if(ref.key===failCreateKey) { failCreateKey=undefined; throw new Error('synthetic transactional create failure'); } writes.push([ref,data,'create']); } };
++    const result = await fn(tx);
++    for(const [ref,data,op] of writes) { assert.equal(rows.has(ref.key),op==='update'); rows.set(ref.key,clone(op==='update'?{...rows.get(ref.key),...data}:data)); }
++    return result;
++  } };
++  return {db, get:k=>clone(rows.get(k)), set:(k,v)=>rows.set(k,clone(v)), del:k=>rows.delete(k), failNextCreate:k=>{ failCreateKey=k; }};
++}
++const actor = {kind:'guest',userId:'guest',restaurantId:'r',tableSessionId:'s',capabilities:['order.create']};
++const clock = Date.parse('2026-01-01T00:00:00Z');
++const timestamp = new Date(clock).toISOString();
++function orderFixture() {
++  const session = {restaurantId:'r',tableDocId:'t',tableName:'Current',status:'active'};
++  const m = memory({'tableSessions/s':session,'tables/t':{restaurantId:'r',tableName:'Current'}});
++  const body = {commandId:'first',restaurantId:'r',sessionId:'s',tableNumber:'Current',items:[{id:'tea',quantity:1}]};
++  m.set('menuItems/tea',{restaurantId:'r',name:'Tea',price:10,inStock:true});
++  const ordering = createOrdering({db:m.db,sessions:{activeInTransaction: async tx => ({doc:{id:'s',ref:m.db.collection('tableSessions').doc('s')},tableDoc:{id:'t'},table:{tableName:'Current'},session:(await tx.get(m.db.collection('tableSessions').doc('s'))).data()}), requireOrderCapacity: async()=>{}},security:{revalidate:async()=>actor},resources:{serviceScope:async()=>{}},now:()=>clock});
++  return {...m,ordering,body};
++}
++function paymentFixture() {
++  const id='sitting-'+hash(['r','s']); const result={ok:true,paymentId:id,sessionId:'s',tableNumber:'Current',orderNumber:'Ord-1',orderIds:['o'],method:'UPI',amount:16,paidAt:timestamp};
++  const m=memory({'tableSessions/s':{restaurantId:'r',tableDocId:'t',tableName:'Current',status:'closed',paymentId:id,paidAt:timestamp},'tables/t':{restaurantId:'r'},'orders/o':{restaurantId:'r',sessionId:'s',financialStatus:'Paid',paymentId:id,preparationStatus:'New',orderNumber:'Ord-1'},['payments/'+id]:{...result,restaurantId:'r',amountMinor:1600,verification:'staff_verified_external_full_bill'},['paymentOutbox/'+id]:{restaurantId:'r',result,sent:false,attempts:0,dueAt:0,leaseUntil:0}});
++  let time=clock; return {...m,id,result,advance:()=>time+=120000,payments:createPayments({db:m.db,now:()=>time})};
++}
++test('legitimate original order replay is preserved',async()=>{const f=orderFixture(),a=await f.ordering.create(f.body,actor); assert.equal((await f.ordering.create(f.body,actor)).id,a.id); const legacy={...a.order}; delete legacy.tableDocId; f.set('orders/'+a.id,legacy); assert.equal((await f.ordering.create(f.body,actor)).id,a.id);});
++test('order acknowledgement requires the original command relationship',async()=>{const f=orderFixture(),a=await f.ordering.create(f.body,actor),b=await f.ordering.create({...f.body,commandId:'second',items:[{id:'tea',quantity:2}]},actor); const key='sessionCommands/'+a.order.commandReceiptId; f.set(key,{...f.get(key),orderId:b.id}); const before=f.get('orders/'+b.id); await assert.rejects(f.ordering.create(f.body,actor),{code:'ORDER_RECONCILIATION_REQUIRED'}); assert.deepEqual(f.get('orders/'+b.id),before);});
++test('deferred order delivery requires original command relationship',async()=>{const f=orderFixture(),a=await f.ordering.create(f.body,actor); const k='sessionCommands/'+a.order.commandReceiptId; f.set(k,{...f.get(k),orderId:'different'}); let events=0; await f.ordering.dispatch(a.id,()=>events++); assert.equal(events,0); assert.equal(f.get('orderOutbox/'+a.id).sent,false);});
++test('valid payment notification uses committed evidence and is idempotent',async()=>{const f=paymentFixture(); const events=[]; await f.payments.dispatch(f.id,(...args)=>events.push(args)); await f.payments.dispatch(f.id,(...args)=>events.push(args)); assert.equal(events.length,1); assert.equal(events[0][0].amount,16); assert.equal(f.get('notifications/'+f.id).title,'Payment received');});
++test('inconsistent payment must not create or emit an affirmative notice',async()=>{const f=paymentFixture(),key='payments/'+f.id; f.set(key,{...f.get(key),amount:17}); const before=f.get(key); let events=0; await f.payments.dispatch(f.id,()=>events++); assert.equal(events,0); assert.equal(f.get('notifications/'+f.id),undefined); assert.deepEqual(f.get(key),before);});
++test('different commands with identical contents remain distinct',async()=>{const f=orderFixture(),a=await f.ordering.create(f.body,actor),b=await f.ordering.create({...f.body,commandId:'second'},actor); assert.notEqual(a.id,b.id); const k='sessionCommands/'+a.order.commandReceiptId; f.set(k,{...f.get(k),orderId:b.id}); await assert.rejects(f.ordering.create(f.body,actor),{code:'ORDER_RECONCILIATION_REQUIRED'});});
++for(const [label,changes] of [['missing backlink',{commandReceiptId:undefined}],['different actor',{createdBy:{kind:'guest',userId:'other'}}],['wrong parent',{tableDocId:'other'}]]) test('order replay rejects '+label,async()=>{const f=orderFixture(),a=await f.ordering.create(f.body,actor); f.set('orders/'+a.id,{...a.order,...changes}); await assert.rejects(f.ordering.create(f.body,actor),{code:'ORDER_RECONCILIATION_REQUIRED'});});
++test('valid deferred order retries without new records',async()=>{const f=orderFixture(),a=await f.ordering.create(f.body,actor); const events=[]; await f.ordering.dispatch(a.id,e=>events.push(e)); await f.ordering.dispatch(a.id,e=>events.push(e)); assert.equal(events.length,1); assert.equal(events[0].id,a.id); assert.equal(f.get('orderOutbox/'+a.id).sent,true);});
++for(const [label,mutate] of [['missing payment',f=>f.del('payments/'+f.id)],['missing order',f=>f.del('orders/o')],['inconsistent cached amount',f=>{const k='paymentOutbox/'+f.id,r=f.get(k);f.set(k,{...r,result:{...r.result,amount:19}})}],['inconsistent cached identity',f=>{const k='paymentOutbox/'+f.id,r=f.get(k);f.set(k,{...r,result:{...r.result,paymentId:'other'}})}],['unpaid order',f=>{const k='orders/o';f.set(k,{...f.get(k),financialStatus:'Unpaid'})}]]) test('payment worker withholds notice for '+label,async()=>{const f=paymentFixture();mutate(f);let events=0;await f.payments.dispatch(f.id,()=>events++);await f.payments.dispatch(f.id,()=>events++);assert.equal(events,0);assert.equal(f.get('notifications/'+f.id),undefined);assert.equal(f.get('paymentOutbox/'+f.id).reconciliationRequired,true);assert.equal(f.get('paymentOutbox/'+f.id).sent,false);});
++test('payment retry preserves prior notification read and deletion history',async()=>{const f=paymentFixture();await assert.rejects(f.payments.dispatch(f.id,()=>{throw new Error('synthetic transport outage')}));const key='notifications/'+f.id;f.set(key,{...f.get(key),read:true,deletedAt:timestamp});const prior=f.get(key);f.advance();let events=[];await f.payments.dispatch(f.id,(...args)=>events.push(args));assert.equal(events.length,1);assert.equal(events[0][2],null);assert.deepEqual(f.get(key),prior);assert.equal(f.get('paymentOutbox/'+f.id).sent,true);});
++test('held queue entries do not prevent a valid payment from draining',async()=>{const f=paymentFixture(); for(let i=0;i<30;i++)f.set('paymentOutbox/held-'+i,{restaurantId:'r',sent:false,reconciliationRequired:true,dueAt:Number.MAX_SAFE_INTEGER,attempts:0,leaseUntil:0});let events=[];await f.payments.drain((...args)=>events.push(args));assert.equal(events.length,1);assert.equal(events[0][0].paymentId,f.id);});
++
++test('notification store failure leaves committed payment recoverable and worker retry creates exactly one notice', async () => {
++  const f = paymentFixture(), paymentKey = 'payments/' + f.id, outboxKey = 'paymentOutbox/' + f.id;
++  const noticeKey = 'notifications/' + f.id, paymentBefore = f.get(paymentKey), outboxBefore = f.get(outboxKey);
++  const events = [];
++  f.failNextCreate(noticeKey);
++  await assert.rejects(f.payments.dispatch(f.id, (...args) => events.push(args)), /synthetic transactional create failure/);
++  assert.deepEqual(f.get(paymentKey), paymentBefore);
++  assert.deepEqual(f.get(outboxKey), outboxBefore);
++  assert.equal(f.get(noticeKey), undefined);
++  assert.equal(events.length, 0);
++  await f.payments.dispatch(f.id, (...args) => events.push(args));
++  const notice = f.get(noticeKey);
++  await f.payments.dispatch(f.id, (...args) => events.push(args));
++  assert.equal(events.length, 1);
++  assert.deepEqual(f.get(noticeKey), notice);
++  assert.equal(f.get(outboxKey).sent, true);
++  assert.deepEqual(f.get(paymentKey), paymentBefore);
++});
+diff --git a/backend/scripts/run-tests.cjs b/backend/scripts/run-tests.cjs
+--- a/backend/scripts/run-tests.cjs
++++ b/backend/scripts/run-tests.cjs
+@@ -44,7 +44,7 @@
+ const args = ['--require', path.resolve(__dirname, '../test/network-guard.cjs'), '--test',
+   // Isolate suites sharing one emulator; explicit transaction races within suites remain concurrent.
+   ...(emulator ? ['--test-concurrency=1'] : []),
+-  ...(tableScope ? tableTests : socket ? ['test/socket-security.test.cjs'] : writeAudit ? ['test/write-suspension-audit.test.cjs'] : lifecycle ? ['test/area-suspension.test.cjs', 'test/session-lifecycle.test.cjs', 'test/ordering.test.cjs', 'test/platform.test.cjs', 'test/socket-security.test.cjs'] : area ? ['test/area-suspension.test.cjs'] : platform ? ['test/platform.test.cjs'] : browser ? ['test/frontend-security.test.cjs'] : emulator ? ['test/write-suspension-audit.test.cjs', 'test/area-suspension.test.cjs', 'test/emulator.test.cjs', 'test/security.test.cjs', 'test/socket-security.test.cjs', 'test/session-lifecycle.test.cjs', 'test/ordering.test.cjs', 'test/platform.test.cjs'] : ['test/baseline.test.cjs'])];
++  ...(tableScope ? tableTests : socket ? ['test/socket-security.test.cjs'] : writeAudit ? ['test/write-suspension-audit.test.cjs'] : lifecycle ? ['test/area-suspension.test.cjs', 'test/session-lifecycle.test.cjs', 'test/ordering.test.cjs', 'test/platform.test.cjs', 'test/socket-security.test.cjs'] : area ? ['test/area-suspension.test.cjs'] : platform ? ['test/platform.test.cjs'] : browser ? ['test/frontend-security.test.cjs'] : emulator ? ['test/write-suspension-audit.test.cjs', 'test/area-suspension.test.cjs', 'test/emulator.test.cjs', 'test/security.test.cjs', 'test/socket-security.test.cjs', 'test/session-lifecycle.test.cjs', 'test/ordering.test.cjs', 'test/platform.test.cjs'] : ['test/baseline.test.cjs', 'test/deferred-integrity.test.cjs'])];
+ const result = spawnSync(process.execPath, args, { cwd: path.resolve(__dirname, '..'), env, stdio: 'inherit' });
+ if (result.error) throw result.error;
+ process.exitCode = result.status ?? 1;
+diff --git a/firestore.indexes.json b/firestore.indexes.json
+--- a/firestore.indexes.json
++++ b/firestore.indexes.json
+@@ -1,5 +1,13 @@
+ {
+   "indexes": [
++    {
++      "collectionGroup": "paymentOutbox",
++      "queryScope": "COLLECTION",
++      "fields": [
++        { "fieldPath": "sent", "order": "ASCENDING" },
++        { "fieldPath": "dueAt", "order": "ASCENDING" }
++      ]
++    },
+     {
+       "collectionGroup": "orders",
+       "queryScope": "COLLECTION",
+diff --git a/backend/test/ordering.test.cjs b/backend/test/ordering.test.cjs
+--- a/backend/test/ordering.test.cjs
++++ b/backend/test/ordering.test.cjs
+@@ -236,6 +236,32 @@
+       await assert.rejects(ordering.create({ ...f.body, commandId: randomUUID() }, principal), { status: 403 });
+       assert.equal((await ownOrders(f)).size, 1);
+     });
++    await t.test('inconsistent durable command linkage withholds replay and deferred order delivery', async () => {
++      const f = await fixture();
++      const first = await ordering.create(f.body, f.principal);
++      const second = await ordering.create({ ...f.body, commandId: randomUUID(),
++        items: [{ id: f.itemId, quantity: 3 }] }, f.principal);
++      const receipt = doc('sessionCommands', first.order.commandReceiptId);
++      await receipt.update({ orderId: second.id });
++      const refs = [receipt, doc('orders', first.id), doc('orders', second.id), doc('notifications', `order-${first.id}`)];
++      const before = await Promise.all(refs.map(ref => ref.get()));
++      await assert.rejects(ordering.create(f.body, f.principal), { status: 409, code: 'ORDER_RECONCILIATION_REQUIRED' });
++      let deliveries = 0;
++      assert.equal(await ordering.dispatch(first.id, () => { deliveries++; }), false);
++      assert.equal(deliveries, 0);
++      const held = await data('orderOutbox', first.id);
++      assert.equal(held.sent, false);
++      assert.equal(held.reconciliationRequired, true);
++      assert.equal(held.reconciliationReason, 'order_command_inconsistent');
++      assert.equal(await ordering.dispatch(second.id, ({ id }) => { assert.equal(id, second.id); deliveries++; }), true);
++      assert.equal(deliveries, 1);
++      const after = await Promise.all(refs.map(ref => ref.get()));
++      for (let i = 0; i < refs.length; i++) {
++        assert.deepEqual(after[i].data(), before[i].data());
++        assert.deepEqual(after[i].updateTime, before[i].updateTime);
++      }
++      assert.equal((await ownOrders(f)).size, 2);
++    });
+     await t.test('durable delivery failure, leased retry and restart never duplicate the order or notification', async () => {
+       const f = await fixture(); const accepted = await ordering.create(f.body, f.principal);
+       assert.equal(await ordering.dispatch(accepted.id, () => { throw new Error('Synthetic transport outage'); }), false);
+diff --git a/backend/test/write-suspension-audit.test.cjs b/backend/test/write-suspension-audit.test.cjs
+--- a/backend/test/write-suspension-audit.test.cjs
++++ b/backend/test/write-suspension-audit.test.cjs
+@@ -15,6 +15,7 @@
+   const rates = ['ip:127.0.0.1', 'platform:ip:127.0.0.1', `ip:${staffFixtureIp}`].map(key => db.collection('authRateLimits').doc(digest(key)));
+   const oldRates = await Promise.all(rates.map(ref => ref.get()));
+   let application, base, platform, armed, failPaymentNotification = false, failPaymentBroadcast = false;
++  let paymentNotificationFailures = 0;
+   const owners = [], events = [], uploads = [];
+   const successfulAudits = async () => (await db.collection('securityAudit').where('restaurantId', '==', tenants[0]).get()).docs.filter(doc => doc.data().outcome === 'allowed').length;
+   const waitAt = async boundary => {
+@@ -23,7 +24,7 @@
+   };
+   const wrapDoc = ref => new Proxy(ref, { get(target, key) {
+     if (key === 'create' && failPaymentNotification && target.path.startsWith('notifications/sitting-')) {
+-      return async () => { throw new Error('Synthetic notification store failure'); };
++      return async () => { paymentNotificationFailures++; throw new Error('Synthetic notification store failure'); };
+     }
+     if (['update', 'delete', 'set'].includes(key)) return async (...args) => {
+       await waitAt(`${target.path}:${key}`); return target[key](...args);
+@@ -32,6 +33,20 @@
+   } });
+   const wrapped = new Proxy(db, { get(target, key) {
+     if (key === 'runTransaction') return (fn, ...options) => {
++      // Payment notification creation now shares the worker's validation transaction.
++      // Inject the same store failure at that boundary, not just at DocumentReference.create.
++      const original = fn;
++      fn = tx => original(new Proxy(tx, { get(target, key) {
++        if (key === 'create') return (ref, ...args) => {
++          if (failPaymentNotification && ref.path.startsWith('notifications/sitting-')) {
++            paymentNotificationFailures++;
++            throw new Error('Synthetic notification store failure');
++          }
++          return target.create(ref, ...args);
++        };
++        const value = Reflect.get(target, key);
++        return typeof value === 'function' ? value.bind(target) : value;
++      } }));
+       const control = armed?.transaction ? armed : null;
+       if (!control) return target.runTransaction(fn, ...options);
+       if (control.skip > 0) { control.skip--; return target.runTransaction(fn, ...options); }
+@@ -260,6 +275,7 @@
+       const commandId = randomUUID();
+       const settlement = { commandId, sessionId: a.sitting.id, orderIds: hold.data.orderIds, holdId: hold.data.holdId,
+         amount: 1, method: 'UPI', verifiedFullBill: true };
++      const failuresBefore = paymentNotificationFailures;
+       failPaymentNotification = true;
+       try {
+         const response = await fetch(base + route, { method: 'POST', headers: { Origin: config.origins[0],
+@@ -268,6 +284,7 @@
+         assert.equal(response.status, 200);
+         await response.body.cancel();
+       } finally { failPaymentNotification = false; }
++      assert.ok(paymentNotificationFailures > failuresBefore, 'Notification store failure must actually occur');
+       const recovered = await call('GET', `${route}/${commandId}`, undefined, actor);
+       assert.equal(recovered.data.amount, 1);
+       assert.equal(recovered.data.replayed, true);
+@@ -1642,6 +1659,42 @@
+       assert.equal(staffRecovery.data.paymentId, id);
+       assert.equal(staffRecovery.data.replayed, true);
+     });
++    await t.test('deferred payment notice requires coherent canonical evidence in its creation transaction', async () => {
++      const f = await upiFixture();
++      const failuresBefore = paymentNotificationFailures;
++      let settled;
++      failPaymentNotification = true;
++      try { settled = await cashSettlement(f); }
++      finally { failPaymentNotification = false; }
++      assert.equal(settled.status, 200);
++      assert.ok(paymentNotificationFailures > failuresBefore);
++      const id = settled.data.paymentId;
++      const payment = db.collection('payments').doc(id);
++      const outbox = db.collection('paymentOutbox').doc(id);
++      const notice = db.collection('notifications').doc(id);
++      assert.equal((await notice.get()).exists, false);
++      assert.equal((await outbox.get()).data().sent, false);
++      // Model an already-inconsistent historical record using disposable data.
++      await payment.update({ amount: settled.data.amount + 1 });
++      const refs = [payment, f.ref, f.sitting];
++      const before = await Promise.all(refs.map(ref => ref.get()));
++      const worker = require('../payments').createPayments({ db });
++      let publications = 0;
++      await worker.dispatch(id, () => { publications++; });
++      await worker.dispatch(id, () => { publications++; });
++      assert.equal(publications, 0);
++      assert.equal((await notice.get()).exists, false);
++      const held = (await outbox.get()).data();
++      assert.equal(held.sent, false);
++      assert.equal(held.reconciliationRequired, true);
++      assert.equal(held.reconciliationReason, 'payment_evidence_inconsistent');
++      const after = await Promise.all(refs.map(ref => ref.get()));
++      for (let i = 0; i < refs.length; i++) {
++        assert.deepEqual(after[i].data(), before[i].data());
++        assert.deepEqual(after[i].updateTime, before[i].updateTime);
++      }
++      assert.equal((await db.collection('payments').where('sessionId', '==', f.sitting.id).get()).size, 1);
++    });
+     await t.test('guest receipt denies expired, revoked, forged, staff and foreign-sitting access', async () => {
+       const f = await upiFixture(), sameTenant = await upiFixture(), foreign = await upiFixture(1);
+       const expired = await f.issue(), revoked = await f.issue();

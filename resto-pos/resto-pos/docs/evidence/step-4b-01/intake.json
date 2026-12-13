@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-12T11:16:39.434084+05:30",
+  "head": "b863cade9876afa44799d187cba23b382702bbf2",
+  "candidate": {
+    "manifest": "docs/evidence/step-4a-f3-independent-reacceptance-v3/reviewed-candidate.sha256",
+    "sha256": "cf501b1fee610f577e5e68a5e9bc4bbcdd8d8ce057dfeb2c7b651cbaaeae9b6d",
+    "entries": 882
+  },
+  "protected": {
+    "manifest": "backend/node_modules/.cache/reztro-4a-access-independent-20261204/protected.sha256",
+    "sha256": "bb1faf5101a261a9efc2a9644b645ee1d08f7547684b194fd13f9dc90dc2df42",
+    "entries": 51
+  },
+  "node": "v26.13.1",
+  "locks": {
+    "backend/package-lock.json": "40f369c21a55cea3ebeb436ccb00b4e897fdcc4e621e8efa4ff175c25cc8a3bc",
+    "frontend/package-lock.json": "4e3a6e74dbbff3ef43228caff4021ddb7a1a1175dc5eab1a9e9c6a8f2071dca0"
+  },
+  "ownerListeners": [
+    "TCP    0.0.0.0:5173           0.0.0.0:0              LISTENING       34548",
+    "TCP    127.0.0.1:5000         0.0.0.0:0              LISTENING       32924",
+    "TCP    127.0.0.1:8085         0.0.0.0:0              LISTENING       8656",
+    "TCP    127.0.0.1:9150         0.0.0.0:0              LISTENING       8656"
+  ],
+  "approvals": [
+    "H01a",
+    "H01b",
+    "H02",
+    "H07"
+  ]
+}

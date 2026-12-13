@@ -1,0 +1,590 @@
+/* Container to match Orders Management padding and background */
+.promo-container {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  animation: fadeIn 0.3s ease;
+  background: var(--bg-main, #f9f4f0);
+  color: var(--text-main, #131313);
+  padding: 16px;
+  /* Matches Orders page padding */
+  min-height: 100vh;
+}
+
+/* Minimalist Tabs - Mobile Scrollable */
+.promo-tabs {
+  display: flex;
+  gap: 16px;
+  border-bottom: 1px solid var(--border, #F3F4F6);
+  padding-bottom: 1px;
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: none;
+}
+
+.promo-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.promo-tab-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted, #8a8a8a);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 7px 0;
+  cursor: pointer;
+  position: relative;
+  transition: color 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.promo-tab-btn:hover {
+  color: var(--text-main, #131313);
+}
+
+.promo-tab-btn.active {
+  color: var(--accent-orange, #ff6d22);
+}
+
+.promo-tab-btn.active::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--accent-orange, #ff6d22);
+  border-radius: 2px 2px 0 0;
+}
+
+/* Minimal Cards with Box Shadow */
+.promo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 14px;
+}
+
+.promo-card {
+  background: var(--bg-card, #FFFFFF);
+  border: 1px solid var(--border, #F3F4F6);
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  /* Added shadow to match Orders */
+}
+
+.promo-card-header {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-main, #131313);
+  margin-top: 0;
+  margin-bottom: 5px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.promo-subtitle {
+  font-size: 11px;
+  color: var(--text-muted, #8a8a8a);
+  margin-bottom: 14px;
+  line-height: 1.4;
+}
+
+/* Forms - Alignment Fixes */
+.promo-form-row {
+  display: flex;
+  align-items: center;
+  /* Changed from flex-end to center to align inputs and '=' sign better */
+  gap: 8px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+  /* Allows wrapping on smaller screens instead of squishing */
+}
+
+.promo-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 90px;
+  /* Prevents inputs from getting too narrow */
+}
+
+.promo-input-group label {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-muted, #8a8a8a);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.math-symbol {
+  font-size: 14px;
+  font-weight: bold;
+  color: var(--text-muted, #8a8a8a);
+  padding-bottom: 3px;
+  /* Aligns visually with the inputs */
+}
+
+.promo-input,
+.promo-select {
+  background: var(--bg-main, #f9f4f0);
+  border: 1px solid var(--border, #F3F4F6);
+  /* Hardcoded: promo page uses light backgrounds, --text-main in Stitch dark theme is white and would be invisible */
+  color: white;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  outline: none;
+  transition: all 0.2s;
+  width: 100%;
+  box-sizing: border-box;
+  /* Ensures padding doesn't affect total width */
+}
+
+.promo-input::placeholder {
+  color: #9ca3af;
+}
+
+.promo-input:focus,
+.promo-select:focus {
+  border-color: var(--accent-orange, #ff6d22);
+  background: #fff;
+  /* Keep text dark on the hardcoded white focus background */
+  color: #131313;
+  box-shadow: 0 0 0 3px var(--accent-light, #ffeee0);
+}
+
+.promo-btn {
+  background: var(--accent-orange, #ff6d22);
+  color: #fff;
+  border: none;
+  padding: 7px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  /* Fixed height to match inputs */
+  align-self: flex-end;
+  /* Aligns bottom edge with inputs */
+}
+
+.promo-btn:hover {
+  opacity: 0.9;
+}
+
+/* Tables */
+.promo-table-container {
+  max-height: 200px;
+  overflow-y: auto;
+  overflow-x: auto;
+  border: 1px solid var(--border, #F3F4F6);
+  border-radius: 6px;
+  background: var(--bg-card, #FFFFFF);
+}
+
+.promo-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  min-width: 400px;
+}
+
+.promo-table th {
+  background: var(--bg-main, #f9f4f0);
+  color: var(--text-muted, #8a8a8a);
+  font-weight: 600;
+  text-align: left;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border, #F3F4F6);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  text-transform: uppercase;
+  font-size: 10px;
+}
+
+.promo-table td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border, #F3F4F6);
+  color: var(--text-main, #131313);
+}
+
+.promo-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* Tags & Buttons */
+.promo-tag {
+  background: var(--bg-main, #f9f4f0);
+  color: var(--text-main, #131313);
+  padding: 3px 6px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid var(--border, #F3F4F6);
+}
+
+.promo-tag.orange {
+  color: var(--accent-orange, #ff6d22);
+  background: var(--accent-light, #ffeee0);
+  border-color: transparent;
+}
+
+.promo-tag.green {
+  color: #16a34a;
+  background: #dcfce7;
+  border-color: transparent;
+}
+
+.promo-btn-icon {
+  background: transparent;
+  border: none;
+  color: #ef4444;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  transition: background 0.2s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.promo-btn-icon:hover {
+  background: #fee2e2;
+}
+
+.promo-wa-btn {
+  background: #22c55e;
+  color: #fff;
+  text-decoration: none;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: background 0.2s;
+}
+
+.promo-wa-btn:hover {
+  background: #16a34a;
+}
+
+/* Banners */
+.promo-banner-preview {
+  width: 100%;
+  height: 90px;
+  background-color: var(--bg-main, #f9f4f0);
+  border: 1px dashed var(--border, #F3F4F6);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted, #8a8a8a);
+  font-size: 11px;
+  margin-bottom: 10px;
+  background-size: cover;
+  background-position: center;
+}
+
+.promo-banner-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg-main, #f9f4f0);
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border, #F3F4F6);
+  margin-bottom: 8px;
+}
+
+.promo-banner-item img {
+  width: 50px;
+  height: 32px;
+  border-radius: 3px;
+  object-fit: cover;
+  margin-right: 10px;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- MOBILE RESPONSIVE MEDIA QUERIES --- */
+@media (max-width: 768px) {
+
+  .promo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+  }
+
+  .promo-container {
+    padding: 12px;
+  }
+
+
+  .promo-form-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .promo-form-row .promo-input-group {
+    max-width: 100% !important;
+  }
+
+  .math-symbol {
+    display: none;
+  }
+
+  .promo-btn {
+    width: 100%;
+    padding: 8px;
+  }
+}
+
+
+/* --- GROUPED BANNER UI --- */
+.banner-grouped-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  /* 🚀 Translucent dark background so white text is visible on light themes */
+  background: rgba(19, 19, 19, 0.85);
+  padding: 8px 14px;
+  border-radius: 8px;
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* 🚀 Puts text and images side-by-side */
+.banner-grouped-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.banner-grouped-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.banner-grouped-info strong {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.banner-grouped-info span {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--accent-orange, #ff6d22);
+  margin-top: 2px;
+}
+
+.banner-grouped-thumbs {
+  display: flex;
+  align-items: center;
+}
+
+.banner-grouped-thumbs img {
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  object-fit: cover;
+  margin-left: -10px;
+  border: 2px solid rgba(19, 19, 19, 0.85);
+  background: transparent;
+  /* 🚀 Transparent background */
+}
+
+.banner-grouped-thumbs img:first-child {
+  margin-left: 0;
+}
+
+.banner-view-btn {
+  background: var(--accent-orange, #ff6d22);
+  border: none;
+  color: #fff;
+  font-weight: 700;
+  font-size: 11px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+
+/* --- BANNERS MODAL (POPUP) --- */
+.promo-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.promo-modal {
+  background: var(--bg-card, #fff);
+  padding: 16px;
+  border-radius: 10px;
+  width: 90%;
+  max-width: 480px;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  position: relative;
+  color: var(--text-main, #131313);
+}
+
+/* Ensure banner items inside the modal look clean */
+.promo-modal .promo-banner-item {
+  background: var(--bg-main, #f9f4f0);
+  border: 1px solid var(--border, #F3F4F6);
+  padding: 10px;
+  border-radius: 8px;
+}
+
+/* --- CRM WHATSAPP CAMPAIGN MODAL --- */
+.crm-campaign-modal {
+  background: var(--bg-card, #fff);
+  padding: 18px;
+  border-radius: 10px;
+  width: 92%;
+  max-width: 640px;
+  max-height: 88vh;
+  overflow-y: auto;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  color: var(--text-main, #131313);
+}
+
+.crm-modal-body {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.crm-modal-left {
+  flex: 1 1 280px;
+  min-width: 260px;
+}
+
+.crm-modal-right {
+  flex: 0 0 240px;
+}
+
+.crm-message-textarea {
+  background: var(--bg-main, #f9f4f0);
+  border: 1px solid var(--border, #F3F4F6);
+  color: white;
+  padding: 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  outline: none;
+  width: 100%;
+  box-sizing: border-box;
+  resize: vertical;
+  font-family: inherit;
+  line-height: 1.5;
+}
+
+.crm-message-textarea:focus {
+  border-color: var(--accent-orange, #ff6d22);
+  background: #fff;
+  color: #131313;
+  box-shadow: 0 0 0 3px var(--accent-light, #ffeee0);
+}
+
+/* Phone mockup */
+.crm-phone-mockup {
+  background: #0b141a;
+  border-radius: 16px;
+  padding: 10px;
+  border: 3px solid #1f1f1f;
+}
+
+.crm-chat-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 6px 10px 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+.crm-chat-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--accent-orange, #ff6d22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+}
+
+.crm-chat-body {
+  padding: 12px 6px;
+  min-height: 140px;
+  display: flex;
+  align-items: flex-start;
+}
+
+.crm-chat-bubble {
+  background: #005c4b;
+  color: #fff;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  max-width: 100%;
+  word-break: break-word;
+}
+
+/* Mobile responsive */
+@media (max-width: 640px) {
+  .crm-modal-body {
+    flex-direction: column;
+  }
+
+  .crm-modal-right {
+    flex: 1 1 auto;
+    order: -1;
+    /* preview on top for mobile so it's visible without scrolling far */
+  }
+
+  .crm-campaign-modal {
+    width: 94%;
+    padding: 14px;
+  }
+}

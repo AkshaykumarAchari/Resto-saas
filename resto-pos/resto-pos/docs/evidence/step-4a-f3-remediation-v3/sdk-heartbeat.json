@@ -1,0 +1,27 @@
+{
+  "startedAt": "2026-12-12T09:37:19.413093+05:30",
+  "finishedAt": "2026-12-12T09:37:23.472288+05:30",
+  "cwd": ".",
+  "command": [
+    "node",
+    "--test",
+    "docs/evidence/step-4a-f3-independent-reacceptance-v1/sdk-heartbeat.test.cjs"
+  ],
+  "exit": 0,
+  "counts": {
+    "tests": 1,
+    "pass": 1,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "log": "docs/evidence/step-4a-f3-remediation-v3/sdk-heartbeat.log",
+  "logSha256": "62109e9111573104b3e92473348b08a3cf62dec5c9acda6ff1687367c80a3609",
+  "inputs": "docs/evidence/step-4a-f3-remediation-v3/sdk-heartbeat.inputs.sha256",
+  "inputsSha256": "49abfdf07505ccd142d85074a4bdc96288eaf1d9124c7199a2c9e99e94490305",
+  "environment": {
+    "NODE_ENV": "test",
+    "FIREBASE_PROJECT_ID": "demo-reztro-f3-v3-sdk",
+    "FIRESTORE_EMULATOR_HOST": "127.0.0.1:28085"
+  }
+}

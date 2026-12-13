@@ -1,0 +1,333 @@
+/* ===========================================================================
+   THERMAL RECEIPT PREVIEW
+=========================================================================== */
+.bt-preview-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 20px;
+}
+
+.bt-preview-hint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--accent-light);
+  border: 1px solid #FFE0C8;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-size: 12px;
+  color: var(--accent-orange);
+  font-weight: 600;
+  max-width: 480px;
+  width: 100%;
+  line-height: 1.4;
+}
+
+/* Paper */
+.bt-receipt-paper {
+  width: 340px;
+  background: #fdfdfd;
+  box-shadow:
+    0 0 0 1px #e0dcd8,
+    0 8px 40px rgba(0, 0, 0, 0.12),
+    0 2px 8px rgba(0, 0, 0, 0.06);
+  border-radius: 4px;
+  font-family: 'Courier New', 'Courier', monospace;
+  color: #1a1a1a;
+  position: relative;
+}
+
+/* Perforated edge */
+.bt-receipt-perf {
+  height: 14px;
+  background: radial-gradient(circle at 50% 50%, var(--bg-main) 6px, transparent 7px);
+  background-size: 18px 14px;
+  background-position: -9px 0;
+}
+
+.bt-receipt-perf.top {
+  border-bottom: 1px dashed #ddd;
+}
+
+.bt-receipt-perf.bottom {
+  border-top: 1px dashed #ddd;
+}
+
+.bt-receipt-body {
+  padding: 16px 20px;
+  position: relative;
+}
+
+/* Header */
+.bt-receipt-header {
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+/* .bt-receipt-logo {
+  max-width: 80px;
+  max-height: 40px;
+  object-fit: contain;
+  margin-bottom: 10px;
+  position: relative;
+  left: 45%;
+} */
+.bt-receipt-logo {
+  max-width: 80px;
+  max-height: 40px;
+  object-fit: contain;
+  margin: 0 auto 10px auto;
+  display: block;
+}
+
+.bt-receipt-store {
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  margin: 0 0 4px 0;
+  text-transform: uppercase;
+  font-family: 'Courier New', monospace;
+}
+
+.bt-receipt-address {
+  font-size: 10px;
+  color: #555;
+  margin: 2px 0;
+  line-height: 1.4;
+}
+
+/* Dashes */
+.bt-receipt-dashes {
+  border-top: 1px dashed #bbb;
+  margin: 8px 0;
+  position: relative;
+}
+
+.UPI-Qr-phote {
+  position: relative;
+}
+
+
+/* .UPI-Qr-phote img {
+  position: relative;
+  left: 33.5%;
+} */
+.UPI-Qr-phote img {
+  display: block;
+  margin: 0 auto;
+}
+
+/* Center label */
+.bt-receipt-center {
+  text-align: center;
+  margin: 4px 0;
+}
+
+.bt-receipt-invoice-type {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #555;
+}
+
+/* Meta rows */
+.bt-receipt-meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px 10px;
+  margin: 6px 0;
+}
+
+.bt-receipt-meta-label {
+  font-size: 10px;
+  color: #777;
+}
+
+.bt-receipt-meta-val {
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* Regulatory */
+.bt-receipt-reg {
+  margin: 4px 0;
+}
+
+.bt-receipt-reg p {
+  font-size: 10px;
+  margin: 2px 0;
+  color: #444;
+}
+
+.bt-receipt-reg strong {
+  font-weight: 700;
+}
+
+/* Item header */
+.bt-receipt-item-header {
+  display: grid;
+  grid-template-columns: 2fr 0.7fr 1fr 1fr;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #444;
+  margin: 4px 0 2px;
+}
+
+/* Item rows */
+.bt-receipt-item-row {
+  display: grid;
+  grid-template-columns: 2fr 0.7fr 1fr 1fr;
+  font-size: 10.5px;
+  margin: 3px 0;
+  line-height: 1.5;
+}
+
+.bt-ri-name {
+  font-weight: 600;
+  word-break: break-word;
+}
+
+.bt-ri-qty,
+.bt-ri-rate,
+.bt-ri-amt {
+  text-align: right;
+}
+
+/* Column header aliases */
+.bt-rih-item {}
+
+.bt-rih-qty,
+.bt-rih-rate,
+.bt-rih-amt {
+  text-align: right;
+}
+
+/* Summary rows */
+.bt-receipt-sum-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 600;
+  margin: 3px 0;
+}
+
+.bt-receipt-sum-row.small {
+  font-size: 10px;
+  font-weight: 500;
+  color: #444;
+}
+
+.bt-receipt-sum-row.muted {
+  color: #888;
+}
+
+/* Grand Total */
+.bt-receipt-grand-total {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 900;
+  padding: 4px 0;
+  letter-spacing: 0.03em;
+}
+
+/* GST Summary Table */
+.bt-receipt-gst-table {
+  margin: 4px 0;
+}
+
+.bt-rgt-header,
+.bt-rgt-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  font-size: 9px;
+  gap: 2px;
+}
+
+.bt-rgt-header {
+  font-weight: 700;
+  color: #555;
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+
+.bt-rgt-row>span {
+  text-align: right;
+  font-size: 9.5px;
+}
+
+.bt-rgt-header>span:first-child,
+.bt-rgt-row>span:first-child {
+  text-align: left;
+}
+
+/* Footer text */
+.bt-receipt-footer-text {
+  text-align: center;
+  margin-top: 8px;
+}
+
+.bt-receipt-thankyou {
+  font-size: 11px;
+  font-weight: 700;
+  margin: 4px 0;
+}
+
+.bt-receipt-terms {
+  font-size: 9px;
+  color: #666;
+  margin: 4px 0;
+  line-height: 1.5;
+}
+
+.bt-receipt-powered {
+  font-size: 9px;
+  color: #bbb;
+  margin-top: 8px;
+  letter-spacing: 0.05em;
+}
+
+/* ── Download Bill Button ── */
+.bt-download-btn {
+  width: 100%;
+  padding: 12px;
+  background: #111;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 8px;
+  letter-spacing: 0.3px;
+}
+
+.bt-download-btn:hover {
+  background: #222;
+}
+
+/* ── Print: only show receipt ── */
+@media print {
+  * {
+    visibility: hidden !important;
+  }
+
+  #pm-printable-receipt,
+  #pm-printable-receipt * {
+    visibility: visible !important;
+  }
+
+  #pm-printable-receipt {
+    position: fixed !important;
+    top: 0 !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    box-shadow: none !important;
+    background: #fff !important;
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "start": "2026-12-12T11:29:29.946176+05:30",
+  "end": "2026-12-12T11:29:33.644260+05:30",
+  "cwd": ".",
+  "command": [
+    "node",
+    "scripts/run-route-inventory.cjs",
+    "--check"
+  ],
+  "exit": 0,
+  "firestore": null,
+  "listenersAfter": [],
+  "counts": {
+    "tests": null,
+    "pass": null,
+    "fail": null,
+    "skipped": null,
+    "cancelled": null
+  },
+  "log": "docs/evidence/step-4b-01/c-inventory.log",
+  "logSha256": "6759a1fae1e1af45ef1715acead513fedf84c13181ec1ecae8c5e5c1a0572d3a",
+  "inputs": "docs/evidence/step-4b-01/c-inventory.inputs.sha256",
+  "inputsSha256": "08eb4d129eeb09b8f602ea11cec1beb5daaf57de13ce37f843d8f6dbe72fffa1"
+}

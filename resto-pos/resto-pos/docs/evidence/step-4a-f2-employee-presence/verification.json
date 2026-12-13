@@ -1,0 +1,505 @@
+{
+  "verdict": "PASS",
+  "updatedAt": "2026-12-11T16:09:14.549836+05:30",
+  "baseline": {
+    "time": "2026-12-11T15:09:26.855171+05:30",
+    "input": "docs/STEP_4A_F1_REMEDIATION_V2.sha256",
+    "inputDigest": "c27a0c47598f6a5c9f69894cb1e0878b3477b9318128755d5b72bc764980f29c",
+    "candidateCount": 347,
+    "candidateMismatch": [],
+    "protectedCount": 51,
+    "protectedDigest": "bb1faf5101a261a9efc2a9644b645ee1d08f7547684b194fd13f9dc90dc2df42",
+    "protectedMismatch": [],
+    "same": 323,
+    "modified": [
+      "IMPLEMENTATION_GUARDRAILS.md",
+      "frontend/src/pages/kitchen/KitchenGatekeeper.tsx",
+      "frontend/src/pages/staff-dashboard/StaffGatekeeper.css",
+      "frontend/src/pages/staff-dashboard/StaffGatekeeper.tsx",
+      "frontend/src/utils/employeeSignIn.ts",
+      "frontend/test/public-identifiers.test.cjs"
+    ],
+    "added": [
+      "backend/test/employee-id-signin-browser.cjs",
+      "docs/STEP_4A_F1_INDEPENDENT_REACCEPTANCE_V1.md",
+      "docs/STEP_4A_F1_REMEDIATION_V1.sha256",
+      "docs/STEP_4A_F1_REMEDIATION_V2.md",
+      "docs/evidence/step-4a-f1-independent-reacceptance-v1/f1-admin-alias.png",
+      "docs/evidence/step-4a-f1-independent-reacceptance-v1/f1-kitchen-alias.png",
+      "docs/evidence/step-4a-f1-independent-reacceptance-v1/f1-staff-dashboard-alias.png",
+      "docs/evidence/step-4a-f1-independent-reacceptance-v1/f1-v1-admin-profile.png",
+      "docs/evidence/step-4a-f1-independent-reacceptance-v1/f1-v1-platform.png",
+      "docs/evidence/step-4a-f1-independent-reacceptance-v1/f1-v1-staff-directory.png",
+      "docs/evidence/step-4a-f1-independent-reacceptance-v1/manual-canonical-kitchen.png",
+      "docs/evidence/step-4a-f1-independent-reacceptance-v1/manual-canonical-staff-dashboard.png",
+      "docs/evidence/step-4a-f1-independent-reacceptance-v1/verification.json",
+      "docs/evidence/step-4a-f1-remediation-v2/kitchen-legacy-option.png",
+      "docs/evidence/step-4a-f1-remediation-v2/kitchen-public-entry.png",
+      "docs/evidence/step-4a-f1-remediation-v2/staff-dashboard-legacy-option.png",
+      "docs/evidence/step-4a-f1-remediation-v2/staff-dashboard-public-entry.png",
+      "docs/evidence/step-4a-f1-remediation-v2/verification.json"
+    ],
+    "missing": [],
+    "unexplainedPaths": [],
+    "ownerListeners": []
+  },
+  "baselineReproduction": {
+    "command": [
+      "node",
+      "backend\\node_modules\\.cache\\reztro-4a-f2-employee-presence\\baseline.cjs"
+    ],
+    "project": "demo-reztro-f2-presence-red",
+    "exit": 0,
+    "counts": {
+      "tests": 6,
+      "pass": 6,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0
+    },
+    "log": "docs/evidence/step-4a-f2-employee-presence/runs/baseline.log",
+    "logSha256": "95d91ee64c1a3bd50c45de39a2eefe8d51f96042ba879cc3b1a7ce7965b41b7b"
+  },
+  "modifiedAcceptedEntries": [
+    "ARCHITECTURE_DECISIONS.md",
+    "DECISION_REGISTER.md",
+    "ENGINEERING_ROADMAP.md",
+    "P0_ROUTE_EVENT_INVENTORY.md",
+    "backend/config/runtime.js",
+    "backend/scripts/run-emulator.cjs",
+    "backend/scripts/run-tests.cjs",
+    "backend/security-policy.js",
+    "backend/security-realtime.js",
+    "backend/server.js",
+    "backend/test/baseline.test.cjs",
+    "docs/STEP_4_PENDING_WORK.md",
+    "docs/route-event-inventory.json",
+    "frontend/src/pages/admin/sub-pages/StaffManagement/StaffManagementApp.tsx",
+    "frontend/src/utils/apiFetch.ts",
+    "frontend/test/security-transport.test.cjs"
+  ],
+  "protectedVerified": 51,
+  "protectedManifestSha256": "bb1faf5101a261a9efc2a9644b645ee1d08f7547684b194fd13f9dc90dc2df42",
+  "suites": {
+    "unit": {
+      "startedAt": "2026-12-11T15:29:43.408947+05:30",
+      "finishedAt": "2026-12-11T15:29:49.044807+05:30",
+      "cwd": "backend",
+      "command": [
+        "node",
+        "scripts/run-tests.cjs"
+      ],
+      "firestore": null,
+      "exit": 0,
+      "counts": {
+        "tests": 72,
+        "pass": 72,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "log": "docs/evidence/step-4a-f2-employee-presence/runs/unit.log",
+      "logSha256": "b971e2d4bcc9c3df34d6dc41a710076f42d556a141ee9dab841a78515b96843c",
+      "inputs": "docs/evidence/step-4a-f2-employee-presence/runs/unit.inputs.sha256",
+      "inputsSha256": "eb96219cbc78cb91de3c23844c919e9c4143b5b47e310cfb888dabbbdbd67e4e",
+      "isolatedListenersAfter": [],
+      "changedConsumedInputs": [],
+      "unconsumedDifferences": [
+        "backend/test/employee-presence-browser.cjs",
+        "frontend/src/pages/admin/sub-pages/StaffManagement/useEmployeePresence.ts",
+        "frontend/src/utils/apiFetch.ts",
+        "frontend/test/security-transport.test.cjs"
+      ],
+      "dependencyProof": "The selected Node-only runner files and their imported server modules are unchanged. These modes do not build the frontend or load the presence-browser fixture. The final frontend, build and both Chrome commands cover those files."
+    },
+    "presence-integration": {
+      "startedAt": "2026-12-11T15:29:49.140189+05:30",
+      "finishedAt": "2026-12-11T15:31:00.617587+05:30",
+      "cwd": "backend",
+      "command": [
+        "node",
+        "scripts/run-emulator.cjs",
+        "--presence"
+      ],
+      "firestore": "127.0.0.1:18085",
+      "exit": 0,
+      "counts": {
+        "tests": 7,
+        "pass": 7,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "log": "docs/evidence/step-4a-f2-employee-presence/runs/presence-integration.log",
+      "logSha256": "df251230687881d79d26441fb43bb48e1e089b8bb7653029ba22c2f5d1d6b3e6",
+      "inputs": "docs/evidence/step-4a-f2-employee-presence/runs/presence-integration.inputs.sha256",
+      "inputsSha256": "eb96219cbc78cb91de3c23844c919e9c4143b5b47e310cfb888dabbbdbd67e4e",
+      "isolatedListenersAfter": [],
+      "changedConsumedInputs": [],
+      "unconsumedDifferences": [
+        "backend/test/employee-presence-browser.cjs",
+        "frontend/src/pages/admin/sub-pages/StaffManagement/useEmployeePresence.ts",
+        "frontend/src/utils/apiFetch.ts",
+        "frontend/test/security-transport.test.cjs"
+      ],
+      "dependencyProof": "The selected Node-only runner files and their imported server modules are unchanged. These modes do not build the frontend or load the presence-browser fixture. The final frontend, build and both Chrome commands cover those files."
+    },
+    "presence-browser": {
+      "startedAt": "2026-12-11T16:02:21.886977+05:30",
+      "finishedAt": "2026-12-11T16:04:58.463217+05:30",
+      "cwd": "backend",
+      "command": [
+        "node",
+        "scripts/run-emulator.cjs",
+        "--presence-browser"
+      ],
+      "firestore": "127.0.0.1:18085",
+      "exit": 0,
+      "counts": {
+        "tests": 9,
+        "pass": 9,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "log": "docs/evidence/step-4a-f2-employee-presence/runs/presence-browser.log",
+      "logSha256": "5d79ad70710ecf177374bec9c7479355117c68effbc9a9915199be5591fe2e50",
+      "inputs": "docs/evidence/step-4a-f2-employee-presence/runs/presence-browser.inputs.sha256",
+      "inputsSha256": "0f958ff6ef240c066cc84f88142503dbb62d41d7984ad0b1dd4d2ec5af912608",
+      "isolatedListenersAfter": [],
+      "changedConsumedInputs": []
+    },
+    "auth": {
+      "startedAt": "2026-12-11T15:35:21.466972+05:30",
+      "finishedAt": "2026-12-11T15:35:48.494576+05:30",
+      "cwd": "backend",
+      "command": [
+        "node",
+        "scripts/run-emulator.cjs",
+        "--auth"
+      ],
+      "firestore": "127.0.0.1:18085",
+      "exit": 0,
+      "counts": {
+        "tests": 9,
+        "pass": 9,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "log": "docs/evidence/step-4a-f2-employee-presence/runs/auth.log",
+      "logSha256": "da1fa362b02589eaddf1c6d44494b893b304f38c0e423a49e4380aaec992114f",
+      "inputs": "docs/evidence/step-4a-f2-employee-presence/runs/auth.inputs.sha256",
+      "inputsSha256": "eb96219cbc78cb91de3c23844c919e9c4143b5b47e310cfb888dabbbdbd67e4e",
+      "isolatedListenersAfter": [],
+      "changedConsumedInputs": [],
+      "unconsumedDifferences": [
+        "backend/test/employee-presence-browser.cjs",
+        "frontend/src/pages/admin/sub-pages/StaffManagement/useEmployeePresence.ts",
+        "frontend/src/utils/apiFetch.ts",
+        "frontend/test/security-transport.test.cjs"
+      ],
+      "dependencyProof": "The selected Node-only runner files and their imported server modules are unchanged. These modes do not build the frontend or load the presence-browser fixture. The final frontend, build and both Chrome commands cover those files."
+    },
+    "access": {
+      "startedAt": "2026-12-11T15:35:48.586504+05:30",
+      "finishedAt": "2026-12-11T15:36:26.033786+05:30",
+      "cwd": "backend",
+      "command": [
+        "node",
+        "scripts/run-emulator.cjs",
+        "--access"
+      ],
+      "firestore": "127.0.0.1:18085",
+      "exit": 0,
+      "counts": {
+        "tests": 7,
+        "pass": 7,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "log": "docs/evidence/step-4a-f2-employee-presence/runs/access.log",
+      "logSha256": "107346a6094cac72f68d8f4f271d97fed7bda57af996dc8209ab7f3ffab609f0",
+      "inputs": "docs/evidence/step-4a-f2-employee-presence/runs/access.inputs.sha256",
+      "inputsSha256": "eb96219cbc78cb91de3c23844c919e9c4143b5b47e310cfb888dabbbdbd67e4e",
+      "isolatedListenersAfter": [],
+      "changedConsumedInputs": [],
+      "unconsumedDifferences": [
+        "backend/test/employee-presence-browser.cjs",
+        "frontend/src/pages/admin/sub-pages/StaffManagement/useEmployeePresence.ts",
+        "frontend/src/utils/apiFetch.ts",
+        "frontend/test/security-transport.test.cjs"
+      ],
+      "dependencyProof": "The selected Node-only runner files and their imported server modules are unchanged. These modes do not build the frontend or load the presence-browser fixture. The final frontend, build and both Chrome commands cover those files."
+    },
+    "socket": {
+      "startedAt": "2026-12-11T15:36:26.135526+05:30",
+      "finishedAt": "2026-12-11T15:37:38.134536+05:30",
+      "cwd": "backend",
+      "command": [
+        "node",
+        "scripts/run-emulator.cjs",
+        "--socket"
+      ],
+      "firestore": "127.0.0.1:18085",
+      "exit": 0,
+      "counts": {
+        "tests": 38,
+        "pass": 38,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "log": "docs/evidence/step-4a-f2-employee-presence/runs/socket.log",
+      "logSha256": "408644869e8e0d5fb97801e77e270a4bff683f13ee57f517abc98201e0f229a6",
+      "inputs": "docs/evidence/step-4a-f2-employee-presence/runs/socket.inputs.sha256",
+      "inputsSha256": "e37d2c02f8de0ebd94ea0ea470fa3a735d0841c854831faa1e3399280facae07",
+      "isolatedListenersAfter": [],
+      "changedConsumedInputs": [],
+      "unconsumedDifferences": [
+        "backend/test/employee-presence-browser.cjs",
+        "frontend/src/pages/admin/sub-pages/StaffManagement/useEmployeePresence.ts",
+        "frontend/test/security-transport.test.cjs"
+      ],
+      "dependencyProof": "The selected Node-only runner files and their imported server modules are unchanged. These modes do not build the frontend or load the presence-browser fixture. The final frontend, build and both Chrome commands cover those files."
+    },
+    "full": {
+      "startedAt": "2026-12-11T15:37:38.298440+05:30",
+      "finishedAt": "2026-12-11T15:50:33.003082+05:30",
+      "cwd": "backend",
+      "command": [
+        "node",
+        "scripts/run-emulator.cjs"
+      ],
+      "firestore": "127.0.0.1:18085",
+      "exit": 0,
+      "counts": {
+        "tests": 406,
+        "pass": 406,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "log": "docs/evidence/step-4a-f2-employee-presence/runs/full.log",
+      "logSha256": "2c0e6e368b1d6badb6c8cf792fa402d8df840084f28279bde993767deda299a7",
+      "inputs": "docs/evidence/step-4a-f2-employee-presence/runs/full.inputs.sha256",
+      "inputsSha256": "e6c420e4f00c457f1e2e02b32aa2b7e7b59c42689fc73544c52d797e6614df0e",
+      "isolatedListenersAfter": [],
+      "changedConsumedInputs": [],
+      "unconsumedDifferences": [
+        "backend/test/employee-presence-browser.cjs",
+        "frontend/src/pages/admin/sub-pages/StaffManagement/useEmployeePresence.ts"
+      ],
+      "dependencyProof": "The selected Node-only runner files and their imported server modules are unchanged. These modes do not build the frontend or load the presence-browser fixture. The final frontend, build and both Chrome commands cover those files."
+    },
+    "five-app-browser": {
+      "startedAt": "2026-12-11T16:04:58.615267+05:30",
+      "finishedAt": "2026-12-11T16:08:23.850076+05:30",
+      "cwd": "backend",
+      "command": [
+        "node",
+        "scripts/run-emulator.cjs",
+        "--browser"
+      ],
+      "firestore": "127.0.0.1:18085",
+      "exit": 0,
+      "counts": {
+        "tests": 49,
+        "pass": 49,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "log": "docs/evidence/step-4a-f2-employee-presence/runs/five-app-browser.log",
+      "logSha256": "4a5f9371cbc7120421077a6668452b251a9b347138f57e10b49972ae77128184",
+      "inputs": "docs/evidence/step-4a-f2-employee-presence/runs/five-app-browser.inputs.sha256",
+      "inputsSha256": "0f958ff6ef240c066cc84f88142503dbb62d41d7984ad0b1dd4d2ec5af912608",
+      "isolatedListenersAfter": [],
+      "changedConsumedInputs": []
+    },
+    "frontend": {
+      "command": [
+        "npm.cmd",
+        "test"
+      ],
+      "exit": 0,
+      "counts": {
+        "tests": 71,
+        "pass": 71,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "log": "docs/evidence/step-4a-f2-employee-presence/runs/frontend.log",
+      "logSha256": "e71f160d66a1d8e66e41fbb27e2c87339946a889fa472f678eb957c42abd861e"
+    },
+    "types": {
+      "command": [
+        "node",
+        "scripts/check-type-baseline.cjs"
+      ],
+      "exit": 0,
+      "counts": {
+        "tests": null,
+        "pass": null,
+        "fail": null,
+        "skipped": null,
+        "cancelled": null
+      },
+      "log": "docs/evidence/step-4a-f2-employee-presence/runs/types.log",
+      "logSha256": "0a9f804e5dd84f0426df9927840777451f3668d5c5e0aed90f0ab10867433c0a"
+    },
+    "build": {
+      "command": [
+        "npm.cmd",
+        "run",
+        "build:verify"
+      ],
+      "exit": 0,
+      "counts": {
+        "tests": null,
+        "pass": null,
+        "fail": null,
+        "skipped": null,
+        "cancelled": null
+      },
+      "log": "docs/evidence/step-4a-f2-employee-presence/runs/build.log",
+      "logSha256": "33f999cd6b5fc83149839b8c512a299b5fbbcca85473a25067a3860c723ff5f4"
+    },
+    "backend-syntax": {
+      "command": [
+        "node",
+        "scripts/check-syntax.cjs"
+      ],
+      "exit": 0,
+      "counts": {
+        "tests": null,
+        "pass": null,
+        "fail": null,
+        "skipped": null,
+        "cancelled": null
+      },
+      "log": "docs/evidence/step-4a-f2-employee-presence/runs/backend-syntax.log",
+      "logSha256": "bb242ca2cc9c35d4af3fcb17162dab0b5fdde32caf7084b9ba6470415f52a784"
+    },
+    "inventory": {
+      "command": [
+        "node",
+        "scripts/run-route-inventory.cjs",
+        "--check"
+      ],
+      "exit": 0,
+      "counts": {
+        "tests": null,
+        "pass": null,
+        "fail": null,
+        "skipped": null,
+        "cancelled": null
+      },
+      "log": "docs/evidence/step-4a-f2-employee-presence/runs/inventory.log",
+      "logSha256": "ee243fd483cbdf6cf6f248ea815abf75b2fdbc49db979ad9aa594be4d61d2c33"
+    }
+  },
+  "retainedAttempts": {
+    "five-app-browser-suspended.log": {
+      "exit": 1,
+      "counts": {
+        "tests": 5,
+        "pass": 3,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 2
+      },
+      "logSha256": "f4be4f1dc45453e2ea11517af3552da24e9d993d70761316efe90bb5873efaae",
+      "log": "docs/evidence/step-4a-f2-employee-presence/runs/five-app-browser-suspended.log"
+    },
+    "presence-browser-before-polling.log": {
+      "exit": 0,
+      "counts": {
+        "tests": 9,
+        "pass": 9,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "logSha256": "17c10d2bdaf15dad4fec768cfe777485558797ec3bafeb060e3bfada6a2e6974",
+      "log": "docs/evidence/step-4a-f2-employee-presence/runs/presence-browser-before-polling.log"
+    },
+    "presence-integration-clock.log": {
+      "exit": 1,
+      "counts": {
+        "tests": 7,
+        "pass": 4,
+        "fail": 3,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "logSha256": "1d0ee95ad7b674bc69d274ee69efe150465bb87c25aaf691849a26c7ddf220a0",
+      "log": "docs/evidence/step-4a-f2-employee-presence/runs/presence-integration-clock.log"
+    },
+    "presence-integration-fixture.log": {
+      "exit": 1,
+      "counts": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "logSha256": "91d9b875cae8aa44c7dbcb725dce296fef6135dc11b55311efd20d51f200da80",
+      "log": "docs/evidence/step-4a-f2-employee-presence/runs/presence-integration-fixture.log"
+    },
+    "presence-integration-quota.log": {
+      "exit": 1,
+      "counts": {
+        "tests": 7,
+        "pass": 2,
+        "fail": 5,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "logSha256": "0230169c41f9e726b40e5afdd770df1b9b3a18e3070e15919f38ad69c5034b41",
+      "log": "docs/evidence/step-4a-f2-employee-presence/runs/presence-integration-quota.log"
+    },
+    "presence-integration-restart-clock.log": {
+      "exit": 1,
+      "counts": {
+        "tests": 7,
+        "pass": 5,
+        "fail": 2,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "logSha256": "80de084ca6ecc879ba660bd8267e37a209d82fd147e827e73dec07dccebc4587",
+      "log": "docs/evidence/step-4a-f2-employee-presence/runs/presence-integration-restart-clock.log"
+    },
+    "unit-inventory.log": {
+      "exit": 1,
+      "counts": {
+        "tests": 72,
+        "pass": 71,
+        "fail": 1,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "logSha256": "85ced74fc9a9b859101c4053695dd4a2e5c294c5e24b3fef47bb9ca3355d78f7",
+      "log": "docs/evidence/step-4a-f2-employee-presence/runs/unit-inventory.log"
+    }
+  },
+  "pending": [],
+  "nonPassing": [],
+  "screenshots": {
+    "presence-both.png": "02be25b1a39d294f0009f78c531a71cccdc662d229ed6a24cc6c123029b9b45a",
+    "presence-staff.png": "77cbb888aad6573eda896a6ca86906d5ae9816159633bbdb0be5289e8a977dfc",
+    "presence-kitchen.png": "5cb8f8f8a2cfd4d4bbec5bcbe97d676b622117f5f41fc59161c48417626cc4b3",
+    "presence-offline.png": "d20c1c602a4a55f0956f97e2340374c1a17ac7fe1869ae20b25bc38de4685d7a",
+    "presence-unavailable.png": "5ed605581014ac6cd15ef1e7f3ae8cbd9752ad068e84e5834b63d1ad38056c3a"
+  },
+  "guardedShutdown": {
+    "observedAt": "2026-12-11T16:09:02.9421353+05:30",
+    "ownerListeners": [],
+    "isolatedListeners": [],
+    "guardedProcesses": []
+  }
+}

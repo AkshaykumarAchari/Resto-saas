@@ -1,0 +1,24 @@
+{
+  "start": "2026-12-12T17:27:08.876148+05:30",
+  "end": "2026-12-12T17:28:56.854823+05:30",
+  "cwd": "backend",
+  "command": [
+    "node",
+    "C:\\Users\\Akshay\\Resto-saas\\resto-pos\\resto-pos\\docs\\evidence\\step-4b-01-independent-review\\regression-lane.cjs",
+    "--socket"
+  ],
+  "exit": 0,
+  "firestore": "127.0.0.1:18085",
+  "listenersAfter": [],
+  "counts": {
+    "tests": 39,
+    "pass": 39,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "log": "docs/evidence/step-4b-01-independent-review/socket.log",
+  "logSha256": "4735008fe9375d90c6b731287cb35532a70e3ae92ac3e2cff39476579b9d3a63",
+  "inputs": "docs/evidence/step-4b-01-independent-review/socket.inputs.sha256",
+  "inputsSha256": "43909577baec98f47390e567332da45afe2b15b40c2cfc3fe5370d2801d8d6ae"
+}

@@ -1,0 +1,24 @@
+{
+  "start": "2026-12-12T18:14:14.882857+05:30",
+  "end": "2026-12-12T18:14:22.380230+05:30",
+  "cwd": "frontend",
+  "command": [
+    "node",
+    "--test",
+    "test/*.test.cjs"
+  ],
+  "exit": 0,
+  "firestore": null,
+  "listenersAfter": [],
+  "counts": {
+    "tests": 129,
+    "pass": 129,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "log": "docs/evidence/step-4b-01-r1/frontend-final.log",
+  "logSha256": "42fe87ef1524a08cca1646c27208a6acd6eedb269d7041f64bf4b063b4d29cac",
+  "inputs": "docs/evidence/step-4b-01-r1/frontend-final.inputs.sha256",
+  "inputsSha256": "8c4bed07b4596c867e402d5aebfc06b7c0d269f1a93fd3a1740f85844d5876b0"
+}

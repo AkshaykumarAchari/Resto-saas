@@ -1,0 +1,17 @@
+{
+  "startedAt": "2026-12-12T10:59:06.914976+05:30",
+  "finishedAt": "2026-12-12T10:59:26.821895+05:30",
+  "command": [
+    "node",
+    "docs/evidence/step-4b-00/history-lane.cjs"
+  ],
+  "cwd": ".",
+  "project": "demo-reztro-4b00-history",
+  "firestore": "127.0.0.1:28085",
+  "exit": 0,
+  "isolatedListenersAfter": [],
+  "log": "docs/evidence/step-4b-00/history-cap.log",
+  "logSha256": "62c0f3ea61e7588376f7d19874e0f0304af75da009647db93426f410e9df5084",
+  "inputs": "docs/evidence/step-4b-00/history-cap.inputs.sha256",
+  "inputsSha256": "59c841cb640820641108474a3e85276871a1afc2f0545d5cea26679aee21ddf0"
+}

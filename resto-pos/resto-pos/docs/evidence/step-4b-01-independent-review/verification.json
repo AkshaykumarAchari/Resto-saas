@@ -1,0 +1,659 @@
+{
+  "checkedAt": "2026-12-12T17:53:13.958282+05:30",
+  "head": "b863cade9876afa44799d187cba23b382702bbf2",
+  "candidate": {
+    "sha256": "af10f685d66def96ba21d5e37762f189cd6e6951a963817e3161dd75364cc7de",
+    "entries": 910,
+    "changed": []
+  },
+  "protected": {
+    "sha256": "bb1faf5101a261a9efc2a9644b645ee1d08f7547684b194fd13f9dc90dc2df42",
+    "entries": 51,
+    "changed": []
+  },
+  "baseline": {
+    "sha256": "cf501b1fee610f577e5e68a5e9bc4bbcdd8d8ce057dfeb2c7b651cbaaeae9b6d",
+    "entries": 882,
+    "changed": [
+      "P0_ROUTE_EVENT_INVENTORY.md",
+      "backend/security-policy.js",
+      "backend/server.js",
+      "backend/test/baseline.test.cjs",
+      "backend/test/frontend-security.test.cjs",
+      "docs/route-event-inventory.json",
+      "firestore.indexes.json",
+      "frontend/src/pages/kitchen/KitchenApp.tsx",
+      "frontend/src/pages/kitchen/kitchen.css"
+    ]
+  },
+  "routeReview": {
+    "commands": {
+      "added": [],
+      "removed": []
+    },
+    "serverEvents": {
+      "added": [],
+      "removed": []
+    },
+    "http": {
+      "added": [
+        {
+          "current": "SHARED HTTP POLICY: PROTECTED",
+          "method": "GET",
+          "path": "/api/kitchen/:restId/active",
+          "scope": "Authenticated tenant + reference ownership + action capability; guests only authorized session projections",
+          "source": "backend/server.js",
+          "target": "PROTECTED"
+        },
+        {
+          "current": "SHARED HTTP POLICY: PROTECTED",
+          "method": "GET",
+          "path": "/api/kitchen/:restId/history",
+          "scope": "Authenticated tenant + reference ownership + action capability; guests only authorized session projections",
+          "source": "backend/server.js",
+          "target": "PROTECTED"
+        }
+      ],
+      "removed": []
+    }
+  },
+  "verifiedOriginalDeveloperEvidence": true,
+  "developerLedgerSha256": "d4748144032ec0d453ffbe27ff51944d9753f7d916f22d8de5e9b724bbaf134a",
+  "gitOutsideReview": {
+    "added": [],
+    "removed": []
+  },
+  "suites": {
+    "backend": {
+      "start": "2026-12-12T17:11:28.298503+05:30",
+      "end": "2026-12-12T17:11:39.124052+05:30",
+      "cwd": "backend",
+      "command": [
+        "node",
+        "scripts/run-tests.cjs"
+      ],
+      "exit": 0,
+      "firestore": null,
+      "listenersAfter": [],
+      "counts": {
+        "tests": 72,
+        "pass": 72,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "log": "docs/evidence/step-4b-01-independent-review/backend.log",
+      "logSha256": "40194316256425ad7444b5ff6b2cb6742b7dce8d392dd9124e6c49a3602a92c6",
+      "inputs": "docs/evidence/step-4b-01-independent-review/backend.inputs.sha256",
+      "inputsSha256": "43909577baec98f47390e567332da45afe2b15b40c2cfc3fe5370d2801d8d6ae",
+      "verified": true,
+      "changedInputs": [],
+      "checkpoint": "docs/evidence/step-4b-01-independent-review/backend.json"
+    },
+    "frontend": {
+      "start": "2026-12-12T17:11:39.336372+05:30",
+      "end": "2026-12-12T17:11:48.204371+05:30",
+      "cwd": "frontend",
+      "command": [
+        "node",
+        "--test",
+        "test/*.test.cjs"
+      ],
+      "exit": 0,
+      "firestore": null,
+      "listenersAfter": [],
+      "counts": {
+        "tests": 129,
+        "pass": 129,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "log": "docs/evidence/step-4b-01-independent-review/frontend.log",
+      "logSha256": "53d0f0c8ae6efd0574d743a4941d50d1284b356691d34f07731298f63a7731e2",
+      "inputs": "docs/evidence/step-4b-01-independent-review/frontend.inputs.sha256",
+      "inputsSha256": "43909577baec98f47390e567332da45afe2b15b40c2cfc3fe5370d2801d8d6ae",
+      "verified": true,
+      "changedInputs": [],
+      "checkpoint": "docs/evidence/step-4b-01-independent-review/frontend.json"
+    },
+    "active-unit": {
+      "start": "2026-12-12T17:11:48.511450+05:30",
+      "end": "2026-12-12T17:11:51.865289+05:30",
+      "cwd": "backend",
+      "command": [
+        "node",
+        "--test",
+        "test/kitchen-reads.test.cjs",
+        "test/kitchen-preparation.test.cjs"
+      ],
+      "exit": 0,
+      "firestore": null,
+      "listenersAfter": [],
+      "counts": {
+        "tests": 10,
+        "pass": 10,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "log": "docs/evidence/step-4b-01-independent-review/active-unit.log",
+      "logSha256": "8e95e314c3efad8d2c29040dacbc2d5edd1b9a21722a36a67296cc460c669745",
+      "inputs": "docs/evidence/step-4b-01-independent-review/active-unit.inputs.sha256",
+      "inputsSha256": "43909577baec98f47390e567332da45afe2b15b40c2cfc3fe5370d2801d8d6ae",
+      "verified": true,
+      "changedInputs": [],
+      "checkpoint": "docs/evidence/step-4b-01-independent-review/active-unit.json"
+    },
+    "transport": {
+      "start": "2026-12-12T17:11:52.160335+05:30",
+      "end": "2026-12-12T17:11:54.671883+05:30",
+      "cwd": "frontend",
+      "command": [
+        "node",
+        "--test",
+        "test/security-transport.test.cjs"
+      ],
+      "exit": 0,
+      "firestore": null,
+      "listenersAfter": [],
+      "counts": {
+        "tests": 83,
+        "pass": 83,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "log": "docs/evidence/step-4b-01-independent-review/transport.log",
+      "logSha256": "15e9d858e419d271e63a45435dc939e77a0ac058f87440613198fecbebad7346",
+      "inputs": "docs/evidence/step-4b-01-independent-review/transport.inputs.sha256",
+      "inputsSha256": "43909577baec98f47390e567332da45afe2b15b40c2cfc3fe5370d2801d8d6ae",
+      "verified": true,
+      "changedInputs": [],
+      "checkpoint": "docs/evidence/step-4b-01-independent-review/transport.json"
+    },
+    "integration": {
+      "start": "2026-12-12T17:11:28.348802+05:30",
+      "end": "2026-12-12T17:12:34.723137+05:30",
+      "cwd": ".",
+      "command": [
+        "node",
+        "docs/evidence/step-4b-01-independent-review/guarded-lane.cjs",
+        "integration"
+      ],
+      "exit": 0,
+      "firestore": "127.0.0.1:48085",
+      "listenersAfter": [],
+      "counts": {
+        "tests": 7,
+        "pass": 7,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "log": "docs/evidence/step-4b-01-independent-review/integration.log",
+      "logSha256": "8f2c2d26a22efc0c47bc1dab9f82629fe399edf29b77fc9138453bd1154c5435",
+      "inputs": "docs/evidence/step-4b-01-independent-review/integration.inputs.sha256",
+      "inputsSha256": "43909577baec98f47390e567332da45afe2b15b40c2cfc3fe5370d2801d8d6ae",
+      "verified": true,
+      "changedInputs": [],
+      "checkpoint": "docs/evidence/step-4b-01-independent-review/integration.json"
+    },
+    "full": {
+      "start": "2026-12-12T17:12:35.027256+05:30",
+      "end": "2026-12-12T17:27:08.519161+05:30",
+      "cwd": "backend",
+      "command": [
+        "node",
+        "C:\\Users\\Akshay\\Resto-saas\\resto-pos\\resto-pos\\docs\\evidence\\step-4b-01-independent-review\\regression-lane.cjs",
+        "full"
+      ],
+      "exit": 0,
+      "firestore": "127.0.0.1:18085",
+      "listenersAfter": [],
+      "counts": {
+        "tests": 407,
+        "pass": 407,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "log": "docs/evidence/step-4b-01-independent-review/full.log",
+      "logSha256": "098b1a7a27ba290bdbb651abc9f1d62901f0dc553a5df1b764d484fe3965827a",
+      "inputs": "docs/evidence/step-4b-01-independent-review/full.inputs.sha256",
+      "inputsSha256": "43909577baec98f47390e567332da45afe2b15b40c2cfc3fe5370d2801d8d6ae",
+      "verified": true,
+      "changedInputs": [],
+      "checkpoint": "docs/evidence/step-4b-01-independent-review/full.json"
+    },
+    "socket": {
+      "start": "2026-12-12T17:27:08.876148+05:30",
+      "end": "2026-12-12T17:28:56.854823+05:30",
+      "cwd": "backend",
+      "command": [
+        "node",
+        "C:\\Users\\Akshay\\Resto-saas\\resto-pos\\resto-pos\\docs\\evidence\\step-4b-01-independent-review\\regression-lane.cjs",
+        "--socket"
+      ],
+      "exit": 0,
+      "firestore": "127.0.0.1:18085",
+      "listenersAfter": [],
+      "counts": {
+        "tests": 39,
+        "pass": 39,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "log": "docs/evidence/step-4b-01-independent-review/socket.log",
+      "logSha256": "4735008fe9375d90c6b731287cb35532a70e3ae92ac3e2cff39476579b9d3a63",
+      "inputs": "docs/evidence/step-4b-01-independent-review/socket.inputs.sha256",
+      "inputsSha256": "43909577baec98f47390e567332da45afe2b15b40c2cfc3fe5370d2801d8d6ae",
+      "verified": true,
+      "changedInputs": [],
+      "checkpoint": "docs/evidence/step-4b-01-independent-review/socket.json"
+    },
+    "paging-browser": {
+      "start": "2026-12-12T17:28:57.116224+05:30",
+      "end": "2026-12-12T17:29:44.443084+05:30",
+      "cwd": ".",
+      "command": [
+        "node",
+        "docs/evidence/step-4b-01-independent-review/guarded-lane.cjs",
+        "browser"
+      ],
+      "exit": 0,
+      "firestore": "127.0.0.1:48085",
+      "listenersAfter": [],
+      "counts": {
+        "tests": 5,
+        "pass": 5,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "log": "docs/evidence/step-4b-01-independent-review/paging-browser.log",
+      "logSha256": "773d0b8cfa2f801af8727e18e3a7a12d58f27edeeebe5e613c931ee1a7bf24ce",
+      "inputs": "docs/evidence/step-4b-01-independent-review/paging-browser.inputs.sha256",
+      "inputsSha256": "43909577baec98f47390e567332da45afe2b15b40c2cfc3fe5370d2801d8d6ae",
+      "verified": true,
+      "changedInputs": [],
+      "checkpoint": "docs/evidence/step-4b-01-independent-review/paging-browser.json"
+    },
+    "browser": {
+      "start": "2026-12-12T17:29:44.703863+05:30",
+      "end": "2026-12-12T17:34:12.574144+05:30",
+      "cwd": "backend",
+      "command": [
+        "node",
+        "C:\\Users\\Akshay\\Resto-saas\\resto-pos\\resto-pos\\docs\\evidence\\step-4a-f3-remediation-v2\\browser-lane.cjs",
+        "--browser"
+      ],
+      "exit": 0,
+      "firestore": "127.0.0.1:38085",
+      "listenersAfter": [],
+      "counts": {
+        "tests": 49,
+        "pass": 49,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "log": "docs/evidence/step-4b-01-independent-review/browser.log",
+      "logSha256": "1719a966f330c9890a0f222157079d70d30cdeb41c90ded426b464397960ed03",
+      "inputs": "docs/evidence/step-4b-01-independent-review/browser.inputs.sha256",
+      "inputsSha256": "093129b7d2a585e3c13e439692740aa5ef0a327ed12858c1b878da87f393c9f6",
+      "verified": true,
+      "changedInputs": [],
+      "checkpoint": "docs/evidence/step-4b-01-independent-review/browser.json"
+    },
+    "syntax": {
+      "start": "2026-12-12T17:11:54.966584+05:30",
+      "end": "2026-12-12T17:13:13.206137+05:30",
+      "cwd": "backend",
+      "command": [
+        "node",
+        "scripts/check-syntax.cjs"
+      ],
+      "exit": 0,
+      "firestore": null,
+      "listenersAfter": [],
+      "counts": {
+        "tests": null,
+        "pass": null,
+        "fail": null,
+        "skipped": null,
+        "cancelled": null
+      },
+      "log": "docs/evidence/step-4b-01-independent-review/syntax.log",
+      "logSha256": "ff47b05536279ea154c25e3c830dc64c062860d2be8d0d925c7b6c130aa97d10",
+      "inputs": "docs/evidence/step-4b-01-independent-review/syntax.inputs.sha256",
+      "inputsSha256": "43909577baec98f47390e567332da45afe2b15b40c2cfc3fe5370d2801d8d6ae",
+      "verified": true,
+      "changedInputs": [],
+      "checkpoint": "docs/evidence/step-4b-01-independent-review/syntax.json"
+    },
+    "type": {
+      "start": "2026-12-12T17:13:13.453677+05:30",
+      "end": "2026-12-12T17:13:28.091065+05:30",
+      "cwd": "frontend",
+      "command": [
+        "node",
+        "scripts/check-type-baseline.cjs"
+      ],
+      "exit": 0,
+      "firestore": null,
+      "listenersAfter": [],
+      "counts": {
+        "tests": null,
+        "pass": null,
+        "fail": null,
+        "skipped": null,
+        "cancelled": null
+      },
+      "log": "docs/evidence/step-4b-01-independent-review/type.log",
+      "logSha256": "2fee7d2d1fbd56972ca99a3e4723997d8dab061715262689bb7dba01c4290252",
+      "inputs": "docs/evidence/step-4b-01-independent-review/type.inputs.sha256",
+      "inputsSha256": "43909577baec98f47390e567332da45afe2b15b40c2cfc3fe5370d2801d8d6ae",
+      "verified": true,
+      "changedInputs": [],
+      "checkpoint": "docs/evidence/step-4b-01-independent-review/type.json"
+    },
+    "inventory": {
+      "start": "2026-12-12T17:13:28.295018+05:30",
+      "end": "2026-12-12T17:13:32.155354+05:30",
+      "cwd": ".",
+      "command": [
+        "node",
+        "scripts/run-route-inventory.cjs",
+        "--check"
+      ],
+      "exit": 0,
+      "firestore": null,
+      "listenersAfter": [],
+      "counts": {
+        "tests": null,
+        "pass": null,
+        "fail": null,
+        "skipped": null,
+        "cancelled": null
+      },
+      "log": "docs/evidence/step-4b-01-independent-review/inventory.log",
+      "logSha256": "6759a1fae1e1af45ef1715acead513fedf84c13181ec1ecae8c5e5c1a0572d3a",
+      "inputs": "docs/evidence/step-4b-01-independent-review/inventory.inputs.sha256",
+      "inputsSha256": "43909577baec98f47390e567332da45afe2b15b40c2cfc3fe5370d2801d8d6ae",
+      "verified": true,
+      "changedInputs": [],
+      "checkpoint": "docs/evidence/step-4b-01-independent-review/inventory.json"
+    },
+    "build": {
+      "start": "2026-12-12T17:11:34.645093+05:30",
+      "end": "2026-12-12T17:11:56.504810+05:30",
+      "cwd": "frontend",
+      "command": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "npm.cmd",
+        "run",
+        "build:verify"
+      ],
+      "exit": 0,
+      "firestore": null,
+      "listenersAfter": [],
+      "counts": {
+        "tests": null,
+        "pass": null,
+        "fail": null,
+        "skipped": null,
+        "cancelled": null
+      },
+      "log": "docs/evidence/step-4b-01-independent-review/build.log",
+      "logSha256": "101a770c919e9133e84956406405795d12fe10ff7df348c2c5b4859845b955da",
+      "inputs": "docs/evidence/step-4b-01-independent-review/build.inputs.sha256",
+      "inputsSha256": "43909577baec98f47390e567332da45afe2b15b40c2cfc3fe5370d2801d8d6ae",
+      "verified": true,
+      "changedInputs": [],
+      "checkpoint": "docs/evidence/step-4b-01-independent-review/build.json"
+    },
+    "review": {
+      "start": "2026-12-12T17:34:13.534160+05:30",
+      "end": "2026-12-12T17:51:23.175255+05:30",
+      "cwd": ".",
+      "command": [
+        "node",
+        "docs\\evidence\\step-4b-01-independent-review\\guarded-lane.cjs",
+        "review"
+      ],
+      "exit": 1,
+      "firestore": "127.0.0.1:48085",
+      "listenersAfter": [],
+      "counts": {
+        "tests": 5,
+        "pass": 3,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 2
+      },
+      "log": "docs/evidence/step-4b-01-independent-review/review.log",
+      "logSha256": "82eff88f8a8e1f5c97cbd655ce086dae5b09b632244f5e50079caddae9b66c34",
+      "inputs": "docs/evidence/step-4b-01-independent-review/review.inputs.sha256",
+      "inputsSha256": "ef251a5806479b823c740f845f2ea3b73ea04485af46f97d8814f81c2735d02a",
+      "verified": false,
+      "changedInputs": [],
+      "checkpoint": "docs/evidence/step-4b-01-independent-review/review.json"
+    },
+    "bounded-50000": {
+      "start": "2026-12-12T17:51:27.563922+05:30",
+      "end": "2026-12-12T17:52:24.682429+05:30",
+      "cwd": ".",
+      "command": [
+        "node",
+        "docs\\evidence\\step-4b-01-independent-review\\bounded-lane.cjs",
+        "review"
+      ],
+      "exit": 0,
+      "firestore": "127.0.0.1:48085",
+      "listenersAfter": [],
+      "counts": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "log": "docs/evidence/step-4b-01-independent-review/bounded-50000.log",
+      "logSha256": "9d2d24aba157ad6be083d595c4f62de92ca5e8faf76c26d31084f2c5f0cdb595",
+      "inputs": "docs/evidence/step-4b-01-independent-review/bounded-50000.inputs.sha256",
+      "inputsSha256": "cb3d22b9298c131e7f71ba28f4b6070d1554b8476269444c3c4e9ce03450eb66",
+      "verified": true,
+      "changedInputs": [],
+      "checkpoint": "docs/evidence/step-4b-01-independent-review/bounded-50000.json"
+    }
+  },
+  "shutdown": {
+    "checkedAt": "2026-12-12T17:52:49.1430302+05:30",
+    "querySucceeded": true,
+    "guardedListeners": [],
+    "ownerListeners": [
+      "TCP    0.0.0.0:5173           0.0.0.0:0              LISTENING       34548",
+      "TCP    127.0.0.1:5000         0.0.0.0:0              LISTENING       32924",
+      "TCP    127.0.0.1:8085         0.0.0.0:0              LISTENING       8656",
+      "TCP    127.0.0.1:9150         0.0.0.0:0              LISTENING       8656"
+    ],
+    "guardedProcesses": []
+  },
+  "scalabilityEvidence": {
+    "2400": {
+      "knownRecords": 2230,
+      "first": {
+        "requests": 34,
+        "queries": 35,
+        "documentReads": 2415,
+        "maxBytes": 6424,
+        "returned": 15,
+        "authorityDocLookups": 408,
+        "elapsedMs": 7972
+      },
+      "warmOrSameInstance": {
+        "requests": 1,
+        "queries": 1,
+        "documentReads": 15,
+        "maxBytes": 6423,
+        "returned": 15,
+        "authorityDocLookups": 12,
+        "elapsedMs": 148
+      },
+      "before": {
+        "rss": 182374400,
+        "heapUsed": 40484816,
+        "forcedGc": true
+      },
+      "retained": {
+        "rss": 182730752,
+        "heapUsed": 41258768,
+        "forcedGc": true
+      },
+      "delta": {
+        "rss": 356352,
+        "heapUsed": 773952
+      },
+      "coldReplacementReader": {
+        "requests": 34,
+        "queries": 35,
+        "documentReads": 2415,
+        "maxBytes": 6441,
+        "returned": 15,
+        "authorityDocLookups": 408,
+        "elapsedMs": 7881
+      },
+      "evicted": {
+        "requests": 34,
+        "queries": 35,
+        "documentReads": 2415,
+        "maxBytes": 6441,
+        "returned": 15,
+        "authorityDocLookups": 408,
+        "elapsedMs": 7461
+      },
+      "selective": {
+        "dine-in": {
+          "first": {
+            "requests": 34,
+            "queries": 35,
+            "documentReads": 2415,
+            "maxBytes": 6415,
+            "returned": 15,
+            "authorityDocLookups": 408,
+            "elapsedMs": 7664
+          },
+          "continuation": {
+            "requests": 1,
+            "queries": 1,
+            "documentReads": 15,
+            "maxBytes": 6414,
+            "returned": 15,
+            "authorityDocLookups": 12,
+            "elapsedMs": 152
+          }
+        },
+        "online": {
+          "first": {
+            "requests": 34,
+            "queries": 35,
+            "documentReads": 2415,
+            "maxBytes": 6460,
+            "returned": 15,
+            "authorityDocLookups": 408,
+            "elapsedMs": 7234
+          },
+          "continuation": {
+            "requests": 1,
+            "queries": 1,
+            "documentReads": 15,
+            "maxBytes": 6459,
+            "returned": 15,
+            "authorityDocLookups": 12,
+            "elapsedMs": 141
+          }
+        }
+      },
+      "completePinned": {
+        "records": 2400,
+        "unknown": 170,
+        "requests": 194,
+        "documentReads": 4800
+      },
+      "activeSampleMilliseconds": {
+        "idle": 436,
+        "overlap": 325
+      }
+    },
+    "10000": {
+      "knownRecords": 9294,
+      "first": {
+        "requests": 139,
+        "queries": 140,
+        "documentReads": 10015,
+        "maxBytes": 6439,
+        "returned": 15,
+        "authorityDocLookups": 1668,
+        "elapsedMs": 96585
+      },
+      "warmOrSameInstance": {
+        "requests": 1,
+        "queries": 1,
+        "documentReads": 15,
+        "maxBytes": 6438,
+        "returned": 15,
+        "authorityDocLookups": 12,
+        "elapsedMs": 115
+      },
+      "before": {
+        "rss": 262479872,
+        "heapUsed": 41617288,
+        "forcedGc": true
+      },
+      "retained": {
+        "rss": 212393984,
+        "heapUsed": 43827504,
+        "forcedGc": true
+      },
+      "delta": {
+        "rss": -50085888,
+        "heapUsed": 2210216
+      },
+      "coldReplacementReader": {
+        "requests": 139,
+        "queries": 140,
+        "documentReads": 10015,
+        "maxBytes": 6456,
+        "returned": 15,
+        "authorityDocLookups": 1668,
+        "elapsedMs": 97775
+      }
+    },
+    "activeCohort": {
+      "eligible": 20,
+      "requests": 2,
+      "orderDocumentReads": 22,
+      "queries": 2
+    },
+    "bounded50000": {
+      "corpus": 50000,
+      "requestCount": 24,
+      "dataQueries": 24,
+      "documentReads": 1728,
+      "authorityDocLookups": 288,
+      "firstRequestMs": 1726,
+      "elapsedMs": 22178,
+      "displayedRows": 0,
+      "heapDelta": -107250456,
+      "rssDelta": -177475584
+    }
+  },
+  "verificationIssues": [
+    "review failed exit, counts, input or shutdown checks",
+    "Full logical 50,000-row first and continuation pages not measured within the guarded budget"
+  ]
+}

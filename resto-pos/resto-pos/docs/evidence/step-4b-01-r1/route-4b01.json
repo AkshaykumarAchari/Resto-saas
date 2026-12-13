@@ -1,0 +1,1887 @@
+{
+  "note": "HTTP classifications come from enforced registration policy; test evidence is in P0_02_ACCEPTANCE_MATRIX.md. Socket policies are enforced; frontend integration evidence is tracked in Batch E.",
+  "http": [
+    {
+      "source": "backend/server.js",
+      "line": 132,
+      "method": "POST",
+      "path": "/api/platform/auth/login",
+      "target": "AUTH_ENTRY",
+      "scope": "Separate platform identity/cookie; server-derived platform capability; Origin/CSRF; never a restaurant bypass",
+      "current": "SHARED HTTP POLICY: AUTH_ENTRY"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 133,
+      "method": "GET",
+      "path": "/api/platform/auth/session",
+      "target": "PROTECTED",
+      "scope": "Separate platform identity/cookie; server-derived platform capability; Origin/CSRF; never a restaurant bypass",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 134,
+      "method": "POST",
+      "path": "/api/platform/auth/logout",
+      "target": "PROTECTED",
+      "scope": "Separate platform identity/cookie; server-derived platform capability; Origin/CSRF; never a restaurant bypass",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 135,
+      "method": "POST",
+      "path": "/api/platform/auth/logout-all",
+      "target": "PROTECTED",
+      "scope": "Separate platform identity/cookie; server-derived platform capability; Origin/CSRF; never a restaurant bypass",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 136,
+      "method": "GET",
+      "path": "/api/platform/administrators",
+      "target": "PROTECTED",
+      "scope": "Separate platform identity/cookie; server-derived platform capability; Origin/CSRF; never a restaurant bypass",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 137,
+      "method": "POST",
+      "path": "/api/platform/administrators/invite",
+      "target": "PROTECTED",
+      "scope": "Separate platform identity/cookie; server-derived platform capability; Origin/CSRF; never a restaurant bypass",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 138,
+      "method": "POST",
+      "path": "/api/platform/administrators/:userId/reinvite",
+      "target": "PROTECTED",
+      "scope": "Separate platform identity/cookie; server-derived platform capability; Origin/CSRF; never a restaurant bypass",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 139,
+      "method": "POST",
+      "path": "/api/platform/administrators/:userId/capabilities",
+      "target": "PROTECTED",
+      "scope": "Separate platform identity/cookie; server-derived platform capability; Origin/CSRF; never a restaurant bypass",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 140,
+      "method": "POST",
+      "path": "/api/platform/administrators/:userId/deactivate",
+      "target": "PROTECTED",
+      "scope": "Separate platform identity/cookie; server-derived platform capability; Origin/CSRF; never a restaurant bypass",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 141,
+      "method": "POST",
+      "path": "/api/platform/administrators/:userId/recovery",
+      "target": "PROTECTED",
+      "scope": "Separate platform identity/cookie; server-derived platform capability; Origin/CSRF; never a restaurant bypass",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 142,
+      "method": "POST",
+      "path": "/api/platform/auth/accept-invitation",
+      "target": "AUTH_ENTRY",
+      "scope": "Separate platform identity/cookie; server-derived platform capability; Origin/CSRF; never a restaurant bypass",
+      "current": "SHARED HTTP POLICY: AUTH_ENTRY"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 143,
+      "method": "POST",
+      "path": "/api/platform/auth/complete-recovery",
+      "target": "AUTH_ENTRY",
+      "scope": "Separate platform identity/cookie; server-derived platform capability; Origin/CSRF; never a restaurant bypass",
+      "current": "SHARED HTTP POLICY: AUTH_ENTRY"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 144,
+      "method": "GET",
+      "path": "/api/platform/audit/:eventId",
+      "target": "PROTECTED",
+      "scope": "Separate platform identity/cookie; server-derived platform capability; Origin/CSRF; never a restaurant bypass",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 145,
+      "method": "GET",
+      "path": "/api/platform/dashboard",
+      "target": "PROTECTED",
+      "scope": "Separate platform identity/cookie; server-derived platform capability; Origin/CSRF; never a restaurant bypass",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 146,
+      "method": "GET",
+      "path": "/api/platform/clients",
+      "target": "PROTECTED",
+      "scope": "Separate platform identity/cookie; server-derived platform capability; Origin/CSRF; never a restaurant bypass",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 147,
+      "method": "GET",
+      "path": "/api/platform/audit",
+      "target": "PROTECTED",
+      "scope": "Separate platform identity/cookie; server-derived platform capability; Origin/CSRF; never a restaurant bypass",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 148,
+      "method": "GET",
+      "path": "/api/platform/clients/:clientId/detail",
+      "target": "PROTECTED",
+      "scope": "Separate platform identity/cookie; server-derived platform capability; Origin/CSRF; never a restaurant bypass",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 149,
+      "method": "GET",
+      "path": "/api/platform/clients/:clientId/users",
+      "target": "PROTECTED",
+      "scope": "Separate platform identity/cookie; server-derived platform capability; Origin/CSRF; never a restaurant bypass",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 150,
+      "method": "GET",
+      "path": "/api/platform/clients/:clientId/activity",
+      "target": "PROTECTED",
+      "scope": "Separate platform identity/cookie; server-derived platform capability; Origin/CSRF; never a restaurant bypass",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 151,
+      "method": "POST",
+      "path": "/api/platform/clients/:clientId/activation",
+      "target": "PROTECTED",
+      "scope": "Separate platform identity/cookie; server-derived platform capability; Origin/CSRF; never a restaurant bypass",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 152,
+      "method": "POST",
+      "path": "/api/auth/activate-owner",
+      "target": "AUTH_ENTRY",
+      "scope": "Controlled credentials or validated QR enrollment; rate/origin controls; no public tenant administration",
+      "current": "SHARED HTTP POLICY: AUTH_ENTRY"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 153,
+      "method": "GET",
+      "path": "/api/admin/setup",
+      "target": "PROTECTED",
+      "scope": "Authenticated tenant + reference ownership + action capability; guests only authorized session projections",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 154,
+      "method": "POST",
+      "path": "/api/admin/setup",
+      "target": "PROTECTED",
+      "scope": "Authenticated tenant + reference ownership + action capability; guests only authorized session projections",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 155,
+      "method": "GET",
+      "path": "/api/platform/features",
+      "target": "PROTECTED",
+      "scope": "Separate platform identity/cookie; server-derived platform capability; Origin/CSRF; never a restaurant bypass",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 156,
+      "method": "GET",
+      "path": "/api/platform/tenants/:restaurantId/controls",
+      "target": "PROTECTED",
+      "scope": "Separate platform identity/cookie; server-derived platform capability; Origin/CSRF; never a restaurant bypass",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 157,
+      "method": "POST",
+      "path": "/api/platform/tenants/:restaurantId/controls/preview",
+      "target": "PROTECTED",
+      "scope": "Separate platform identity/cookie; server-derived platform capability; Origin/CSRF; never a restaurant bypass",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 158,
+      "method": "POST",
+      "path": "/api/platform/tenants/:restaurantId/subscription",
+      "target": "PROTECTED",
+      "scope": "Separate platform identity/cookie; server-derived platform capability; Origin/CSRF; never a restaurant bypass",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 159,
+      "method": "POST",
+      "path": "/api/platform/tenants/:restaurantId/exceptions",
+      "target": "PROTECTED",
+      "scope": "Separate platform identity/cookie; server-derived platform capability; Origin/CSRF; never a restaurant bypass",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 160,
+      "method": "GET",
+      "path": "/api/platform/plans",
+      "target": "PROTECTED",
+      "scope": "Separate platform identity/cookie; server-derived platform capability; Origin/CSRF; never a restaurant bypass",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 161,
+      "method": "POST",
+      "path": "/api/platform/clients",
+      "target": "PROTECTED",
+      "scope": "Separate platform identity/cookie; server-derived platform capability; Origin/CSRF; never a restaurant bypass",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 164,
+      "method": "GET",
+      "path": "/api/platform/clients/:clientId",
+      "target": "PROTECTED",
+      "scope": "Separate platform identity/cookie; server-derived platform capability; Origin/CSRF; never a restaurant bypass",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 165,
+      "method": "POST",
+      "path": "/api/platform/clients/:clientId/approve",
+      "target": "PROTECTED",
+      "scope": "Separate platform identity/cookie; server-derived platform capability; Origin/CSRF; never a restaurant bypass",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 168,
+      "method": "GET",
+      "path": "/api/platform/tenants/:restaurantId",
+      "target": "PROTECTED",
+      "scope": "Separate platform identity/cookie; server-derived platform capability; Origin/CSRF; never a restaurant bypass",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 169,
+      "method": "POST",
+      "path": "/api/platform/tenants/:restaurantId/status",
+      "target": "PROTECTED",
+      "scope": "Separate platform identity/cookie; server-derived platform capability; Origin/CSRF; never a restaurant bypass",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 170,
+      "method": "GET",
+      "path": "/api/auth/session",
+      "target": "PROTECTED",
+      "scope": "Authenticated tenant + reference ownership + action capability; guests only authorized session projections",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 171,
+      "method": "POST",
+      "path": "/api/auth/logout",
+      "target": "PROTECTED",
+      "scope": "Authenticated tenant + reference ownership + action capability; guests only authorized session projections",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 172,
+      "method": "POST",
+      "path": "/api/auth/logout-all",
+      "target": "PROTECTED",
+      "scope": "Authenticated tenant + reference ownership + action capability; guests only authorized session projections",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 173,
+      "method": "POST",
+      "path": "/api/auth/accounts",
+      "target": "PROTECTED",
+      "scope": "Authenticated tenant + reference ownership + action capability; guests only authorized session projections",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 174,
+      "method": "POST",
+      "path": "/api/auth/accounts/:userId/disable",
+      "target": "PROTECTED",
+      "scope": "Authenticated tenant + reference ownership + action capability; guests only authorized session projections",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 175,
+      "method": "GET",
+      "path": "/api/access/employees",
+      "target": "PROTECTED",
+      "scope": "Authenticated tenant + reference ownership + action capability; guests only authorized session projections",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 176,
+      "method": "POST",
+      "path": "/api/access/employees/:staffId",
+      "target": "PROTECTED",
+      "scope": "Authenticated tenant + reference ownership + action capability; guests only authorized session projections",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 177,
+      "method": "GET",
+      "path": "/api/access/employees/:staffId/history",
+      "target": "PROTECTED",
+      "scope": "Authenticated tenant + reference ownership + action capability; guests only authorized session projections",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 205,
+      "method": "GET",
+      "path": "/api/tables/discount/:restId/:tableName",
+      "target": "DEFERRED_DISABLED",
+      "scope": "Preserve records; close unsafe endpoint/callback until full slice enabled",
+      "current": "SHARED HTTP POLICY: DEFERRED_DISABLED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 225,
+      "method": "GET",
+      "path": "/api/tables/resolve/:qrToken",
+      "target": "PUBLIC",
+      "scope": "Restricted catalog/QR projection or validated enrollment; no contact/config leakage",
+      "current": "SHARED HTTP POLICY: PUBLIC"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 250,
+      "method": "POST",
+      "path": "/api/sessions/join",
+      "target": "AUTH_ENTRY",
+      "scope": "Controlled credentials or validated QR enrollment; rate/origin controls; no public tenant administration",
+      "current": "SHARED HTTP POLICY: AUTH_ENTRY"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 260,
+      "method": "POST",
+      "path": "/api/sessions/:sessionId/login",
+      "target": "PROTECTED",
+      "scope": "Authenticated tenant + reference ownership + action capability; guests only authorized session projections",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 270,
+      "method": "GET",
+      "path": "/api/sessions/:sessionId",
+      "target": "PROTECTED",
+      "scope": "Authenticated tenant + reference ownership + action capability; guests only authorized session projections",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 276,
+      "method": "POST",
+      "path": "/api/sessions/:sessionId/close",
+      "target": "PROTECTED",
+      "scope": "Authenticated tenant + reference ownership + action capability; guests only authorized session projections",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 303,
+      "method": "GET",
+      "path": "/api/sessions/:sessionId/bill",
+      "target": "PROTECTED",
+      "scope": "Authenticated tenant + reference ownership + action capability; guests only authorized session projections",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 332,
+      "method": "POST",
+      "path": "/api/sessions/:sessionId/force-close",
+      "target": "PROTECTED",
+      "scope": "Authenticated tenant + reference ownership + action capability; guests only authorized session projections",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 434,
+      "method": "GET",
+      "path": "/api/sessions/:sessionId/upi",
+      "target": "PROTECTED",
+      "scope": "Authenticated tenant + reference ownership + action capability; guests only authorized session projections",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 437,
+      "method": "GET",
+      "path": "/api/sessions/:sessionId/receipt",
+      "target": "PROTECTED",
+      "scope": "Authenticated tenant + reference ownership + action capability; guests only authorized session projections",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 682,
+      "method": "POST",
+      "path": "/api/auth/admin-login",
+      "target": "AUTH_ENTRY",
+      "scope": "Controlled credentials or validated QR enrollment; rate/origin controls; no public tenant administration",
+      "current": "SHARED HTTP POLICY: AUTH_ENTRY"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 714,
+      "method": "POST",
+      "path": "/api/auth/admin-signup",
+      "target": "DEFERRED_DISABLED",
+      "scope": "Preserve records; close unsafe endpoint/callback until full slice enabled",
+      "current": "SHARED HTTP POLICY: DEFERRED_DISABLED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 763,
+      "method": "GET",
+      "path": "/api/auth/verify-tenant/:restaurantId",
+      "target": "PROTECTED",
+      "scope": "Authenticated tenant + reference ownership + action capability; guests only authorized session projections",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 795,
+      "method": "POST",
+      "path": "/api/auth/google-login",
+      "target": "DEFERRED_DISABLED",
+      "scope": "Preserve records; close unsafe endpoint/callback until full slice enabled",
+      "current": "SHARED HTTP POLICY: DEFERRED_DISABLED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 862,
+      "method": "GET",
+      "path": "/api/admin/profile/:restaurantId",
+      "target": "PROTECTED",
+      "scope": "Authenticated tenant + reference ownership + action capability; guests only authorized session projections",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 900,
+      "method": "PUT",
+      "path": "/api/admin/profile/:restaurantId",
+      "target": "PROTECTED",
+      "scope": "Authenticated tenant + reference ownership + action capability; guests only authorized session projections",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 947,
+      "method": "POST",
+      "path": "/api/auth/table-login",
+      "target": "DEFERRED_DISABLED",
+      "scope": "Preserve records; close unsafe endpoint/callback until full slice enabled",
+      "current": "SHARED HTTP POLICY: DEFERRED_DISABLED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 1008,
+      "method": "POST",
+      "path": "/api/orders",
+      "target": "PROTECTED",
+      "scope": "Authenticated tenant + reference ownership + action capability; guests only authorized session projections",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 1172,
+      "method": "PATCH",
+      "path": "/api/orders/:id/status",
+      "target": "PROTECTED",
+      "scope": "Authenticated tenant + reference ownership + action capability; guests only authorized session projections",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 1178,
+      "method": "POST",
+      "path": "/api/orders/:id/preparation",
+      "target": "PROTECTED",
+      "scope": "Authenticated tenant + reference ownership + action capability; guests only authorized session projections",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 1184,
+      "method": "GET",
+      "path": "/api/orders/:id/preparation/commands/:commandId",
+      "target": "PROTECTED",
+      "scope": "Authenticated tenant + reference ownership + action capability; guests only authorized session projections",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 1188,
+      "method": "GET",
+      "path": "/api/tables/active/:restId",
+      "target": "PROTECTED",
+      "scope": "Authenticated tenant + reference ownership + action capability; guests only authorized session projections",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 1275,
+      "method": "GET",
+      "path": "/api/kitchen/:restId/active",
+      "target": "PROTECTED",
+      "scope": "Authenticated tenant + reference ownership + action capability; guests only authorized session projections",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 1276,
+      "method": "GET",
+      "path": "/api/kitchen/:restId/history",
+      "target": "PROTECTED",
+      "scope": "Authenticated tenant + reference ownership + action capability; guests only authorized session projections",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 1278,
+      "method": "GET",
+      "path": "/api/orders/history/:restId",
+      "target": "PROTECTED",
+      "scope": "Authenticated tenant + reference ownership + action capability; guests only authorized session projections",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 1306,
+      "method": "GET",
+      "path": "/api/loyalty/history/:restId/:phone",
+      "target": "DEFERRED_DISABLED",
+      "scope": "Preserve records; close unsafe endpoint/callback until full slice enabled",
+      "current": "SHARED HTTP POLICY: DEFERRED_DISABLED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 1331,
+      "method": "GET",
+      "path": "/api/orders/:restId",
+      "target": "PROTECTED",
+      "scope": "Authenticated tenant + reference ownership + action capability; guests only authorized session projections",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 1404,
+      "method": "GET",
+      "path": "/api/dashboard-stats/:restId",
+      "target": "PROTECTED",
+      "scope": "Authenticated tenant + reference ownership + action capability; guests only authorized session projections",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 1720,
+      "method": "GET",
+      "path": "/health",
+      "target": "HEALTH",
+      "scope": "No sensitive dependency details; readiness distinct from liveness",
+      "current": "SHARED HTTP POLICY: HEALTH"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 1731,
+      "method": "POST",
+      "path": "/api/upload/image/:restId",
+      "target": "PROTECTED",
+      "scope": "Authenticated tenant + reference ownership + action capability; guests only authorized session projections",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 1754,
+      "method": "GET",
+      "path": "/api/menu/:restId",
+      "target": "PUBLIC",
+      "scope": "Restricted catalog/QR projection or validated enrollment; no contact/config leakage",
+      "current": "SHARED HTTP POLICY: PUBLIC"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 1770,
+      "method": "POST",
+      "path": "/api/menu/:restId",
+      "target": "PROTECTED",
+      "scope": "Authenticated tenant + reference ownership + action capability; guests only authorized session projections",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 1799,
+      "method": "PUT",
+      "path": "/api/menu/:restId/:itemId",
+      "target": "PROTECTED",
+      "scope": "Authenticated tenant + reference ownership + action capability; guests only authorized session projections",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 1857,
+      "method": "DELETE",
+      "path": "/api/menu/:restId/:itemId",
+      "target": "PROTECTED",
+      "scope": "Authenticated tenant + reference ownership + action capability; guests only authorized session projections",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 1863,
+      "method": "GET",
+      "path": "/api/categories/:restId",
+      "target": "PUBLIC",
+      "scope": "Restricted catalog/QR projection or validated enrollment; no contact/config leakage",
+      "current": "SHARED HTTP POLICY: PUBLIC"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 1875,
+      "method": "POST",
+      "path": "/api/categories/:restId",
+      "target": "PROTECTED",
+      "scope": "Authenticated tenant + reference ownership + action capability; guests only authorized session projections",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 1894,
+      "method": "PUT",
+      "path": "/api/categories/:restId/:categoryId",
+      "target": "PROTECTED",
+      "scope": "Authenticated tenant + reference ownership + action capability; guests only authorized session projections",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 1911,
+      "method": "DELETE",
+      "path": "/api/categories/:restId/:categoryId",
+      "target": "PROTECTED",
+      "scope": "Authenticated tenant + reference ownership + action capability; guests only authorized session projections",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 1913,
+      "method": "GET",
+      "path": "/api/analytics/item/:restId/:itemName",
+      "target": "PROTECTED",
+      "scope": "Authenticated tenant + reference ownership + action capability; guests only authorized session projections",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 1974,
+      "method": "GET",
+      "path": "/api/areas/:restId",
+      "target": "PROTECTED",
+      "scope": "Authenticated tenant + reference ownership + action capability; guests only authorized session projections",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 1995,
+      "method": "POST",
+      "path": "/api/areas/:restId",
+      "target": "PROTECTED",
+      "scope": "Authenticated tenant + reference ownership + action capability; guests only authorized session projections",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 2021,
+      "method": "DELETE",
+      "path": "/api/areas/:restId/:areaId",
+      "target": "PROTECTED",
+      "scope": "Authenticated tenant + reference ownership + action capability; guests only authorized session projections",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 2082,
+      "method": "GET",
+      "path": "/api/tables/all/:restId",
+      "target": "PROTECTED",
+      "scope": "Authenticated tenant + reference ownership + action capability; guests only authorized session projections",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 2097,
+      "method": "POST",
+      "path": "/api/tables/:restId/:tableId/regenerate-qr",
+      "target": "PROTECTED",
+      "scope": "Authenticated tenant + reference ownership + action capability; guests only authorized session projections",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 2108,
+      "method": "POST",
+      "path": "/api/tables/:restId",
+      "target": "PROTECTED",
+      "scope": "Authenticated tenant + reference ownership + action capability; guests only authorized session projections",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 2135,
+      "method": "PATCH",
+      "path": "/api/tables/:restId/:tableId",
+      "target": "PROTECTED",
+      "scope": "Authenticated tenant + reference ownership + action capability; guests only authorized session projections",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 2155,
+      "method": "DELETE",
+      "path": "/api/tables/:restId/:tableId",
+      "target": "PROTECTED",
+      "scope": "Authenticated tenant + reference ownership + action capability; guests only authorized session projections",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 2168,
+      "method": "GET",
+      "path": "/api/banners/:restId",
+      "target": "DEFERRED_DISABLED",
+      "scope": "Preserve records; close unsafe endpoint/callback until full slice enabled",
+      "current": "SHARED HTTP POLICY: DEFERRED_DISABLED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 2179,
+      "method": "POST",
+      "path": "/api/banners/:restId",
+      "target": "DEFERRED_DISABLED",
+      "scope": "Preserve records; close unsafe endpoint/callback until full slice enabled",
+      "current": "SHARED HTTP POLICY: DEFERRED_DISABLED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 2193,
+      "method": "PUT",
+      "path": "/api/banners/:id",
+      "target": "DEFERRED_DISABLED",
+      "scope": "Preserve records; close unsafe endpoint/callback until full slice enabled",
+      "current": "SHARED HTTP POLICY: DEFERRED_DISABLED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 2208,
+      "method": "DELETE",
+      "path": "/api/banners/:id",
+      "target": "DEFERRED_DISABLED",
+      "scope": "Preserve records; close unsafe endpoint/callback until full slice enabled",
+      "current": "SHARED HTTP POLICY: DEFERRED_DISABLED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 2224,
+      "method": "GET",
+      "path": "/api/promos/:restId",
+      "target": "DEFERRED_DISABLED",
+      "scope": "Preserve records; close unsafe endpoint/callback until full slice enabled",
+      "current": "SHARED HTTP POLICY: DEFERRED_DISABLED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 2251,
+      "method": "POST",
+      "path": "/api/promos/apply",
+      "target": "DEFERRED_DISABLED",
+      "scope": "Preserve records; close unsafe endpoint/callback until full slice enabled",
+      "current": "SHARED HTTP POLICY: DEFERRED_DISABLED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 2347,
+      "method": "POST",
+      "path": "/api/promos/:restId",
+      "target": "DEFERRED_DISABLED",
+      "scope": "Preserve records; close unsafe endpoint/callback until full slice enabled",
+      "current": "SHARED HTTP POLICY: DEFERRED_DISABLED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 2358,
+      "method": "DELETE",
+      "path": "/api/promos/:id",
+      "target": "DEFERRED_DISABLED",
+      "scope": "Preserve records; close unsafe endpoint/callback until full slice enabled",
+      "current": "SHARED HTTP POLICY: DEFERRED_DISABLED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 2372,
+      "method": "GET",
+      "path": "/api/loyalty/:restId",
+      "target": "DEFERRED_DISABLED",
+      "scope": "Preserve records; close unsafe endpoint/callback until full slice enabled",
+      "current": "SHARED HTTP POLICY: DEFERRED_DISABLED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 2385,
+      "method": "PUT",
+      "path": "/api/loyalty/:restId",
+      "target": "DEFERRED_DISABLED",
+      "scope": "Preserve records; close unsafe endpoint/callback until full slice enabled",
+      "current": "SHARED HTTP POLICY: DEFERRED_DISABLED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 2398,
+      "method": "GET",
+      "path": "/api/calendar/:restId",
+      "target": "DEFERRED_DISABLED",
+      "scope": "Preserve records; close unsafe endpoint/callback until full slice enabled",
+      "current": "SHARED HTTP POLICY: DEFERRED_DISABLED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 2409,
+      "method": "POST",
+      "path": "/api/calendar/:restId",
+      "target": "DEFERRED_DISABLED",
+      "scope": "Preserve records; close unsafe endpoint/callback until full slice enabled",
+      "current": "SHARED HTTP POLICY: DEFERRED_DISABLED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 2423,
+      "method": "DELETE",
+      "path": "/api/calendar/:id",
+      "target": "DEFERRED_DISABLED",
+      "scope": "Preserve records; close unsafe endpoint/callback until full slice enabled",
+      "current": "SHARED HTTP POLICY: DEFERRED_DISABLED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 2436,
+      "method": "GET",
+      "path": "/api/staff/:restId",
+      "target": "PROTECTED",
+      "scope": "Authenticated tenant + reference ownership + action capability; guests only authorized session projections",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 2445,
+      "method": "GET",
+      "path": "/api/staff-presence/:restId",
+      "target": "PROTECTED",
+      "scope": "Authenticated tenant + reference ownership + action capability; guests only authorized session projections",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 2461,
+      "method": "POST",
+      "path": "/api/staff/:restId",
+      "target": "PROTECTED",
+      "scope": "Authenticated tenant + reference ownership + action capability; guests only authorized session projections",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 2475,
+      "method": "DELETE",
+      "path": "/api/staff/:id",
+      "target": "PROTECTED",
+      "scope": "Authenticated tenant + reference ownership + action capability; guests only authorized session projections",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 2494,
+      "method": "POST",
+      "path": "/api/auth/staff-login",
+      "target": "AUTH_ENTRY",
+      "scope": "Controlled credentials or validated QR enrollment; rate/origin controls; no public tenant administration",
+      "current": "SHARED HTTP POLICY: AUTH_ENTRY"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 2509,
+      "method": "POST",
+      "path": "/api/auth/verify-session",
+      "target": "PROTECTED",
+      "scope": "Authenticated tenant + reference ownership + action capability; guests only authorized session projections",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 2521,
+      "method": "POST",
+      "path": "/api/auth/staff-verify",
+      "target": "AUTH_ENTRY",
+      "scope": "Controlled credentials or validated QR enrollment; rate/origin controls; no public tenant administration",
+      "current": "SHARED HTTP POLICY: AUTH_ENTRY"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 2565,
+      "method": "GET",
+      "path": "/api/staff-assignments/:restId",
+      "target": "PROTECTED",
+      "scope": "Authenticated tenant + reference ownership + action capability; guests only authorized session projections",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 2576,
+      "method": "GET",
+      "path": "/api/helper-sessions/:restId/:staffId",
+      "target": "DEFERRED_DISABLED",
+      "scope": "Preserve records; close unsafe endpoint/callback until full slice enabled",
+      "current": "SHARED HTTP POLICY: DEFERRED_DISABLED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 2680,
+      "method": "POST",
+      "path": "/api/staff-assignments/:restId",
+      "target": "PROTECTED",
+      "scope": "Authenticated tenant + reference ownership + action capability; guests only authorized session projections",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 2682,
+      "method": "POST",
+      "path": "/api/auth/staff-verify",
+      "target": "AUTH_ENTRY",
+      "scope": "Controlled credentials or validated QR enrollment; rate/origin controls; no public tenant administration",
+      "current": "SHARED HTTP POLICY: AUTH_ENTRY"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 2705,
+      "method": "DELETE",
+      "path": "/api/staff-assignments/:id",
+      "target": "PROTECTED",
+      "scope": "Authenticated tenant + reference ownership + action capability; guests only authorized session projections",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 2708,
+      "method": "PUT",
+      "path": "/api/staff/:id",
+      "target": "PROTECTED",
+      "scope": "Authenticated tenant + reference ownership + action capability; guests only authorized session projections",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 2720,
+      "method": "PUT",
+      "path": "/api/staff-assignments/:id",
+      "target": "PROTECTED",
+      "scope": "Authenticated tenant + reference ownership + action capability; guests only authorized session projections",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 2727,
+      "method": "GET",
+      "path": "/api/inventory/:restId",
+      "target": "DEFERRED_DISABLED",
+      "scope": "Preserve records; close unsafe endpoint/callback until full slice enabled",
+      "current": "SHARED HTTP POLICY: DEFERRED_DISABLED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 2737,
+      "method": "POST",
+      "path": "/api/inventory/:restId",
+      "target": "DEFERRED_DISABLED",
+      "scope": "Preserve records; close unsafe endpoint/callback until full slice enabled",
+      "current": "SHARED HTTP POLICY: DEFERRED_DISABLED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 2762,
+      "method": "POST",
+      "path": "/api/inventory/inward/:restId",
+      "target": "DEFERRED_DISABLED",
+      "scope": "Preserve records; close unsafe endpoint/callback until full slice enabled",
+      "current": "SHARED HTTP POLICY: DEFERRED_DISABLED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 2793,
+      "method": "PUT",
+      "path": "/api/inventory/:id",
+      "target": "DEFERRED_DISABLED",
+      "scope": "Preserve records; close unsafe endpoint/callback until full slice enabled",
+      "current": "SHARED HTTP POLICY: DEFERRED_DISABLED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 2825,
+      "method": "DELETE",
+      "path": "/api/inventory/:id",
+      "target": "DEFERRED_DISABLED",
+      "scope": "Preserve records; close unsafe endpoint/callback until full slice enabled",
+      "current": "SHARED HTTP POLICY: DEFERRED_DISABLED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 2832,
+      "method": "GET",
+      "path": "/api/inventory-logs/:restId",
+      "target": "DEFERRED_DISABLED",
+      "scope": "Preserve records; close unsafe endpoint/callback until full slice enabled",
+      "current": "SHARED HTTP POLICY: DEFERRED_DISABLED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 2842,
+      "method": "GET",
+      "path": "/api/inventory/analytics/top-used/:restId",
+      "target": "DEFERRED_DISABLED",
+      "scope": "Preserve records; close unsafe endpoint/callback until full slice enabled",
+      "current": "SHARED HTTP POLICY: DEFERRED_DISABLED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 2871,
+      "method": "GET",
+      "path": "/api/billing-config/:restId",
+      "target": "PROTECTED",
+      "scope": "Authenticated tenant + reference ownership + action capability; guests only authorized session projections",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 2897,
+      "method": "PUT",
+      "path": "/api/billing-config/:restId",
+      "target": "PROTECTED",
+      "scope": "Authenticated tenant + reference ownership + action capability; guests only authorized session projections",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 2975,
+      "method": "POST",
+      "path": "/api/payments/:restaurantId",
+      "target": "PROTECTED",
+      "scope": "Authenticated tenant + reference ownership + action capability; guests only authorized session projections",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 2979,
+      "method": "POST",
+      "path": "/api/payments/:restaurantId/checkout",
+      "target": "PROTECTED",
+      "scope": "Authenticated tenant + reference ownership + action capability; guests only authorized session projections",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 2983,
+      "method": "GET",
+      "path": "/api/payments/:restaurantId/:commandId",
+      "target": "PROTECTED",
+      "scope": "Authenticated tenant + reference ownership + action capability; guests only authorized session projections",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 2987,
+      "method": "GET",
+      "path": "/api/payments/:restaurantId/review/:reviewId",
+      "target": "PROTECTED",
+      "scope": "Authenticated tenant + reference ownership + action capability; guests only authorized session projections",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 2998,
+      "method": "GET",
+      "path": "/api/loyalty/balance/:restId/:phone",
+      "target": "DEFERRED_DISABLED",
+      "scope": "Preserve records; close unsafe endpoint/callback until full slice enabled",
+      "current": "SHARED HTTP POLICY: DEFERRED_DISABLED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 3092,
+      "method": "POST",
+      "path": "/api/loyalty/redeem-preview",
+      "target": "DEFERRED_DISABLED",
+      "scope": "Preserve records; close unsafe endpoint/callback until full slice enabled",
+      "current": "SHARED HTTP POLICY: DEFERRED_DISABLED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 3145,
+      "method": "GET",
+      "path": "/api/loyalty/crm-balances/:restId",
+      "target": "DEFERRED_DISABLED",
+      "scope": "Preserve records; close unsafe endpoint/callback until full slice enabled",
+      "current": "SHARED HTTP POLICY: DEFERRED_DISABLED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 3226,
+      "method": "POST",
+      "path": "/api/loyalty/redeem",
+      "target": "DEFERRED_DISABLED",
+      "scope": "Preserve records; close unsafe endpoint/callback until full slice enabled",
+      "current": "SHARED HTTP POLICY: DEFERRED_DISABLED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 3304,
+      "method": "DELETE",
+      "path": "/api/calendar/:id",
+      "target": "DEFERRED_DISABLED",
+      "scope": "Preserve records; close unsafe endpoint/callback until full slice enabled",
+      "current": "SHARED HTTP POLICY: DEFERRED_DISABLED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 3318,
+      "method": "GET",
+      "path": "/api/notifications/:restId",
+      "target": "PROTECTED",
+      "scope": "Authenticated tenant + reference ownership + action capability; guests only authorized session projections",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 3340,
+      "method": "PUT",
+      "path": "/api/notifications/:id/read",
+      "target": "PROTECTED",
+      "scope": "Authenticated tenant + reference ownership + action capability; guests only authorized session projections",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 3341,
+      "method": "PUT",
+      "path": "/api/notifications/:restId/mark-all-read",
+      "target": "PROTECTED",
+      "scope": "Authenticated tenant + reference ownership + action capability; guests only authorized session projections",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/server.js",
+      "line": 3342,
+      "method": "DELETE",
+      "path": "/api/notifications/:id",
+      "target": "PROTECTED",
+      "scope": "Authenticated tenant + reference ownership + action capability; guests only authorized session projections",
+      "current": "SHARED HTTP POLICY: PROTECTED"
+    },
+    {
+      "source": "backend/routes/integrations.js",
+      "line": 457,
+      "method": "POST",
+      "path": "/api/integrations/connect",
+      "target": "DEFERRED_DISABLED",
+      "scope": "Provider signature plus tenant-bound intent; management requires owner/manager capability",
+      "current": "UNMOUNTED"
+    },
+    {
+      "source": "backend/routes/integrations.js",
+      "line": 509,
+      "method": "GET",
+      "path": "/api/integrations/:restaurantId",
+      "target": "DEFERRED_DISABLED",
+      "scope": "Provider signature plus tenant-bound intent; management requires owner/manager capability",
+      "current": "UNMOUNTED"
+    },
+    {
+      "source": "backend/routes/integrations.js",
+      "line": 536,
+      "method": "GET",
+      "path": "/api/integrations/catalog/:restaurantId/:provider",
+      "target": "DEFERRED_DISABLED",
+      "scope": "Provider signature plus tenant-bound intent; management requires owner/manager capability",
+      "current": "UNMOUNTED"
+    },
+    {
+      "source": "backend/routes/integrations.js",
+      "line": 588,
+      "method": "POST",
+      "path": "/api/integrations/toggle",
+      "target": "DEFERRED_DISABLED",
+      "scope": "Provider signature plus tenant-bound intent; management requires owner/manager capability",
+      "current": "UNMOUNTED"
+    },
+    {
+      "source": "backend/routes/integrations.js",
+      "line": 636,
+      "method": "POST",
+      "path": "/api/integrations/webhook/:provider",
+      "target": "DEFERRED_DISABLED",
+      "scope": "Provider signature plus tenant-bound intent; management requires owner/manager capability",
+      "current": "UNMOUNTED"
+    },
+    {
+      "source": "backend/routes/integrations.js",
+      "line": 770,
+      "method": "POST",
+      "path": "/api/integrations/throttle/:restId",
+      "target": "DEFERRED_DISABLED",
+      "scope": "Provider signature plus tenant-bound intent; management requires owner/manager capability",
+      "current": "UNMOUNTED"
+    },
+    {
+      "source": "backend/routes/integrations.js",
+      "line": 841,
+      "method": "GET",
+      "path": "/api/integrations/throttle/:restId",
+      "target": "DEFERRED_DISABLED",
+      "scope": "Provider signature plus tenant-bound intent; management requires owner/manager capability",
+      "current": "UNMOUNTED"
+    },
+    {
+      "source": "backend/routes/integrations.js",
+      "line": 868,
+      "method": "DELETE",
+      "path": "/api/integrations/throttle/:restId",
+      "target": "DEFERRED_DISABLED",
+      "scope": "Provider signature plus tenant-bound intent; management requires owner/manager capability",
+      "current": "UNMOUNTED"
+    },
+    {
+      "source": "backend/routes/integrations.js",
+      "line": 893,
+      "method": "GET",
+      "path": "/api/integrations/menu-items/:restId",
+      "target": "DEFERRED_DISABLED",
+      "scope": "Provider signature plus tenant-bound intent; management requires owner/manager capability",
+      "current": "UNMOUNTED"
+    },
+    {
+      "source": "backend/routes/integrations.js",
+      "line": 932,
+      "method": "POST",
+      "path": "/api/integrations/mapping/:restId/:provider",
+      "target": "DEFERRED_DISABLED",
+      "scope": "Provider signature plus tenant-bound intent; management requires owner/manager capability",
+      "current": "UNMOUNTED"
+    },
+    {
+      "source": "backend/routes/integrations.js",
+      "line": 967,
+      "method": "GET",
+      "path": "/api/integrations/mapping/:restId/:provider",
+      "target": "DEFERRED_DISABLED",
+      "scope": "Provider signature plus tenant-bound intent; management requires owner/manager capability",
+      "current": "UNMOUNTED"
+    },
+    {
+      "source": "backend/routes/integrations.js",
+      "line": 994,
+      "method": "GET",
+      "path": "/api/integrations/failed-jobs",
+      "target": "DEFERRED_DISABLED",
+      "scope": "Provider signature plus tenant-bound intent; management requires owner/manager capability",
+      "current": "UNMOUNTED"
+    },
+    {
+      "source": "backend/routes/integrations.js",
+      "line": 1037,
+      "method": "POST",
+      "path": "/api/integrations/retry-job/:jobId",
+      "target": "DEFERRED_DISABLED",
+      "scope": "Provider signature plus tenant-bound intent; management requires owner/manager capability",
+      "current": "UNMOUNTED"
+    }
+  ],
+  "commands": [
+    {
+      "name": "join_restaurant",
+      "source": "backend/server.js",
+      "line": 467,
+      "target": "PROTECTED",
+      "purpose": "Server derives role/profile or guest-session room; foreign hints denied",
+      "capability": "scope",
+      "callers": "frontend/src/pages/admin/Notificationicon/NotificationBell.tsx, frontend/src/pages/admin/sub-pages/HomePage/HomePage.tsx, frontend/src/pages/admin/sub-pages/Inventory/Inventory.tsx, frontend/src/pages/admin/sub-pages/OrdersManagement/OrdersManagement.tsx, frontend/src/pages/admin/sub-pages/StaffManagement/StaffManagementApp.tsx, frontend/src/pages/kitchen/KitchenApp.tsx, frontend/src/pages/menu/MenuApp.tsx, frontend/src/pages/staff-dashboard/StaffApp.tsx"
+    },
+    {
+      "name": "leave_restaurant",
+      "source": "backend/server.js",
+      "line": 478,
+      "target": "PROTECTED",
+      "purpose": "Client requests leaving restaurant room",
+      "capability": "scope",
+      "callers": "No literal frontend caller/subscriber found; legacy/external client remains possible"
+    },
+    {
+      "name": "item_ready",
+      "source": "backend/server.js",
+      "line": 483,
+      "target": "PROTECTED",
+      "purpose": "Legacy unique-name full-line preparation command",
+      "capability": "kitchen.update",
+      "callers": "No literal frontend caller/subscriber found; legacy/external client remains possible"
+    },
+    {
+      "name": "waiter_call",
+      "source": "backend/server.js",
+      "line": 489,
+      "target": "PROTECTED",
+      "purpose": "Table/session assistance request broadcast",
+      "capability": "service",
+      "callers": "frontend/src/pages/menu/MenuApp.tsx"
+    },
+    {
+      "name": "cash_payment_request",
+      "source": "backend/server.js",
+      "line": 496,
+      "target": "PROTECTED",
+      "purpose": "Table payment-assistance request broadcast",
+      "capability": "payment.request",
+      "callers": "frontend/src/pages/menu/PaymentModal.tsx"
+    },
+    {
+      "name": "helper_request",
+      "source": "backend/server.js",
+      "line": 504,
+      "target": "DEFERRED_DISABLED",
+      "purpose": "Preserved helper command; server-disabled before handler execution",
+      "capability": "disabled",
+      "callers": "frontend/src/pages/staff-dashboard/StaffApp.tsx"
+    },
+    {
+      "name": "helper_accepted",
+      "source": "backend/server.js",
+      "line": 543,
+      "target": "DEFERRED_DISABLED",
+      "purpose": "Preserved helper command; server-disabled before handler execution",
+      "capability": "disabled",
+      "callers": "frontend/src/pages/staff-dashboard/StaffApp.tsx"
+    },
+    {
+      "name": "helper_request_declined",
+      "source": "backend/server.js",
+      "line": 617,
+      "target": "DEFERRED_DISABLED",
+      "purpose": "Preserved helper command; server-disabled before handler execution",
+      "capability": "disabled",
+      "callers": "frontend/src/pages/staff-dashboard/StaffApp.tsx"
+    },
+    {
+      "name": "end_helper_session",
+      "source": "backend/server.js",
+      "line": 637,
+      "target": "DEFERRED_DISABLED",
+      "purpose": "Preserved helper command; server-disabled before handler execution",
+      "capability": "disabled",
+      "callers": "frontend/src/pages/staff-dashboard/StaffApp.tsx"
+    },
+    {
+      "name": "payment_confirmation_request",
+      "source": "backend/server.js",
+      "line": 666,
+      "target": "PROTECTED",
+      "purpose": "Customer payment claim relayed as pending; volatile",
+      "capability": "payment.request",
+      "callers": "frontend/src/pages/menu/PaymentModal.tsx"
+    },
+    {
+      "name": "staff_confirm_payment",
+      "source": "backend/server.js",
+      "line": 674,
+      "target": "PROTECTED",
+      "purpose": "Settlement capability and all order/session references checked; existing business logic retained",
+      "capability": "payment.settle",
+      "callers": "No literal frontend caller/subscriber found; legacy/external client remains possible"
+    }
+  ],
+  "serverEvents": [
+    {
+      "name": "session_started",
+      "source": "backend/server.js",
+      "line": 253,
+      "delivery": "tenant authorization dispatcher",
+      "current": "SHARED SOCKET POLICY: session"
+    },
+    {
+      "name": "session_participant_joined",
+      "source": "backend/server.js",
+      "line": 264,
+      "delivery": "tenant authorization dispatcher",
+      "current": "SHARED SOCKET POLICY: session"
+    },
+    {
+      "name": "session_closed",
+      "source": "backend/server.js",
+      "line": 279,
+      "delivery": "tenant authorization dispatcher",
+      "current": "SHARED SOCKET POLICY: session"
+    },
+    {
+      "name": "session_closed",
+      "source": "backend/server.js",
+      "line": 336,
+      "delivery": "tenant authorization dispatcher",
+      "current": "SHARED SOCKET POLICY: session"
+    },
+    {
+      "name": "session_closed",
+      "source": "backend/server.js",
+      "line": 347,
+      "delivery": "tenant authorization dispatcher",
+      "current": "SHARED SOCKET POLICY: session"
+    },
+    {
+      "name": "order_updated",
+      "source": "backend/server.js",
+      "line": 443,
+      "delivery": "tenant authorization dispatcher",
+      "current": "SHARED SOCKET POLICY: order"
+    },
+    {
+      "name": "analytics_update",
+      "source": "backend/server.js",
+      "line": 444,
+      "delivery": "tenant authorization dispatcher",
+      "current": "SHARED SOCKET POLICY: report"
+    },
+    {
+      "name": "new_notification",
+      "source": "backend/server.js",
+      "line": 445,
+      "delivery": "tenant authorization dispatcher",
+      "current": "SHARED SOCKET POLICY: notification"
+    },
+    {
+      "name": "payment_confirmed",
+      "source": "backend/server.js",
+      "line": 446,
+      "delivery": "tenant authorization dispatcher",
+      "current": "SHARED SOCKET POLICY: payment"
+    },
+    {
+      "name": "session_closed",
+      "source": "backend/server.js",
+      "line": 447,
+      "delivery": "tenant authorization dispatcher",
+      "current": "SHARED SOCKET POLICY: session"
+    },
+    {
+      "name": "join_error",
+      "source": "backend/server.js",
+      "line": 470,
+      "delivery": "requesting socket",
+      "current": "SHARED SOCKET POLICY: direct"
+    },
+    {
+      "name": "joined_restaurant",
+      "source": "backend/server.js",
+      "line": 475,
+      "delivery": "requesting socket",
+      "current": "SHARED SOCKET POLICY: direct"
+    },
+    {
+      "name": "waiter_call",
+      "source": "backend/server.js",
+      "line": 492,
+      "delivery": "tenant authorization dispatcher",
+      "current": "SHARED SOCKET POLICY: service"
+    },
+    {
+      "name": "cash_payment_request",
+      "source": "backend/server.js",
+      "line": 499,
+      "delivery": "tenant authorization dispatcher",
+      "current": "SHARED SOCKET POLICY: payment"
+    },
+    {
+      "name": "helper_request_error",
+      "source": "backend/server.js",
+      "line": 517,
+      "delivery": "requesting socket",
+      "current": "SHARED SOCKET POLICY: disabled"
+    },
+    {
+      "name": "incoming_helper_request",
+      "source": "backend/server.js",
+      "line": 526,
+      "delivery": "tenant authorization dispatcher",
+      "current": "SHARED SOCKET POLICY: disabled"
+    },
+    {
+      "name": "helper_request_accepted",
+      "source": "backend/server.js",
+      "line": 584,
+      "delivery": "tenant authorization dispatcher",
+      "current": "SHARED SOCKET POLICY: disabled"
+    },
+    {
+      "name": "helper_session_ended",
+      "source": "backend/server.js",
+      "line": 605,
+      "delivery": "tenant authorization dispatcher",
+      "current": "SHARED SOCKET POLICY: disabled"
+    },
+    {
+      "name": "helper_request_declined",
+      "source": "backend/server.js",
+      "line": 623,
+      "delivery": "tenant authorization dispatcher",
+      "current": "SHARED SOCKET POLICY: disabled"
+    },
+    {
+      "name": "helper_session_ended",
+      "source": "backend/server.js",
+      "line": 658,
+      "delivery": "tenant authorization dispatcher",
+      "current": "SHARED SOCKET POLICY: disabled"
+    },
+    {
+      "name": "payment_pending",
+      "source": "backend/server.js",
+      "line": 669,
+      "delivery": "tenant authorization dispatcher",
+      "current": "SHARED SOCKET POLICY: payment"
+    },
+    {
+      "name": "new_order",
+      "source": "backend/server.js",
+      "line": 1001,
+      "delivery": "tenant authorization dispatcher",
+      "current": "SHARED SOCKET POLICY: order"
+    },
+    {
+      "name": "new_notification",
+      "source": "backend/server.js",
+      "line": 1002,
+      "delivery": "tenant authorization dispatcher",
+      "current": "SHARED SOCKET POLICY: notification"
+    },
+    {
+      "name": "kitchen_updated",
+      "source": "backend/server.js",
+      "line": 1145,
+      "delivery": "tenant authorization dispatcher",
+      "current": "SHARED SOCKET POLICY: order"
+    },
+    {
+      "name": "order_updated",
+      "source": "backend/server.js",
+      "line": 1148,
+      "delivery": "tenant authorization dispatcher",
+      "current": "SHARED SOCKET POLICY: order"
+    },
+    {
+      "name": "item_ready",
+      "source": "backend/server.js",
+      "line": 1151,
+      "delivery": "tenant authorization dispatcher",
+      "current": "SHARED SOCKET POLICY: order"
+    },
+    {
+      "name": "menu_updated",
+      "source": "backend/server.js",
+      "line": 1826,
+      "delivery": "tenant authorization dispatcher",
+      "current": "SHARED SOCKET POLICY: catalog"
+    },
+    {
+      "name": "menu_updated",
+      "source": "backend/server.js",
+      "line": 1852,
+      "delivery": "tenant authorization dispatcher",
+      "current": "SHARED SOCKET POLICY: catalog"
+    },
+    {
+      "name": "menu_updated",
+      "source": "backend/server.js",
+      "line": 1890,
+      "delivery": "tenant authorization dispatcher",
+      "current": "SHARED SOCKET POLICY: catalog"
+    },
+    {
+      "name": "menu_updated",
+      "source": "backend/server.js",
+      "line": 1907,
+      "delivery": "tenant authorization dispatcher",
+      "current": "SHARED SOCKET POLICY: catalog"
+    },
+    {
+      "name": "layout_updated",
+      "source": "backend/server.js",
+      "line": 2012,
+      "delivery": "tenant authorization dispatcher",
+      "current": "SHARED SOCKET POLICY: layout"
+    },
+    {
+      "name": "layout_updated",
+      "source": "backend/server.js",
+      "line": 2031,
+      "delivery": "tenant authorization dispatcher",
+      "current": "SHARED SOCKET POLICY: layout"
+    },
+    {
+      "name": "layout_updated",
+      "source": "backend/server.js",
+      "line": 2091,
+      "delivery": "tenant authorization dispatcher",
+      "current": "SHARED SOCKET POLICY: layout"
+    },
+    {
+      "name": "session_closed",
+      "source": "backend/server.js",
+      "line": 2101,
+      "delivery": "tenant authorization dispatcher",
+      "current": "SHARED SOCKET POLICY: session"
+    },
+    {
+      "name": "layout_updated",
+      "source": "backend/server.js",
+      "line": 2102,
+      "delivery": "tenant authorization dispatcher",
+      "current": "SHARED SOCKET POLICY: layout"
+    },
+    {
+      "name": "layout_updated",
+      "source": "backend/server.js",
+      "line": 2131,
+      "delivery": "tenant authorization dispatcher",
+      "current": "SHARED SOCKET POLICY: layout"
+    },
+    {
+      "name": "layout_updated",
+      "source": "backend/server.js",
+      "line": 2150,
+      "delivery": "tenant authorization dispatcher",
+      "current": "SHARED SOCKET POLICY: layout"
+    },
+    {
+      "name": "session_closed",
+      "source": "backend/server.js",
+      "line": 2158,
+      "delivery": "tenant authorization dispatcher",
+      "current": "SHARED SOCKET POLICY: session"
+    },
+    {
+      "name": "layout_updated",
+      "source": "backend/server.js",
+      "line": 2159,
+      "delivery": "tenant authorization dispatcher",
+      "current": "SHARED SOCKET POLICY: layout"
+    },
+    {
+      "name": "menu_updated",
+      "source": "backend/server.js",
+      "line": 2185,
+      "delivery": "tenant authorization dispatcher",
+      "current": "SHARED SOCKET POLICY: catalog"
+    },
+    {
+      "name": "menu_updated",
+      "source": "backend/server.js",
+      "line": 2200,
+      "delivery": "tenant authorization dispatcher",
+      "current": "SHARED SOCKET POLICY: catalog"
+    },
+    {
+      "name": "menu_updated",
+      "source": "backend/server.js",
+      "line": 2216,
+      "delivery": "tenant authorization dispatcher",
+      "current": "SHARED SOCKET POLICY: catalog"
+    },
+    {
+      "name": "offers_updated",
+      "source": "backend/server.js",
+      "line": 2331,
+      "delivery": "tenant authorization dispatcher",
+      "current": "SHARED SOCKET POLICY: disabled"
+    },
+    {
+      "name": "offers_updated",
+      "source": "backend/server.js",
+      "line": 2351,
+      "delivery": "tenant authorization dispatcher",
+      "current": "SHARED SOCKET POLICY: disabled"
+    },
+    {
+      "name": "offers_updated",
+      "source": "backend/server.js",
+      "line": 2364,
+      "delivery": "tenant authorization dispatcher",
+      "current": "SHARED SOCKET POLICY: disabled"
+    },
+    {
+      "name": "offers_updated",
+      "source": "backend/server.js",
+      "line": 2388,
+      "delivery": "tenant authorization dispatcher",
+      "current": "SHARED SOCKET POLICY: disabled"
+    },
+    {
+      "name": "staff_updated",
+      "source": "backend/server.js",
+      "line": 2471,
+      "delivery": "tenant authorization dispatcher",
+      "current": "SHARED SOCKET POLICY: staff"
+    },
+    {
+      "name": "staff_updated",
+      "source": "backend/server.js",
+      "line": 2489,
+      "delivery": "tenant authorization dispatcher",
+      "current": "SHARED SOCKET POLICY: staff"
+    },
+    {
+      "name": "staff_updated",
+      "source": "backend/server.js",
+      "line": 2503,
+      "delivery": "tenant authorization dispatcher",
+      "current": "SHARED SOCKET POLICY: staff"
+    },
+    {
+      "name": "staff_updated",
+      "source": "backend/server.js",
+      "line": 2550,
+      "delivery": "tenant authorization dispatcher",
+      "current": "SHARED SOCKET POLICY: staff"
+    },
+    {
+      "name": "staff_updated",
+      "source": "backend/server.js",
+      "line": 2674,
+      "delivery": "tenant authorization dispatcher",
+      "current": "SHARED SOCKET POLICY: staff"
+    },
+    {
+      "name": "staff_updated",
+      "source": "backend/server.js",
+      "line": 2716,
+      "delivery": "tenant authorization dispatcher",
+      "current": "SHARED SOCKET POLICY: staff"
+    },
+    {
+      "name": "offers_updated",
+      "source": "backend/server.js",
+      "line": 3295,
+      "delivery": "tenant authorization dispatcher",
+      "current": "SHARED SOCKET POLICY: disabled"
+    },
+    {
+      "name": "new_notification",
+      "source": "backend/notificationEngine.js",
+      "line": 47,
+      "delivery": "tenant authorization dispatcher",
+      "current": "SHARED SOCKET POLICY: notification"
+    },
+    {
+      "name": "new_order",
+      "source": "backend/routes/integrations.js",
+      "line": 326,
+      "delivery": "tenant authorization dispatcher",
+      "current": "UNMOUNTED"
+    },
+    {
+      "name": "order_updated",
+      "source": "backend/routes/integrations.js",
+      "line": 341,
+      "delivery": "tenant authorization dispatcher",
+      "current": "UNMOUNTED"
+    },
+    {
+      "name": "store_throttled",
+      "source": "backend/routes/integrations.js",
+      "line": 790,
+      "delivery": "tenant authorization dispatcher",
+      "current": "UNMOUNTED"
+    },
+    {
+      "name": "store_throttled",
+      "source": "backend/routes/integrations.js",
+      "line": 876,
+      "delivery": "tenant authorization dispatcher",
+      "current": "UNMOUNTED"
+    },
+    {
+      "name": "join_error",
+      "source": "backend/security-realtime.js",
+      "line": 76,
+      "delivery": "requesting socket",
+      "current": "SHARED SOCKET POLICY: direct"
+    },
+    {
+      "name": "joined_restaurant",
+      "source": "backend/security-realtime.js",
+      "line": 366,
+      "delivery": "requesting socket",
+      "current": "SHARED SOCKET POLICY: direct"
+    }
+  ]
+}

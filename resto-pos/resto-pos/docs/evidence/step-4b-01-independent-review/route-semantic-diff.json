@@ -1,0 +1,31 @@
+{
+  "commands": {
+    "added": [],
+    "removed": []
+  },
+  "serverEvents": {
+    "added": [],
+    "removed": []
+  },
+  "http": {
+    "added": [
+      {
+        "current": "SHARED HTTP POLICY: PROTECTED",
+        "method": "GET",
+        "path": "/api/kitchen/:restId/active",
+        "scope": "Authenticated tenant + reference ownership + action capability; guests only authorized session projections",
+        "source": "backend/server.js",
+        "target": "PROTECTED"
+      },
+      {
+        "current": "SHARED HTTP POLICY: PROTECTED",
+        "method": "GET",
+        "path": "/api/kitchen/:restId/history",
+        "scope": "Authenticated tenant + reference ownership + action capability; guests only authorized session projections",
+        "source": "backend/server.js",
+        "target": "PROTECTED"
+      }
+    ],
+    "removed": []
+  }
+}

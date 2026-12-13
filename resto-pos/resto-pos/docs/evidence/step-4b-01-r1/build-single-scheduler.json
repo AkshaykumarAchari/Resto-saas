@@ -1,0 +1,27 @@
+{
+  "start": "2026-12-12T18:30:04.483643+05:30",
+  "end": "2026-12-12T18:30:11.813937+05:30",
+  "cwd": "frontend",
+  "command": [
+    "cmd.exe",
+    "/d",
+    "/c",
+    "npm.cmd",
+    "run",
+    "build:verify"
+  ],
+  "exit": 1,
+  "firestore": null,
+  "listenersAfter": [],
+  "counts": {
+    "tests": null,
+    "pass": null,
+    "fail": null,
+    "skipped": null,
+    "cancelled": null
+  },
+  "log": "docs/evidence/step-4b-01-r1/build-single-scheduler.log",
+  "logSha256": "f071f9519f09dd27f736f19a0a93471ecdf465a5ffac6c7eb637fe23acbcca34",
+  "inputs": "docs/evidence/step-4b-01-r1/build-single-scheduler.inputs.sha256",
+  "inputsSha256": "0599707109f670519e55e2ba0e6efa60e101a8e022735d786614eaff319b0947"
+}

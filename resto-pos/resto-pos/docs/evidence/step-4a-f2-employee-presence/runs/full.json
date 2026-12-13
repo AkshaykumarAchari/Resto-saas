@@ -1,0 +1,23 @@
+{
+  "startedAt": "2026-12-11T15:37:38.298440+05:30",
+  "finishedAt": "2026-12-11T15:50:33.003082+05:30",
+  "cwd": "backend",
+  "command": [
+    "node",
+    "scripts/run-emulator.cjs"
+  ],
+  "firestore": "127.0.0.1:18085",
+  "exit": 0,
+  "counts": {
+    "tests": 406,
+    "pass": 406,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "log": "backend/node_modules/.cache/reztro-4a-f2-employee-presence/full.log",
+  "logSha256": "2c0e6e368b1d6badb6c8cf792fa402d8df840084f28279bde993767deda299a7",
+  "inputs": "backend/node_modules/.cache/reztro-4a-f2-employee-presence/full.inputs.sha256",
+  "inputsSha256": "e6c420e4f00c457f1e2e02b32aa2b7e7b59c42689fc73544c52d797e6614df0e",
+  "isolatedListenersAfter": []
+}

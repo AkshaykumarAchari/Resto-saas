@@ -1,0 +1,25 @@
+{
+  "startedAt": "2026-12-12T10:18:37.269514+05:30",
+  "finishedAt": "2026-12-12T10:18:54.663207+05:30",
+  "cwd": "frontend",
+  "command": [
+    "cmd.exe",
+    "/d",
+    "/c",
+    "npm.cmd",
+    "run",
+    "build:verify"
+  ],
+  "exit": 0,
+  "counts": {
+    "tests": null,
+    "pass": null,
+    "fail": null,
+    "skipped": null,
+    "cancelled": null
+  },
+  "log": "docs/evidence/step-4a-f3-independent-reacceptance-v3/build.log",
+  "logSha256": "8a1ed06121e102a61aeb5f7b823fea3962eaa354221487f381aa03325097cf41",
+  "inputs": "docs/evidence/step-4a-f3-independent-reacceptance-v3/build.inputs.sha256",
+  "inputsSha256": "24a80f296f4e1c28be9f1aac0b334db096eeaa2343c20eedc781d975c86379d5"
+}

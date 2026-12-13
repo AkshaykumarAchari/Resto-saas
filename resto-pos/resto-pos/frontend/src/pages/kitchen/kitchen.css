@@ -1,0 +1,1931 @@
+/**
+ * Kitchen Display System — Stitch-Aligned Dark Theme
+ * Target: Image 1 (Stitch export) pixel-matched
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  /* ── Surfaces ──────────────────────────────────────────────────── */
+  --bg-main: #10131a;
+  /* deepest shell — board background */
+  --bg-surface: #12151e;
+  /* sidebar */
+  --bg-card: #1a1d27;
+  /* kanban column backgrounds */
+  --bg-card-inner: #20232e;
+  /* order cards */
+  --bg-card-hover: #272b38;
+  --bg-input: #252933;
+  /* inputs, selects, unselected chips */
+  --bg-input-hover: #2e3240;
+  --bg-elevated: #2e3240;
+  /* active nav pill background */
+
+  /* ── Typography ────────────────────────────────────────────────── */
+  --text-main: #e4e6f2;
+  --text-muted: #8891a8;
+  --text-faint: #555d73;
+
+  /* ── Accents (Stitch palette, Image 1) ─────────────────────────── */
+  --accent-primary: #4d7fff;
+  --accent-primary-soft: rgba(77, 127, 255, 0.15);
+  --accent-primary-text: #aac4ff;
+
+  --accent-danger: #ff6b6b;
+  --accent-danger-solid: #ff5252;
+  --accent-danger-soft: rgba(255, 107, 107, 0.15);
+
+  --accent-success: #34d399;
+  --accent-success-soft: rgba(52, 211, 153, 0.15);
+
+  --accent-purple: #b18aff;
+  --accent-purple-soft: rgba(177, 138, 255, 0.18);
+
+  --accent-orange: #ffb648;
+  --accent-orange-soft: rgba(255, 182, 72, 0.15);
+
+  /* ── Borders ───────────────────────────────────────────────────── */
+  --border: #252933;
+  --border-strong: #363c4e;
+
+  /* ── Geometry ──────────────────────────────────────────────────── */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.65);
+
+  --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono: 'SF Mono', ui-monospace, 'Courier New', monospace;
+
+  /* ── 8px grid ──────────────────────────────────────────────────── */
+  --sp1: 4px;
+  --sp2: 8px;
+  --sp3: 12px;
+  --sp4: 16px;
+  --sp5: 20px;
+  --sp6: 24px;
+  --sp8: 32px;
+}
+
+/* ── Reset ──────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg-main);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.45;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+/* ── Scrollbar ──────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: var(--radius-sm);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #4a5268;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   APP SHELL
+══════════════════════════════════════════════════════════════════ */
+.kds-app {
+  display: flex;
+  height: 100vh;
+  background: var(--bg-main);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   SIDEBAR  — matches Image 1: deep navy, subtle brand block, pill nav
+══════════════════════════════════════════════════════════════════ */
+.kds-sidebar {
+  width: 220px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-surface);
+  border-right: 1px solid var(--border);
+}
+
+/* Brand block */
+.kds-sidebar__brand {
+  padding: 8.4px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.kds-sidebar__brand-title {
+  margin: 0 0 2px;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-main);
+}
+
+.kds-sidebar__brand-sub {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* Nav list */
+.kds-sidebar__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--sp3) var(--sp3);
+}
+
+.kds-nav-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 9px var(--sp3);
+  border: none;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.kds-nav-btn:hover {
+  background: var(--bg-input);
+  color: var(--text-main);
+}
+
+/* Active state — blue pill like Image 1 */
+.kds-nav-btn.is-active {
+  background: var(--accent-primary-soft);
+  color: var(--accent-primary-text);
+  font-weight: 700;
+}
+
+.kds-nav-btn__left {
+  display: flex;
+  align-items: center;
+  gap: var(--sp3);
+}
+
+.kds-nav-btn__icon {
+  display: flex;
+  align-items: center;
+  opacity: 0.85;
+  flex-shrink: 0;
+}
+
+.kds-nav-btn.is-active .kds-nav-btn__icon {
+  opacity: 1;
+}
+
+.kds-nav-btn__count {
+  padding: 1px 7px;
+  border-radius: var(--radius-pill);
+  font-size: 11px;
+  font-weight: 800;
+  background: rgba(255, 255, 255, 0.09);
+  color: inherit;
+}
+
+.kds-nav-btn.is-active .kds-nav-btn__count {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* Footer */
+.kds-sidebar__footer {
+  margin-top: auto;
+  padding: var(--sp4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp4);
+  border-top: 1px solid var(--border);
+}
+
+.kds-tenant-name {
+  margin: 0 0 2px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.kds-tenant-id {
+  margin: 0 0 8px;
+  font-size: 11px;
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+}
+
+.kds-status-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp2);
+}
+
+.kds-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.kds-status-dot--on {
+  background: var(--accent-success);
+  box-shadow: 0 0 6px rgba(52, 211, 153, 0.55);
+}
+
+.kds-status-dot--off {
+  background: var(--accent-danger);
+}
+
+.kds-status-text {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.kds-status-text--on {
+  color: var(--accent-success);
+}
+
+.kds-status-text--off {
+  color: var(--accent-danger);
+}
+
+.kds-field-label {
+  display: block;
+  margin-bottom: var(--sp2);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.kds-select {
+  width: 100%;
+  height: 36px;
+  padding: 0 var(--sp3);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-input);
+  color: var(--text-main);
+  font-size: 13px;
+  font-weight: 600;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.15s;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238891a8' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  padding-right: 30px;
+}
+
+.kds-select:hover {
+  border-color: var(--border-strong);
+}
+
+.kds-select:focus-visible {
+  border-color: var(--accent-primary);
+}
+
+.kds-bump-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp2);
+  width: 100%;
+  height: 36px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-input);
+  color: var(--text-main);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.kds-bump-btn:hover {
+  background: var(--bg-input-hover);
+  border-color: #424a60;
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   MAIN
+══════════════════════════════════════════════════════════════════ */
+.kds-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-width: 0;
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   HEADER — now contains: Live Kitchen Board title + search + icons
+   (Per Image 3 arrows: title moves to header, PRECI-CORE KDS removed)
+══════════════════════════════════════════════════════════════════ */
+.kds-header {
+  height: 60px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--sp6);
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border);
+  gap: var(--sp4);
+}
+
+/* Left section: title + subtitle */
+.kds-header__left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.kds-header__title {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  color: var(--text-main);
+  line-height: 1.2;
+  margin: 0;
+}
+
+.kds-header__subtitle {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 500;
+  margin: 0;
+  line-height: 1.2;
+}
+
+/* Center: search bar grows to fill */
+.kds-header__search {
+  flex: 1;
+  max-width: 400px;
+  margin: 0 var(--sp4);
+  /* Always rendered — universal across all views */
+}
+
+.kds-header__search .kds-search__input {
+  width: 100%;
+}
+
+/* Right: icon buttons + avatar */
+.kds-header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--sp1);
+  flex-shrink: 0;
+}
+
+.kds-header__divider {
+  width: 1px;
+  height: 18px;
+  background: var(--border-strong);
+  margin: 0 var(--sp2);
+}
+
+.kds-icon-btn {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.kds-icon-btn:hover {
+  background: var(--bg-input);
+  color: var(--text-main);
+}
+
+/* Avatar circle — initials */
+.kds-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #4d7fff 0%, #7c3aed 100%);
+  display: grid;
+  place-items: center;
+  margin-left: var(--sp2);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
+  border: 1.5px solid rgba(255, 255, 255, 0.15);
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   SEARCH (shared between header and list views)
+══════════════════════════════════════════════════════════════════ */
+.kds-search {
+  position: relative;
+}
+
+.kds-search--wide {
+  width: 300px;
+}
+
+.kds-search__icon {
+  position: absolute;
+  left: var(--sp3);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.kds-search__input {
+  width: 100%;
+  height: 36px;
+  padding: 0 var(--sp3) 0 34px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-input);
+  color: var(--text-main);
+  font-size: 13px;
+  font-weight: 500;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.kds-search__input::placeholder {
+  color: var(--text-faint);
+}
+
+.kds-search__input:focus-visible {
+  border-color: var(--accent-primary);
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   KANBAN BOARD
+══════════════════════════════════════════════════════════════════ */
+.kds-board {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Columns container — fills remaining height */
+.kds-columns {
+  flex: 1;
+  display: flex;
+  gap: var(--sp4);
+  padding: var(--sp5) var(--sp6) var(--sp6);
+  overflow-x: auto;
+  overflow-y: hidden;
+  min-height: 0;
+}
+
+/* ── Column ─────────────────────────────────────────────────────── */
+.kds-column {
+  flex: 1 1 0;
+  min-width: 280px;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.kds-column__head {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--sp3) var(--sp4);
+  border-bottom: 1px solid var(--border);
+  border-top: 2.5px solid transparent;
+}
+
+.kds-column__head--new {
+  border-top-color: var(--accent-danger);
+}
+
+.kds-column__head--progress {
+  border-top-color: var(--accent-primary);
+}
+
+.kds-column__head--ready {
+  border-top-color: var(--accent-success);
+}
+
+.kds-column__title {
+  display: flex;
+  align-items: center;
+  gap: var(--sp2);
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.kds-column__title-icon {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  font-size: 17px;
+  line-height: 1;
+  /* Centers both emoji strings and SVG JSX nodes vertically with text */
+}
+
+/* Column count badges — soft tint matching Stitch */
+.kds-column__count {
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.kds-column__count--new {
+  background: var(--accent-danger-soft);
+  color: var(--accent-danger);
+}
+
+.kds-column__count--progress {
+  background: var(--accent-primary-soft);
+  color: var(--accent-primary-text);
+}
+
+.kds-column__count--ready {
+  background: var(--accent-success-soft);
+  color: var(--accent-success);
+}
+
+.kds-column__body {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--sp3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp3);
+}
+
+.kds-pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+}
+
+.kds-pager button:disabled {
+  opacity: 0.55;
+}
+
+.kds-column__more {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  padding: var(--sp2) 0;
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   ORDER CARD — matching Image 1/2 exactly
+══════════════════════════════════════════════════════════════════ */
+.kds-card {
+  background: var(--bg-card-inner);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: var(--sp3) var(--sp3) var(--sp3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp3);
+  box-shadow: var(--shadow-sm);
+}
+
+.kds-card--new {
+  border-left-color: var(--accent-danger);
+}
+
+.kds-card--progress {
+  border-left-color: var(--accent-primary);
+}
+
+.kds-card--ready {
+  border-left-color: var(--accent-success);
+  opacity: 0.85;
+}
+
+.kds-card--ready:hover {
+  opacity: 1;
+  transition: opacity 0.15s;
+}
+
+/* Card header row */
+.kds-card__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.kds-card__id-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp2);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.kds-card__id {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  background: var(--bg-input);
+  padding: 2px 6px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-strong);
+}
+
+.kds-card__name {
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+/* Right meta: badge + table number */
+.kds-card__meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--sp1);
+}
+
+/* Order type badge */
+.kds-badge {
+  font-size: 10px;
+  font-weight: 800;
+  padding: 3px 7px;
+  border-radius: var(--radius-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.kds-badge--dinein {
+  background: var(--accent-purple-soft);
+  color: var(--accent-purple);
+}
+
+.kds-badge--delivery {
+  background: rgba(255, 182, 72, 0.15);
+  color: var(--accent-orange);
+}
+
+.kds-badge--other {
+  background: var(--bg-input);
+  color: var(--text-muted);
+}
+
+/* Table number — large, colored */
+.kds-card__table {
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.kds-card__table--dinein {
+  color: var(--accent-success);
+}
+
+.kds-card__table--other {
+  color: var(--text-main);
+}
+
+/* Time + prep row */
+.kds-card__time-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp2);
+  font-size: 12px;
+  color: var(--text-muted);
+  padding-bottom: var(--sp3);
+  border-bottom: 1px dashed var(--border-strong);
+}
+
+.kds-card__prep {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  background: var(--bg-input);
+  border-radius: var(--radius-xs);
+  padding: 2px var(--sp1);
+  border: 1px solid var(--border-strong);
+}
+
+.kds-card__prep-input {
+  width: 24px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  color: var(--text-main);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+  outline: none;
+  font-family: var(--font-sans);
+}
+
+.kds-card__prep-unit {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.kds-card__ready-text {
+  color: var(--accent-success);
+  font-weight: 700;
+}
+
+/* Items list */
+.kds-card__items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp2);
+}
+
+.kds-card__item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp2);
+  font-size: 13px;
+}
+
+.kds-card__item-content {
+  display: flex;
+  gap: var(--sp2);
+  flex: 1;
+}
+
+/* Custom checkbox */
+.kds-action-feedback:not(:empty) {
+  padding: var(--sp2) var(--sp4);
+  color: var(--text-main);
+}
+
+.kds-action-feedback button {
+  margin-inline-start: var(--sp2);
+}
+
+.kds-card__actions button:disabled,
+.kds-card__item button:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+
+.kds-card__checkbox {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  border-radius: 4px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-input);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.kds-card__checkbox--checked {
+  background: var(--accent-success);
+  border-color: var(--accent-success);
+  cursor: default;
+}
+
+.kds-card__item-qty {
+  font-weight: 700;
+  color: var(--text-main);
+  min-width: 20px;
+}
+
+.kds-card__item-qty--done {
+  color: var(--text-muted);
+}
+
+.kds-card__item-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.kds-card__item-name {
+  color: var(--text-main);
+  font-weight: 500;
+}
+
+.kds-card__item-name--done {
+  color: var(--text-muted);
+  text-decoration: line-through;
+  font-weight: 400;
+}
+
+.kds-card__item-note {
+  font-size: 11px;
+  color: var(--accent-danger);
+  font-weight: 500;
+}
+
+/* Action buttons row */
+.kds-card__actions {
+  display: flex;
+  gap: var(--sp2);
+}
+
+/* Print/icon button */
+.kds-card__icon-btn {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-md);
+  border: 1px solid white;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.kds-card__icon-btn:hover {
+  background: var(--bg-input);
+  color: var(--text-main);
+}
+
+/* Main action button */
+.kds-action-btn {
+  flex: 1;
+  height: 30px;
+  border-radius: var(--radius-md);
+  border: none;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: transform 0.1s, opacity 0.15s;
+}
+
+.kds-action-btn:active {
+  transform: scale(0.97);
+}
+
+/* START COOKING — solid red like Image 1 */
+.kds-action-btn--new {
+  background: var(--accent-danger-solid);
+  color: #fff;
+}
+
+.kds-action-btn--new:hover {
+  opacity: 0.88;
+}
+
+/* MARK READY — solid primary blue */
+.kds-action-btn--progress {
+  background: var(--accent-primary);
+  color: #fff;
+}
+
+.kds-action-btn--progress:hover {
+  opacity: 0.88;
+}
+
+/* CLEAR FROM BOARD — ghost */
+.kds-action-btn--ready {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--border-strong);
+}
+
+.kds-action-btn--ready:hover {
+  background: var(--bg-input);
+  color: var(--text-main);
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   LIST / TABLE VIEW
+══════════════════════════════════════════════════════════════════ */
+.kds-list {
+  display: flex;
+  flex-direction: column;
+  height: 90%;
+  padding: var(--sp5) var(--sp6) var(--sp6);
+  gap: var(--sp4);
+}
+
+.kds-list__header {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.kds-list__title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.kds-table-wrap {
+  flex: 1;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.kds-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.kds-table thead {
+  position: sticky;
+  top: 0;
+  background: var(--bg-card);
+  z-index: 1;
+}
+
+.kds-table th {
+  padding: var(--sp3) var(--sp5);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+}
+
+.kds-table td {
+  padding: var(--sp3) var(--sp5);
+}
+
+.kitchen-table-row {
+  border-bottom: 1px solid var(--border);
+  transition: background 0.15s;
+}
+
+.kitchen-table-row:hover {
+  background: var(--bg-card-hover);
+}
+
+.kds-table__index {
+  color: var(--text-muted);
+}
+
+.kds-table__id {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.kds-table__table {
+  font-weight: 600;
+  color: var(--accent-success);
+}
+
+.kds-table__customer {
+  display: block;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.kds-status-chip {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: var(--radius-xs);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.kds-status-chip--new {
+  background: var(--accent-danger-soft);
+  color: var(--accent-danger);
+}
+
+.kds-status-chip--progress {
+  background: var(--accent-primary-soft);
+  color: var(--accent-primary-text);
+}
+
+.kds-status-chip--ready,
+.kds-status-chip--default {
+  background: var(--accent-success-soft);
+  color: var(--accent-success);
+}
+
+.kds-view-btn {
+  height: 28px;
+  padding: 0 var(--sp3);
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  color: var(--text-main);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.kds-view-btn:hover {
+  background: var(--bg-input);
+  border-color: #424a60;
+}
+
+.kds-table-empty {
+  text-align: center;
+  padding: var(--sp8);
+  color: var(--text-muted);
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   MODAL — KITCHEN TOKEN  (Image 4 enhanced)
+══════════════════════════════════════════════════════════════════ */
+.kds-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(6, 8, 14, 0.82);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  animation: overlayIn 0.18s ease;
+}
+
+@keyframes overlayIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.kds-modal {
+  position: relative;
+  width: 360px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  animation: modalIn 0.2s cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: scale(0.93) translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Modal top bar */
+.kds-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--sp4) var(--sp5);
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-surface);
+}
+
+.kds-modal__header-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.kds-modal__close {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 18px;
+  transition: background 0.15s, color 0.15s;
+}
+
+.kds-modal__close:hover {
+  background: var(--bg-input);
+  color: var(--text-main);
+}
+
+/* The physical receipt "paper" */
+.kds-modal__body {
+  padding: var(--sp5);
+}
+
+.kds-token {
+  background: #ffffff;
+  color: #111318;
+  border-radius: var(--radius-md);
+  padding: var(--sp5) var(--sp5) var(--sp4);
+  font-family: var(--font-sans);
+}
+
+/* Token header */
+.kds-token__top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding-bottom: var(--sp4);
+  border-bottom: 2px dashed #c8cbd4;
+  margin-bottom: var(--sp4);
+}
+
+.kds-token__logo {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #6b7080;
+}
+
+.kds-token__title {
+  text-align: center;
+  padding-bottom: 10px;
+  font-size: 18px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #111318;
+  margin: 0;
+}
+
+.kds-token__subtitle {
+  font-size: 11px;
+  color: #9196a1;
+  letter-spacing: 0.04em;
+}
+
+/* Token meta grid */
+.kds-token__meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp2) var(--sp4);
+  margin-bottom: var(--sp4);
+}
+
+.kds-token__meta-row {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.kds-token__meta-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #9196a1;
+}
+
+.kds-token__meta-value {
+  font-size: 14px;
+  font-weight: 700;
+  color: #111318;
+}
+
+.kds-token__meta-value--table {
+  font-size: 16px;
+  font-weight: 900;
+  color: #1a73e8;
+}
+
+/* Items section */
+.kds-token__items-head {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #9196a1;
+  padding-top: var(--sp3);
+  border-top: 1px dashed #c8cbd4;
+  margin-bottom: var(--sp3);
+}
+
+.kds-token__items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp2);
+}
+
+.kds-token__item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp3);
+  font-size: 13px;
+}
+
+.kds-token__item-qty {
+  font-weight: 800;
+  color: #1a73e8;
+  min-width: 24px;
+}
+
+.kds-token__item-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.kds-token__item-name {
+  font-weight: 600;
+  color: #111318;
+}
+
+/* Token footer */
+.kds-token__footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp1);
+  padding-top: var(--sp4);
+  margin-top: var(--sp4);
+  border-top: 2px dashed #c8cbd4;
+}
+
+.kds-token__footer-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #9196a1;
+}
+
+/* Modal action buttons */
+.kds-modal__actions {
+  display: flex;
+  gap: var(--sp3);
+  padding: var(--sp4) var(--sp5);
+  border-top: 1px solid var(--border);
+  background: var(--bg-surface);
+}
+
+.kds-modal-btn {
+  flex: 1;
+  height: 38px;
+  border-radius: var(--radius-md);
+  border: none;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp2);
+  transition: opacity 0.15s, background 0.15s;
+}
+
+.kds-modal-btn--ghost {
+  background: var(--bg-input);
+  color: var(--text-muted);
+  border: 1px solid var(--border-strong);
+}
+
+.kds-modal-btn--ghost:hover {
+  background: var(--bg-input-hover);
+  color: var(--text-main);
+}
+
+.kds-modal-btn--primary {
+  background: var(--accent-primary);
+  color: #fff;
+}
+
+.kds-modal-btn--primary:hover {
+  opacity: 0.88;
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════════════════════════════ */
+@media (max-width: 1100px) {
+  .kds-sidebar {
+    width: 200px;
+  }
+
+  .kds-columns {
+    gap: var(--sp3);
+    padding: var(--sp4);
+  }
+
+  .kds-column {
+    min-width: 260px;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   HEADER — CONNECTION STATUS PILL  (replaces WiFi icon)
+══════════════════════════════════════════════════════════════════ */
+
+/* The pill itself — sits inline in kds-header__actions */
+.kds-connection-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px 0 8px;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  cursor: default;
+  user-select: none;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+/* Connected state — green tint */
+.kds-connection-pill--on {
+  background: var(--accent-success-soft);
+  border-color: rgba(52, 211, 153, 0.25);
+  color: var(--accent-success);
+}
+
+/* Offline state — red tint */
+.kds-connection-pill--off {
+  background: var(--accent-danger-soft);
+  border-color: rgba(255, 107, 107, 0.25);
+  color: var(--accent-danger);
+}
+
+/* Pulsing dot inside the pill */
+.kds-connection-pill__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.kds-connection-pill__dot--on {
+  background: var(--accent-success);
+  box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.6);
+  animation: pillPulse 2s ease-in-out infinite;
+}
+
+.kds-connection-pill__dot--off {
+  background: var(--accent-danger);
+  /* static dot when offline — no pulse */
+}
+
+@keyframes pillPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.55);
+  }
+
+  50% {
+    box-shadow: 0 0 0 5px rgba(52, 211, 153, 0);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(52, 211, 153, 0);
+  }
+}
+
+.kds-connection-pill__label {
+  line-height: 1;
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   HEADER ICON BUTTON — DANGER VARIANT  (power/logout button)
+══════════════════════════════════════════════════════════════════ */
+
+/* Extends the existing .kds-icon-btn with a red tint on hover */
+.kds-icon-btn--danger {
+  color: var(--accent-danger);
+}
+
+.kds-icon-btn--danger:hover {
+  background: var(--accent-danger-soft);
+  color: var(--accent-danger-solid);
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   SIDEBAR — LOGGED-IN STAFF LINE
+   Shown under the tenant name/ID once a staff member has authenticated
+   via KitchenGatekeeper's 4-point login.
+══════════════════════════════════════════════════════════════════ */
+.kds-staff-line {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0;
+  font-size: 11px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.kds-staff-line svg {
+  flex-shrink: 0;
+  color: var(--accent-primary-text);
+}
+
+.kds-staff-line strong {
+  color: var(--text-main);
+  font-weight: 700;
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   AVATAR BUTTON — clickable variant (wraps the existing .kds-avatar style)
+══════════════════════════════════════════════════════════════════ */
+.kds-avatar--btn {
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: box-shadow 0.15s, transform 0.1s;
+}
+
+.kds-avatar--btn:hover {
+  box-shadow: 0 0 0 2px var(--accent-primary);
+}
+
+.kds-avatar--btn:active {
+  transform: scale(0.94);
+}
+
+.kds-avatar--active {
+  box-shadow: 0 0 0 2px var(--accent-primary);
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   PROFILE DRAWER — right slide-in panel
+══════════════════════════════════════════════════════════════════ */
+
+/* Translucent backdrop — only shown while drawer is open */
+.kds-profile-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(6, 8, 14, 0.45);
+  z-index: 200;
+  animation: overlayIn 0.18s ease;
+}
+
+/* The drawer itself — slides in from the right */
+.kds-profile-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100vh;
+  width: 260px;
+  background: var(--bg-surface);
+  border-left: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-lg);
+  z-index: 201;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+}
+
+.kds-profile-drawer--open {
+  transform: translateX(0);
+}
+
+/* ── Drawer header row ── */
+.kds-profile-drawer__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px 12px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.kds-profile-drawer__head-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-muted);
+}
+
+.kds-profile-drawer__close {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+  padding: 0;
+}
+
+.kds-profile-drawer__close:hover {
+  background: var(--bg-input);
+  color: var(--text-main);
+}
+
+/* ── Avatar + name hero ── */
+.kds-profile-drawer__hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 20px 16px 16px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.kds-profile-drawer__avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #4d7fff 0%, #7c3aed 100%);
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  flex-shrink: 0;
+}
+
+.kds-profile-drawer__name {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-main);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.kds-profile-drawer__role {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent-primary-text);
+  background: var(--accent-primary-soft);
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+}
+
+/* ── Info sections ── */
+.kds-profile-drawer__section {
+  padding: 12px 16px 4px;
+  flex-shrink: 0;
+}
+
+.kds-profile-drawer__section-label {
+  margin: 0 0 8px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-faint);
+}
+
+/* Each info row: icon + label + value */
+.kds-profile-drawer__row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 7px 0;
+}
+
+.kds-profile-drawer__row+.kds-profile-drawer__row {
+  border-top: 1px solid var(--border);
+}
+
+.kds-profile-drawer__row-icon {
+  display: flex;
+  align-items: center;
+  padding-top: 2px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.kds-profile-drawer__row-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.kds-profile-drawer__row-label {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.kds-profile-drawer__row-value {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.kds-profile-drawer__row-value--mono {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent-primary-text);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* ── Divider ── */
+.kds-profile-drawer__divider {
+  height: 1px;
+  background: var(--border);
+  margin: 8px 0 0;
+  flex-shrink: 0;
+}
+
+/* ── Footer: logout button pushed to the bottom ── */
+.kds-profile-drawer__footer {
+  margin-top: auto;
+  padding: 14px 16px;
+  border-top: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.kds-profile-drawer__logout-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 36px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 107, 107, 0.3);
+  background: var(--accent-danger-soft);
+  color: var(--accent-danger);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.kds-profile-drawer__logout-btn:hover {
+  background: rgba(255, 107, 107, 0.25);
+  border-color: var(--accent-danger);
+  color: var(--accent-danger-solid);
+}
+
+.kds-profile-drawer__logout-btn:active {
+  transform: scale(0.97);
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   KOT TOKEN — receipt layout (matches Sl.No / Item Name / Qty. format)
+══════════════════════════════════════════════════════════════════ */
+.kds-token__header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 600;
+  color: #5b6072;
+  margin: 2px 0 8px;
+}
+
+.kds-token__divider {
+  border: none;
+  border-top: 1px dashed #c8cbd4;
+  margin: 10px 0;
+}
+
+.kds-token__divider-dashed {
+  border: none;
+  border-top: 1px dashed #c8cbd4;
+  margin: 10px 0 0;
+}
+
+.kds-token__info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.kds-token__info-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.kds-token__info-label {
+  font-weight: 700;
+  color: #5b6072;
+  flex-shrink: 0;
+}
+
+.kds-token__info-value {
+  font-weight: 600;
+  color: #111318;
+}
+
+.kds-token__info-value--highlight {
+  font-weight: 800;
+  color: #1a73e8;
+}
+
+.kds-token__table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 4px 0 0;
+}
+
+.kds-token__table thead th {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #5b6072;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #d8dae2;
+}
+
+.kds-token__table tbody td {
+  font-size: 13px;
+  padding: 6px 0;
+  vertical-align: top;
+}
+
+/* "highlighted" item name — stands out from the rest of the receipt */
+.kds-token__item-name-highlight {
+  font-weight: 700;
+  color: #111318;
+  background: #fff4c2;
+  padding: 1px 6px;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+.kds-token__item-qty-highlight {
+  font-weight: 800;
+  color: #1a73e8;
+  text-align: center;
+}
+
+.kds-token__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 10px;
+}
+
+.kds-token__footer-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #5b6072;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.kds-token__footer-value {
+  font-size: 15px;
+  font-weight: 900;
+  color: #111318;
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   PRINT — only the receipt prints, not the dashboard chrome
+══════════════════════════════════════════════════════════════════ */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  #print-area,
+  #print-area * {
+    visibility: visible;
+  }
+
+  #print-area {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    margin: 0;
+    padding: 16px;
+    background: #fff;
+  }
+
+  .kds-modal-overlay {
+    background: #fff !important;
+    backdrop-filter: none !important;
+  }
+
+  .kds-modal {
+    box-shadow: none !important;
+    border: none !important;
+    width: 100% !important;
+  }
+
+  .kds-modal__header,
+  .kds-modal__actions {
+    visibility: hidden !important;
+    display: none !important;
+  }
+}

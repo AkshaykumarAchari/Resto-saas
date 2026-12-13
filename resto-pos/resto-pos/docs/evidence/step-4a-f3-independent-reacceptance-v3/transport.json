@@ -1,0 +1,22 @@
+{
+  "startedAt": "2026-12-12T10:16:36.228954+05:30",
+  "finishedAt": "2026-12-12T10:16:38.548798+05:30",
+  "cwd": "frontend",
+  "command": [
+    "node",
+    "--test",
+    "test/security-transport.test.cjs"
+  ],
+  "exit": 0,
+  "counts": {
+    "tests": 83,
+    "pass": 83,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "log": "docs/evidence/step-4a-f3-independent-reacceptance-v3/transport.log",
+  "logSha256": "8bd34a28846bf74c75b30bbd14cd92428a9ff32429fe20d3dfd394f72f767664",
+  "inputs": "docs/evidence/step-4a-f3-independent-reacceptance-v3/transport.inputs.sha256",
+  "inputsSha256": "24a80f296f4e1c28be9f1aac0b334db096eeaa2343c20eedc781d975c86379d5"
+}

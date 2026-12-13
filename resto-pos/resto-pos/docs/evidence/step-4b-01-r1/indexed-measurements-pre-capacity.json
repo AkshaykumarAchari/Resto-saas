@@ -1,0 +1,348 @@
+{
+  "migration": {
+    "dryRun": {
+      "scanned": 9,
+      "inconsistent": [
+        "migration-59726e3b-90b1-4191-bf2e-77046783ff2a-000000",
+        "migration-59726e3b-90b1-4191-bf2e-77046783ff2a-000001",
+        "migration-59726e3b-90b1-4191-bf2e-77046783ff2a-000002",
+        "migration-59726e3b-90b1-4191-bf2e-77046783ff2a-000003",
+        "migration-59726e3b-90b1-4191-bf2e-77046783ff2a-000004",
+        "migration-59726e3b-90b1-4191-bf2e-77046783ff2a-000005",
+        "migration-59726e3b-90b1-4191-bf2e-77046783ff2a-000006",
+        "migration-59726e3b-90b1-4191-bf2e-77046783ff2a-000007",
+        "migration-59726e3b-90b1-4191-bf2e-77046783ff2a-000008"
+      ],
+      "after": "migration-59726e3b-90b1-4191-bf2e-77046783ff2a-000008"
+    },
+    "first": {
+      "tenant": "migration-59726e3b-90b1-4191-bf2e-77046783ff2a",
+      "epoch": "52d65289-8d3e-4e43-963c-97d30c477e78",
+      "phase": "backfill",
+      "after": "migration-59726e3b-90b1-4191-bf2e-77046783ff2a-000036",
+      "scanned": 37,
+      "updated": 37,
+      "verified": 0
+    },
+    "cliResume": {
+      "tenant": "migration-59726e3b-90b1-4191-bf2e-77046783ff2a",
+      "epoch": "52d65289-8d3e-4e43-963c-97d30c477e78",
+      "phase": "backfill",
+      "after": "migration-59726e3b-90b1-4191-bf2e-77046783ff2a-000073",
+      "scanned": 74,
+      "updated": 74,
+      "verified": 0,
+      "checkedAt": {
+        "_seconds": 1797079800,
+        "_nanoseconds": 467000000
+      }
+    },
+    "blocked": {
+      "tenant": "migration-59726e3b-90b1-4191-bf2e-77046783ff2a",
+      "epoch": "52d65289-8d3e-4e43-963c-97d30c477e78",
+      "phase": "blocked",
+      "after": "migration-59726e3b-90b1-4191-bf2e-77046783ff2a-000036",
+      "scanned": 224,
+      "updated": 224,
+      "verified": 37,
+      "checkedAt": {
+        "_seconds": 1797079802,
+        "_nanoseconds": 594000000
+      },
+      "inconsistent": [
+        "migration-59726e3b-90b1-4191-bf2e-77046783ff2a-000019"
+      ]
+    },
+    "completed": {
+      "tenant": "migration-59726e3b-90b1-4191-bf2e-77046783ff2a",
+      "epoch": "07ed5c87-0c38-43bd-8436-de63496b1697",
+      "phase": "ready",
+      "after": null,
+      "scanned": 224,
+      "updated": 1,
+      "verified": 224,
+      "checkedAt": {
+        "_seconds": 1797079803,
+        "_nanoseconds": 992000000
+      },
+      "steps": 14
+    },
+    "repeatEpoch": "07ed5c87-0c38-43bd-8436-de63496b1697"
+  },
+  "authorization": {
+    "allowedScopedRows": 27,
+    "sparseCandidatesMaximumPerRequest": 72
+  },
+  "scale-2400": {
+    "seeded": 2400,
+    "seededMs": 892,
+    "migration": {
+      "tenant": "scale-2400-9e8efd78-412d-45a7-a125-679ce155ba1a",
+      "epoch": "8281cf4f-00d9-46b3-bf2c-e367340ad58f",
+      "phase": "ready",
+      "after": null,
+      "scanned": 2400,
+      "updated": 2400,
+      "verified": 2400,
+      "checkedAt": {
+        "_seconds": 1797079868,
+        "_nanoseconds": 962000000
+      },
+      "steps": 26
+    },
+    "first": {
+      "scanned": 16,
+      "documentReads": 16,
+      "queries": 1,
+      "readinessReads": 3,
+      "requests": 1,
+      "rows": 15,
+      "authorityDocLookups": 12,
+      "bytes": 7259,
+      "ms": 406
+    },
+    "warm": {
+      "scanned": 16,
+      "documentReads": 16,
+      "queries": 1,
+      "readinessReads": 3,
+      "requests": 1,
+      "rows": 15,
+      "authorityDocLookups": 12,
+      "bytes": 7278,
+      "ms": 344
+    },
+    "cold": {
+      "scanned": 16,
+      "documentReads": 16,
+      "queries": 1,
+      "readinessReads": 3,
+      "requests": 1,
+      "rows": 15,
+      "authorityDocLookups": 12,
+      "bytes": 7278,
+      "ms": 312
+    },
+    "restart": {
+      "scanned": 16,
+      "documentReads": 16,
+      "queries": 1,
+      "readinessReads": 3,
+      "ms": 372,
+      "bytes": 7278
+    },
+    "filters": {
+      "dine-in": {
+        "first": {
+          "scanned": 16,
+          "documentReads": 16,
+          "queries": 1,
+          "readinessReads": 3,
+          "requests": 1,
+          "rows": 15,
+          "authorityDocLookups": 12,
+          "bytes": 7530,
+          "ms": 301
+        },
+        "next": {
+          "scanned": 16,
+          "documentReads": 16,
+          "queries": 1,
+          "readinessReads": 3,
+          "requests": 1,
+          "rows": 15,
+          "authorityDocLookups": 12,
+          "bytes": 7284,
+          "ms": 370
+        }
+      },
+      "online": {
+        "first": {
+          "scanned": 16,
+          "documentReads": 16,
+          "queries": 1,
+          "readinessReads": 3,
+          "requests": 1,
+          "rows": 15,
+          "authorityDocLookups": 12,
+          "bytes": 7379,
+          "ms": 319
+        },
+        "next": {
+          "scanned": 16,
+          "documentReads": 16,
+          "queries": 1,
+          "readinessReads": 3,
+          "requests": 1,
+          "rows": 15,
+          "authorityDocLookups": 12,
+          "bytes": 7459,
+          "ms": 332
+        }
+      }
+    },
+    "heapDelta": -25415384,
+    "rssDelta": -4706304,
+    "full": {
+      "history": {
+        "rows": 2215,
+        "requests": 6,
+        "documentReads": 2215,
+        "ms": 1234
+      },
+      "dine-in": {
+        "rows": 1921,
+        "requests": 5,
+        "documentReads": 1921,
+        "ms": 1048
+      },
+      "online": {
+        "rows": 480,
+        "requests": 2,
+        "documentReads": 480,
+        "ms": 331
+      }
+    },
+    "apiTraversal": {
+      "known": 2058,
+      "unknown": 157,
+      "calls": 149,
+      "exhausted": true
+    }
+  },
+  "scale-10000": {
+    "seeded": 10000,
+    "seededMs": 2161,
+    "migration": {
+      "tenant": "scale-10000-355fa11f-fd15-4196-ad46-4ec2ec0fbf4a",
+      "epoch": "49505167-af4f-409b-9397-f888cf5e6fd2",
+      "phase": "ready",
+      "after": null,
+      "scanned": 10000,
+      "updated": 0,
+      "verified": 10000,
+      "checkedAt": {
+        "_seconds": 1797080010,
+        "_nanoseconds": 820000000
+      },
+      "steps": 102
+    },
+    "first": {
+      "scanned": 16,
+      "documentReads": 16,
+      "queries": 1,
+      "readinessReads": 3,
+      "requests": 1,
+      "rows": 15,
+      "authorityDocLookups": 12,
+      "bytes": 7384,
+      "ms": 1425
+    },
+    "warm": {
+      "scanned": 16,
+      "documentReads": 16,
+      "queries": 1,
+      "readinessReads": 3,
+      "requests": 1,
+      "rows": 15,
+      "authorityDocLookups": 12,
+      "bytes": 7384,
+      "ms": 1553
+    },
+    "cold": {
+      "scanned": 16,
+      "documentReads": 16,
+      "queries": 1,
+      "readinessReads": 3,
+      "requests": 1,
+      "rows": 15,
+      "authorityDocLookups": 12,
+      "bytes": 7384,
+      "ms": 1551
+    },
+    "restart": {
+      "scanned": 16,
+      "documentReads": 16,
+      "queries": 1,
+      "readinessReads": 3,
+      "ms": 1628,
+      "bytes": 7384
+    },
+    "filters": {
+      "dine-in": {
+        "first": {
+          "scanned": 16,
+          "documentReads": 16,
+          "queries": 1,
+          "readinessReads": 3,
+          "requests": 1,
+          "rows": 15,
+          "authorityDocLookups": 12,
+          "bytes": 7658,
+          "ms": 1567
+        },
+        "next": {
+          "scanned": 16,
+          "documentReads": 16,
+          "queries": 1,
+          "readinessReads": 3,
+          "requests": 1,
+          "rows": 15,
+          "authorityDocLookups": 12,
+          "bytes": 7472,
+          "ms": 1608
+        }
+      },
+      "online": {
+        "first": {
+          "scanned": 16,
+          "documentReads": 16,
+          "queries": 1,
+          "readinessReads": 3,
+          "requests": 1,
+          "rows": 15,
+          "authorityDocLookups": 12,
+          "bytes": 7427,
+          "ms": 1513
+        },
+        "next": {
+          "scanned": 16,
+          "documentReads": 16,
+          "queries": 1,
+          "readinessReads": 3,
+          "requests": 1,
+          "rows": 15,
+          "authorityDocLookups": 12,
+          "bytes": 7507,
+          "ms": 1502
+        }
+      }
+    },
+    "heapDelta": 10212056,
+    "rssDelta": 1003520,
+    "full": {
+      "history": {
+        "rows": 9230,
+        "requests": 24,
+        "documentReads": 9230,
+        "ms": 29859
+      },
+      "dine-in": {
+        "rows": 8001,
+        "requests": 21,
+        "documentReads": 8001,
+        "ms": 27928
+      },
+      "online": {
+        "rows": 2000,
+        "requests": 6,
+        "documentReads": 2001,
+        "ms": 7697
+      }
+    }
+  },
+  "scale-50000": {
+    "seeded": 50000,
+    "seededMs": 9156
+  }
+}

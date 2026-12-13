@@ -1,0 +1,23 @@
+{
+  "startedAt": "2026-12-11T20:28:24.704562+05:30",
+  "finishedAt": "2026-12-11T20:30:14.148921+05:30",
+  "command": [
+    "node",
+    "docs\\evidence\\step-4a-f3-independent-acceptance\\review-browser.cjs"
+  ],
+  "exit": 1,
+  "counts": {
+    "tests": 9,
+    "pass": 7,
+    "fail": 2,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "log": "docs/evidence/step-4a-f3-independent-reacceptance-v1/original-presence-browser.log",
+  "sha256": "aee594f69d5c16e8433ae54adf38b73f39aa6bcd25f904e777d5f40edee13b9c",
+  "fingerprints": "docs/evidence/step-4a-f3-independent-reacceptance-v1/original-presence-browser.inputs.sha256",
+  "fingerprintSha256": "3fe7f8e77b9cc6e12dd5c76f5ecf5464ca0029793cb275fe54a4d6621faf8461",
+  "guardListenersAfter": [],
+  "ownerListenersBefore": [],
+  "ownerListenersAfter": []
+}

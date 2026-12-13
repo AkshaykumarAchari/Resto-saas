@@ -1,0 +1,755 @@
+/* ===========================================================================
+   BILLING & TAX MODULE — BillingAndTax.css
+   Inherits: --bg-main, --bg-card, --bg-hover, --text-main, --text-muted,
+             --accent-orange, --accent-light, --border, --radius-card,
+             --shadow-card, --font-sans (all from admin.css :root)
+=========================================================================== */
+
+/* ─── Dashboard Shell ──────────────────────────────────────────────────── */
+.bt-dashboard {
+  padding: 0 20px 40px 20px;
+  max-width: auto;
+  position: relative;
+}
+
+/* ─── Loading State ────────────────────────────────────────────────────── */
+.bt-loading-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 300px;
+  gap: 16px;
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.bt-spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid var(--accent-light);
+  border-top-color: var(--accent-orange);
+  border-radius: 50%;
+  animation: bt-spin 0.8s linear infinite;
+}
+
+@keyframes bt-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ─── Page Header ──────────────────────────────────────────────────────── */
+.bt-page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.bt-page-title-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.bt-page-icon {
+  width: 44px;
+  height: 44px;
+  background: var(--accent-light);
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  color: var(--accent-orange);
+  flex-shrink: 0;
+}
+
+.bt-page-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text-main);
+  margin: 0 0 2px 0;
+}
+
+.bt-page-subtitle {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin: 0;
+  font-weight: 500;
+}
+
+/* ─── Save Button ──────────────────────────────────────────────────────── */
+.bt-save-btn {
+  background: var(--accent-orange);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 10px 22px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: transform 0.2s, box-shadow 0.2s;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.bt-save-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(255, 109, 34, 0.3);
+}
+
+.bt-save-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.bt-btn-spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: bt-spin 0.7s linear infinite;
+}
+
+/* ─── Tab Navigation ───────────────────────────────────────────────────── */
+.bt-tabs {
+  display: flex;
+  gap: 4px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 5px;
+  margin-bottom: 24px;
+  width: fit-content;
+  box-shadow: var(--shadow-card);
+}
+
+.bt-tab {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 18px;
+  border: none;
+  background: transparent;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: var(--font-sans);
+  white-space: nowrap;
+}
+
+.bt-tab:hover {
+  color: var(--text-main);
+  background: var(--bg-hover);
+}
+
+.bt-tab.active {
+  background: var(--accent-light);
+  color: var(--accent-orange);
+}
+
+/* ─── Form Layout ──────────────────────────────────────────────────────── */
+.bt-form-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.bt-form-section {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+}
+
+.bt-section-header {
+  padding: 18px 22px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-main);
+}
+
+.bt-section-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-main);
+  margin: 0 0 4px 0;
+}
+
+.bt-section-desc {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.bt-section-body {
+  padding: 20px 22px;
+}
+
+/* ─── Form Fields ──────────────────────────────────────────────────────── */
+.bt-field-group {
+  margin-bottom: 16px;
+}
+
+.bt-field-group:last-child {
+  margin-bottom: 0;
+}
+
+.bt-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 7px;
+}
+
+.bt-required {
+  color: #e02424;
+}
+
+.bt-field-hint {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 5px;
+}
+
+.bt-field-error {
+  font-size: 11px;
+  color: #e02424;
+  margin-top: 5px;
+  font-weight: 600;
+}
+
+.bt-input {
+  width: 100%;
+  padding: 10px 13px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-main);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: var(--text-main);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.bt-input:focus {
+  border-color: var(--accent-orange);
+  box-shadow: 0 0 0 3px rgba(255, 109, 34, 0.1);
+}
+
+.bt-input-narrow {
+  max-width: 120px;
+}
+
+.bt-input-prefixed {
+  border-left: none;
+  border-radius: 0 10px 10px 0;
+}
+
+.bt-mono {
+  font-family: 'Courier New', monospace;
+  letter-spacing: 0.05em;
+}
+
+.bt-textarea {
+  width: 100%;
+  padding: 10px 13px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-main);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: var(--text-main);
+  outline: none;
+  resize: vertical;
+  transition: border-color 0.2s;
+}
+
+.bt-textarea:focus {
+  border-color: var(--accent-orange);
+  box-shadow: 0 0 0 3px rgba(255, 109, 34, 0.1);
+}
+
+.bt-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 600px) {
+  .bt-two-col {
+    grid-template-columns: 1fr;
+  }
+}
+
+.bt-input-row {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+.bt-input-suffix {
+  background: var(--bg-main);
+  border: 1px solid var(--border);
+  border-left: none;
+  border-radius: 0 10px 10px 0;
+  padding: 10px 12px;
+  font-size: 13px;
+  color: var(--text-muted);
+  font-weight: 600;
+  height: 40px;
+  display: grid;
+  place-items: center;
+}
+
+.bt-input-prefix {
+  background: var(--bg-main);
+  border: 1px solid var(--border);
+  border-right: none;
+  border-radius: 10px 0 0 10px;
+  padding: 10px 12px;
+  font-size: 13px;
+  color: var(--text-muted);
+  font-weight: 600;
+  height: 40px;
+  display: grid;
+  place-items: center;
+}
+
+.bt-input-row .bt-input {
+  border-radius: 10px 0 0 10px;
+}
+
+/* ─── Logo Upload ──────────────────────────────────────────────────────── */
+.bt-logo-upload-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  margin-bottom: 20px;
+  padding: 16px;
+  background: var(--bg-main);
+  border-radius: 12px;
+  border: 1px dashed var(--border);
+}
+
+.bt-logo-preview {
+  width: 80px;
+  height: 80px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  overflow: hidden;
+  flex-shrink: 0;
+  cursor: pointer;
+  position: relative;
+  display: grid;
+  place-items: center;
+  transition: border-color 0.2s;
+}
+
+.bt-logo-preview:hover {
+  border-color: var(--accent-orange);
+}
+
+.bt-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.bt-logo-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-muted);
+  font-size: 10px;
+}
+
+.bt-logo-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+}
+
+.bt-logo-info {
+  flex: 1;
+}
+
+.bt-logo-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-main);
+  margin: 0 0 4px 0;
+}
+
+.bt-logo-hint {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin: 0 0 10px 0;
+  line-height: 1.5;
+}
+
+.bt-upload-btn {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 7px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-main);
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: var(--font-sans);
+}
+
+.bt-upload-btn:hover {
+  background: var(--accent-light);
+  color: var(--accent-orange);
+  border-color: var(--accent-orange);
+}
+
+.bt-upload-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ─── Tooltip ──────────────────────────────────────────────────────────── */
+.bt-tooltip-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  cursor: help;
+}
+
+.bt-tooltip-icon {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--border);
+  color: var(--text-muted);
+  font-size: 10px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  font-style: normal;
+}
+
+.bt-tooltip-wrap:hover .bt-tooltip-icon {
+  background: var(--accent-light);
+  color: var(--accent-orange);
+}
+
+/* ─── Mode Cards (Radio) ───────────────────────────────────────────────── */
+.bt-mode-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bt-mode-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 18px;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: var(--bg-main);
+}
+
+.bt-mode-card:hover {
+  border-color: var(--accent-orange);
+  background: var(--bg-hover);
+}
+
+.bt-mode-card.selected {
+  border-color: var(--accent-orange);
+  background: var(--accent-light);
+}
+
+.bt-mode-check {
+  font-size: 18px;
+  color: var(--accent-orange);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.bt-mode-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-main);
+  margin: 0 0 6px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bt-mode-badge {
+  background: var(--accent-orange);
+  color: #fff;
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: 20px;
+  font-weight: 700;
+}
+
+.bt-mode-desc {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin: 0;
+  line-height: 1.6;
+}
+
+.bt-mode-desc strong {
+  color: var(--text-main);
+}
+
+/* ─── Info Card ────────────────────────────────────────────────────────── */
+.bt-info-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background: #FFF8F3;
+  border: 1px solid #FFE0C8;
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+
+.bt-info-card.neutral {
+  background: var(--bg-main);
+  border-color: var(--border);
+}
+
+.bt-info-card-icon {
+  font-size: 18px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.bt-info-card-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-main);
+  margin: 0 0 6px 0;
+}
+
+.bt-info-card-text {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin: 0 0 12px 0;
+  line-height: 1.6;
+}
+
+.bt-info-card-text strong {
+  color: var(--text-main);
+}
+
+/* ─── GST Split Grid ───────────────────────────────────────────────────── */
+.bt-gst-split-grid {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.bt-gst-split-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 18px;
+  min-width: 90px;
+}
+
+.bt-gst-split-item.accent {
+  background: var(--accent-light);
+  border-color: var(--accent-orange);
+}
+
+.bt-gst-label {
+  font-size: 10px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.bt-gst-value {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--accent-orange);
+  font-variant-numeric: tabular-nums;
+}
+
+.bt-gst-split-item.accent .bt-gst-label {
+  color: var(--accent-orange);
+}
+
+.bt-gst-split-divider {
+  font-size: 20px;
+  font-weight: 300;
+  color: var(--text-muted);
+}
+
+/* ─── Toggle Switch ────────────────────────────────────────────────────── */
+.bt-toggle-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 12px 0;
+}
+
+.bt-toggle-label {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-main);
+  margin: 0 0 2px 0;
+}
+
+.bt-toggle-sublabel {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.bt-toggle {
+  position: relative;
+  display: inline-block;
+  width: 44px;
+  height: 24px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.bt-toggle-input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+  position: absolute;
+}
+
+.bt-toggle-slider {
+  position: absolute;
+  inset: 0;
+  background: var(--border);
+  border-radius: 24px;
+  transition: background 0.25s;
+}
+
+.bt-toggle-slider::before {
+  content: '';
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  left: 3px;
+  top: 3px;
+  background: #fff;
+  border-radius: 50%;
+  transition: transform 0.25s;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+}
+
+.bt-toggle-input:checked+.bt-toggle-slider {
+  background: var(--accent-orange);
+}
+
+.bt-toggle-input:checked+.bt-toggle-slider::before {
+  transform: translateX(20px);
+}
+
+/* ─── Toast ────────────────────────────────────────────────────────────── */
+.bt-toast {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  padding: 13px 22px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  z-index: 9999;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  animation: bt-toast-in 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bt-toast.success {
+  background: #10b981;
+}
+
+.bt-toast.error {
+  background: #ef4444;
+}
+
+@keyframes bt-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+
+
+/* ── Split Layout (Invoice + Live Preview side by side) ── */
+.bt-split-view {
+  display: flex;
+  gap: 28px;
+  align-items: flex-start;
+}
+
+.bt-split-left {
+  flex: 1;
+  min-width: 0;
+}
+
+.bt-split-right {
+  width: 360px;
+  flex-shrink: 0;
+  position: sticky;
+  top: 24px;
+  max-height: calc(100vh - 140px);
+  overflow-y: auto;
+}
+
+@media (max-width: 1100px) {
+  .bt-split-view {
+    flex-direction: column;
+  }
+
+  .bt-split-right {
+    width: 100%;
+    position: static;
+    max-height: none;
+  }
+}

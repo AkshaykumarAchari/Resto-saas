@@ -1,0 +1,30 @@
+{
+  "start": "2026-12-12T18:30:38.081003+05:30",
+  "end": "2026-12-12T18:30:42.260837+05:30",
+  "cwd": "frontend",
+  "command": [
+    "cmd.exe",
+    "/d",
+    "/c",
+    "npm.cmd",
+    "run",
+    "build",
+    "--",
+    "--configLoader",
+    "runner"
+  ],
+  "exit": 1,
+  "firestore": null,
+  "listenersAfter": [],
+  "counts": {
+    "tests": null,
+    "pass": null,
+    "fail": null,
+    "skipped": null,
+    "cancelled": null
+  },
+  "log": "docs/evidence/step-4b-01-r1/build-runner.log",
+  "logSha256": "aa1d46bc82968febafb1bdceceb1cd3001fcd529990ad489d021c55a646e2541",
+  "inputs": "docs/evidence/step-4b-01-r1/build-runner.inputs.sha256",
+  "inputsSha256": "bfcf0fb56cf8a4c99a41a6dde60dac717f3df17e79eba98c541b52dd23739a08"
+}

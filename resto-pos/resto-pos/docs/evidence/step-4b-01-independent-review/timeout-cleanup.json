@@ -1,0 +1,26 @@
+{
+  "suite": "review",
+  "fixture": "review.cjs",
+  "project": "demo-reztro-4b01r-review",
+  "timeoutMilliseconds": 840000,
+  "worker": {
+    "pid": 9804,
+    "parentPid": 11512,
+    "program": "node.exe",
+    "match": "step-4b-01-independent-review/review.cjs"
+  },
+  "actions": [
+    {
+      "action": "Stop-Process -Id 9804",
+      "outcome": "PowerShell reported NullReferenceException; worker remained present"
+    },
+    {
+      "action": "taskkill.exe /PID 9804 /F",
+      "exit": 0,
+      "outcome": "Terminated the verified lingering synthetic test worker"
+    }
+  ],
+  "launcherExit": 1,
+  "launcherLog": "docs/evidence/step-4b-01-independent-review/review.log",
+  "listenersAfter": []
+}

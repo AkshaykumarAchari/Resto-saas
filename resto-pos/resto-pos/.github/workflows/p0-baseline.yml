@@ -1,0 +1,31 @@
+name: P0 isolated baseline
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: |
+            backend/package-lock.json
+            frontend/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: npm ci --no-audit --no-fund
+        working-directory: backend
+      - run: npm ci --no-audit --no-fund
+        working-directory: frontend
+      - run: npm run check:syntax && npm test && npm run inventory:check
+        working-directory: backend
+      - run: npm test && npm run typecheck:baseline && npm run build:verify
+        working-directory: frontend
+      # Baseline check reports all 37 known unused diagnostics. It is not a clean tsc claim.
+      - run: npm run test:emulator
+        working-directory: backend

@@ -1,0 +1,328 @@
+{
+  "verdict": "FAIL",
+  "updatedAt": "2026-12-11T17:39:29.821966+05:30",
+  "intake": {
+    "time": "2026-12-11T17:19:41.305798+05:30",
+    "entries": 413,
+    "matches": 409,
+    "authorizedDocumentationChanges": {
+      "DECISION_REGISTER.md": {
+        "submitted": "b241f2a5a159b74ff9af8f5187ba61c3ddd36d13a0a523d0871d4680d3b836c1",
+        "reviewed": "355145fea3ba2ac85cdd03ea5c3468e5d30914f1abd15c38e5101c25b74318ee"
+      },
+      "ENGINEERING_ROADMAP.md": {
+        "submitted": "8ba4f9c2867956505c6d2427f22c21be37020d63f8e99896bcfff799a5081d31",
+        "reviewed": "f8874bf85d6c56c38bf8caafbc8edf5e49f4aa06f17563174e1e9df63cc49afc"
+      },
+      "IMPLEMENTATION_GUARDRAILS.md": {
+        "submitted": "9374fcc7364218933ec2f2b0ab217531f98ef9b11449fecd0ee1c1984105c718",
+        "reviewed": "ec5c626b0fb054f24a81f773b1fd21dc713a48e4be07b92120f8566e397273e8"
+      },
+      "docs/STEP_4_PENDING_WORK.md": {
+        "submitted": "522076e78334baa73f036672f3e36332c312a3b4874bfa6163a560c226092a80",
+        "reviewed": "5dae1b35078cc8090d3b7264d1e6ba6cdb7ba0ccc7b7dde8c98bf41b4eb72745"
+      }
+    },
+    "protectedMatches": 51,
+    "originalManifestSha256": "5fbb08fca6abd30615943377820077224234bd3583d07cb4054c172aa2b52095",
+    "protectedManifestSha256": "bb1faf5101a261a9efc2a9644b645ee1d08f7547684b194fd13f9dc90dc2df42",
+    "reviewedCandidateSha256": "9b37ccca854925edbf3bb589cbc1ae7275ac5217c37928f4c17dea81a172e036"
+  },
+  "f3OwnerDocumentationOnly": {
+    "DECISION_REGISTER.md": {
+      "intake": "355145fea3ba2ac85cdd03ea5c3468e5d30914f1abd15c38e5101c25b74318ee",
+      "close": "dfd88205771082b2106bc7586e4e743dfff92d9f2d1fd076f99cc80439f82c6a"
+    },
+    "ENGINEERING_ROADMAP.md": {
+      "intake": "f8874bf85d6c56c38bf8caafbc8edf5e49f4aa06f17563174e1e9df63cc49afc",
+      "close": "60e934d4ad8642869dfbd1212228ad2b2bccc795b9c2f608100c78ed6b9bb92d"
+    },
+    "docs/STEP_4_PENDING_WORK.md": {
+      "intake": "5dae1b35078cc8090d3b7264d1e6ba6cdb7ba0ccc7b7dde8c98bf41b4eb72745",
+      "close": "4e022a2734ae6635eac23a4c120196c598a1628e75d4e6f38b60601c0743d34a"
+    }
+  },
+  "currentCandidateFingerprint": "9f587ff5dc987ecbcac8ffbf5b7a0300d2059fa4e52fb20c0a7ee5515b1c29cf",
+  "submittedDeveloperBrowserCount": {
+    "tests": 49,
+    "pass": 49,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "independentF1BrowserCount": 50,
+  "additionalF1Assertion": "independent Admin tab preserves identity continuity after an account replacement",
+  "priorExactAssertionLogSha256": "797b0fc6aa5ae8e1c354ef2d525415d5e69ce54c42724a37602e2d41ff6e6cd7",
+  "independentObservations": {
+    "originalAdminContinuity": [
+      "\u2714 Independent F3 original Admin replacement continuity (11651.0624ms)"
+    ],
+    "canonicalStaffId": [
+      "\u2714 Independent F3 canonical document ID wins over duplicate historical identifier and embedded id (10641.6565ms)"
+    ],
+    "stalePoll": [
+      "\u2714 Independent F3 discarded delayed presence reply cannot overwrite a newer verified state (9627.981ms)"
+    ]
+  },
+  "confirmedRuntimeFailure": true,
+  "suites": {
+    "unit": {
+      "startedAt": "2026-12-11T17:19:57.768827+05:30",
+      "finishedAt": "2026-12-11T17:20:09.147036+05:30",
+      "cwd": "backend",
+      "command": [
+        "node",
+        "scripts/run-tests.cjs"
+      ],
+      "firestore": null,
+      "exit": 0,
+      "counts": {
+        "tests": 72,
+        "pass": 72,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "log": "docs/evidence/step-4a-f3-independent-acceptance/unit.log",
+      "logSha256": "0f0d1e830c4696de944a29494e0a16090a6a0a9173f1840d20fafdb19133e619",
+      "inputs": "docs/evidence/step-4a-f3-independent-acceptance/unit.inputs.sha256",
+      "inputsSha256": "0f958ff6ef240c066cc84f88142503dbb62d41d7984ad0b1dd4d2ec5af912608",
+      "isolatedListenersAfter": []
+    },
+    "full": {
+      "startedAt": "2026-12-11T17:20:09.235443+05:30",
+      "finishedAt": "2026-12-11T17:32:37.904324+05:30",
+      "cwd": "backend",
+      "command": [
+        "node",
+        "scripts/run-emulator.cjs"
+      ],
+      "firestore": "127.0.0.1:18085",
+      "exit": 0,
+      "counts": {
+        "tests": 406,
+        "pass": 406,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "log": "docs/evidence/step-4a-f3-independent-acceptance/full.log",
+      "logSha256": "e47b076b9159c96be608fb943f29c52e0d3757af38a603987df0139e87dde48b",
+      "inputs": "docs/evidence/step-4a-f3-independent-acceptance/full.inputs.sha256",
+      "inputsSha256": "0f958ff6ef240c066cc84f88142503dbb62d41d7984ad0b1dd4d2ec5af912608",
+      "isolatedListenersAfter": []
+    },
+    "five-app-browser": {
+      "startedAt": "2026-12-11T17:32:38.013130+05:30",
+      "finishedAt": "2026-12-11T17:35:48.288090+05:30",
+      "cwd": "backend",
+      "command": [
+        "node",
+        "scripts/run-emulator.cjs",
+        "--browser"
+      ],
+      "firestore": "127.0.0.1:18085",
+      "exit": 0,
+      "counts": {
+        "tests": 49,
+        "pass": 49,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "log": "docs/evidence/step-4a-f3-independent-acceptance/five-app-browser.log",
+      "logSha256": "e9a23edf60ec584b75fd94f819966abcbe2d3471e8863c4bd9ef52d26a562dcb",
+      "inputs": "docs/evidence/step-4a-f3-independent-acceptance/five-app-browser.inputs.sha256",
+      "inputsSha256": "0f958ff6ef240c066cc84f88142503dbb62d41d7984ad0b1dd4d2ec5af912608",
+      "isolatedListenersAfter": []
+    },
+    "presence-browser": {
+      "startedAt": "2026-12-11T17:35:48.382980+05:30",
+      "finishedAt": "2026-12-11T17:38:24.133505+05:30",
+      "cwd": "backend",
+      "command": [
+        "node",
+        "scripts/run-emulator.cjs",
+        "--presence-browser"
+      ],
+      "firestore": "127.0.0.1:18085",
+      "exit": 0,
+      "counts": {
+        "tests": 9,
+        "pass": 9,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "log": "docs/evidence/step-4a-f3-independent-acceptance/presence-browser.log",
+      "logSha256": "6381396553dfb5afd812dfa1dd93347ab5776e6dd50c94e2a8f672cba0dfbd0c",
+      "inputs": "docs/evidence/step-4a-f3-independent-acceptance/presence-browser.inputs.sha256",
+      "inputsSha256": "0f958ff6ef240c066cc84f88142503dbb62d41d7984ad0b1dd4d2ec5af912608",
+      "isolatedListenersAfter": []
+    },
+    "review-browser": {
+      "startedAt": "2026-12-11T17:26:48.540693+05:30",
+      "finishedAt": "2026-12-11T17:28:44.731871+05:30",
+      "command": [
+        "node",
+        "docs\\evidence\\step-4a-f3-independent-acceptance\\review-browser.cjs"
+      ],
+      "exit": 1,
+      "counts": {
+        "tests": 9,
+        "pass": 7,
+        "fail": 2,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "log": "docs/evidence/step-4a-f3-independent-acceptance/review-browser.log",
+      "sha256": "06fe024f13560b6eef1fe51cd0c226fbbfa0d6d0c1e3ae0c039a40a6f7925258",
+      "fingerprints": "docs/evidence/step-4a-f3-independent-acceptance/review-browser.inputs.sha256",
+      "fingerprintSha256": "35b3ddb0a0e9621831c482a6c9aeca5481b4a8aaae905dc517765c3d7ab47318",
+      "guardListenersAfter": [],
+      "ownerListenersBefore": [
+        "TCP    0.0.0.0:5173           0.0.0.0:0              LISTENING       15052",
+        "TCP    127.0.0.1:5000         0.0.0.0:0              LISTENING       6536",
+        "TCP    127.0.0.1:8085         0.0.0.0:0              LISTENING       21552",
+        "TCP    127.0.0.1:9150         0.0.0.0:0              LISTENING       21552"
+      ],
+      "ownerListenersAfter": [
+        "TCP    0.0.0.0:5173           0.0.0.0:0              LISTENING       15052",
+        "TCP    127.0.0.1:5000         0.0.0.0:0              LISTENING       6536",
+        "TCP    127.0.0.1:8085         0.0.0.0:0              LISTENING       21552",
+        "TCP    127.0.0.1:9150         0.0.0.0:0              LISTENING       21552"
+      ]
+    },
+    "review-expiry": {
+      "startedAt": "2026-12-11T17:29:01.563742+05:30",
+      "finishedAt": "2026-12-11T17:29:15.863642+05:30",
+      "command": [
+        "node",
+        "docs\\evidence\\step-4a-f3-independent-acceptance\\review-expiry.cjs"
+      ],
+      "exit": 0,
+      "counts": {
+        "tests": 3,
+        "pass": 3,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "log": "docs/evidence/step-4a-f3-independent-acceptance/review-expiry.log",
+      "sha256": "112c97fcc3256dfc48ddf49f6dc93e39153e49caeb52dc04919e99549b337fff",
+      "fingerprints": "docs/evidence/step-4a-f3-independent-acceptance/review-expiry.inputs.sha256",
+      "fingerprintSha256": "754ed14654f4a651f8d04e8f5f3810643ec097c39dec54565bc453d8fd7ca6ac",
+      "guardListenersAfter": [],
+      "ownerListenersBefore": [
+        "TCP    0.0.0.0:5173           0.0.0.0:0              LISTENING       15052",
+        "TCP    127.0.0.1:5000         0.0.0.0:0              LISTENING       6536",
+        "TCP    127.0.0.1:8085         0.0.0.0:0              LISTENING       21552",
+        "TCP    127.0.0.1:9150         0.0.0.0:0              LISTENING       21552"
+      ],
+      "ownerListenersAfter": [
+        "TCP    0.0.0.0:5173           0.0.0.0:0              LISTENING       15052",
+        "TCP    127.0.0.1:5000         0.0.0.0:0              LISTENING       6536",
+        "TCP    127.0.0.1:8085         0.0.0.0:0              LISTENING       21552",
+        "TCP    127.0.0.1:9150         0.0.0.0:0              LISTENING       21552"
+      ]
+    },
+    "frontend": {
+      "exit": 0,
+      "counts": {
+        "tests": 71,
+        "pass": 71,
+        "fail": 0
+      },
+      "cwd": "frontend",
+      "command": [
+        "npm.cmd",
+        "test"
+      ],
+      "log": "docs/evidence/step-4a-f3-independent-acceptance/frontend.log",
+      "sha256": "01fe874607fd5b6d87f38c0747fa1b17094940fa3e8704638946f9279e114185",
+      "reviewedCandidateAtIntake": "9b37ccca854925edbf3bb589cbc1ae7275ac5217c37928f4c17dea81a172e036"
+    },
+    "types": {
+      "exit": 0,
+      "counts": {
+        "tests": null,
+        "pass": null,
+        "fail": null
+      },
+      "cwd": "frontend",
+      "command": [
+        "node",
+        "scripts/check-type-baseline.cjs"
+      ],
+      "log": "docs/evidence/step-4a-f3-independent-acceptance/types.log",
+      "sha256": "0a9f804e5dd84f0426df9927840777451f3668d5c5e0aed90f0ab10867433c0a",
+      "reviewedCandidateAtIntake": "9b37ccca854925edbf3bb589cbc1ae7275ac5217c37928f4c17dea81a172e036"
+    },
+    "inventory": {
+      "exit": 0,
+      "counts": {
+        "tests": null,
+        "pass": null,
+        "fail": null
+      },
+      "cwd": ".",
+      "command": [
+        "node",
+        "scripts/run-route-inventory.cjs",
+        "--check"
+      ],
+      "log": "docs/evidence/step-4a-f3-independent-acceptance/inventory.log",
+      "sha256": "ee243fd483cbdf6cf6f248ea815abf75b2fdbc49db979ad9aa594be4d61d2c33",
+      "reviewedCandidateAtIntake": "9b37ccca854925edbf3bb589cbc1ae7275ac5217c37928f4c17dea81a172e036"
+    },
+    "syntax": {
+      "exit": 0,
+      "counts": {
+        "tests": null,
+        "pass": null,
+        "fail": null
+      },
+      "cwd": "backend",
+      "command": [
+        "node",
+        "scripts/check-syntax.cjs"
+      ],
+      "log": "docs/evidence/step-4a-f3-independent-acceptance/syntax.log",
+      "sha256": "bb242ca2cc9c35d4af3fcb17162dab0b5fdde32caf7084b9ba6470415f52a784",
+      "reviewedCandidateAtIntake": "9b37ccca854925edbf3bb589cbc1ae7275ac5217c37928f4c17dea81a172e036"
+    }
+  },
+  "pending": [],
+  "nonpassing": [
+    "review-browser"
+  ],
+  "screenshots": {
+    "canonical-mapping.png": "d80572e27bb61972c33dc475288d78d9c1eec4aa6f92b1beb415b08041783af2",
+    "stale-response-discarded.png": "d80572e27bb61972c33dc475288d78d9c1eec4aa6f92b1beb415b08041783af2",
+    "offline-with-current-kitchen-session.png": "a4ceb086bf680bd7afcf062e93428bfd9b0eb7ec7f3bf98f3c0694b3667a09ca",
+    "presence-restored-after-kitchen-reload.png": "0b724bae29e5bd4e889b9fd16994c7dae6d75b6e8b793de178bb0c1abb4bf7e4",
+    "presence-both.png": "6b9a0f56548209b0074e104dfc27b4ea370a12864991b41b55d97226861d5fe2",
+    "presence-kitchen.png": "c2363569775d5c0e2bfaf410e479c13728ae361c4acd05f7a2e78fa93bdf8593",
+    "presence-staff.png": "f48f8690d4f35eefc73ad8668280ca45c7adba04dc9e851cb5da518bedc1e6ca",
+    "presence-offline.png": "1e036f2f9f017efe4e8c7c1a4d932f0f335929984a640d78d1a90a338e2a31a0",
+    "presence-unavailable.png": "c9b506d3c1fde1dd598ab0c2e2b0156ae9f10ef6dca971a231e2431f6b508689"
+  },
+  "shutdown": {
+    "observedAt": "2026-12-11T17:39:10.6191176+05:30",
+    "reviewListeners": [],
+    "reviewProcesses": [],
+    "ownerListeners": [
+      "TCP    0.0.0.0:5173           0.0.0.0:0              LISTENING       15052",
+      "TCP    127.0.0.1:5000         0.0.0.0:0              LISTENING       6536",
+      "TCP    127.0.0.1:8085         0.0.0.0:0              LISTENING       21552",
+      "TCP    127.0.0.1:9150         0.0.0.0:0              LISTENING       21552"
+    ],
+    "ownerListenersMatch": true
+  },
+  "reviewerFixtureAttempt": {
+    "log": "docs/evidence/step-4a-f3-independent-acceptance/review-browser-http-fixture.log",
+    "sha256": "dfe6beaaf7a506026ca5b6b00b836bde3722466a5c7912cfa8d98ba2e88000a8",
+    "exit": 1,
+    "classification": "Probe fault reached an HTTP read and did not establish a product result."
+  }
+}

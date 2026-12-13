@@ -1,0 +1,23 @@
+{
+  "startedAt": "2026-12-11T20:24:47.869263+05:30",
+  "finishedAt": "2026-12-11T20:25:48.128912+05:30",
+  "command": [
+    "node",
+    "docs\\evidence\\step-4a-f3-independent-reacceptance-v1\\command-conflict-browser.cjs"
+  ],
+  "exit": 1,
+  "counts": {
+    "tests": 7,
+    "pass": 5,
+    "fail": 2,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "log": "docs/evidence/step-4a-f3-independent-reacceptance-v1/command-conflict-browser.log",
+  "sha256": "30d2dfbc6810a7985126242099c92a0b3e4fa6b7c1babbc198ee85e8f2f0bc93",
+  "fingerprints": "docs/evidence/step-4a-f3-independent-reacceptance-v1/command-conflict-browser.inputs.sha256",
+  "fingerprintSha256": "ca3f8039d39635e4a647b77259355b334bb015d1371f8ea5662bfad31db3a264",
+  "guardListenersAfter": [],
+  "ownerListenersBefore": [],
+  "ownerListenersAfter": []
+}

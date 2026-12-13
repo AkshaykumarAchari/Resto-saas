@@ -1,0 +1,922 @@
+{
+  "verdict": "FAIL",
+  "updatedAt": "2026-12-11T20:31:24.374340+05:30",
+  "candidate": {
+    "observedAt": "2026-12-11T20:17:46.556470+05:30",
+    "candidate": 521,
+    "baseline": 413,
+    "same": 410,
+    "added": 108,
+    "changed": [
+      "P0_ROUTE_EVENT_INVENTORY.md",
+      "frontend/src/utils/secureSocket.ts",
+      "frontend/test/security-transport.test.cjs"
+    ],
+    "missing": 0,
+    "protected": 51,
+    "manifestSHA256": "8c380926beaf7443509adf33288a6dcd59c810a4058f0e6adcb56ddf54073bba",
+    "baselineSHA256": "9f587ff5dc987ecbcac8ffbf5b7a0300d2059fa4e52fb20c0a7ee5515b1c29cf",
+    "protectedSHA256": "bb1faf5101a261a9efc2a9644b645ee1d08f7547684b194fd13f9dc90dc2df42",
+    "closingMatches": 521,
+    "closingProtectedMatches": 51,
+    "reviewedManifest": {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/reviewed-candidate.sha256",
+      "sha256": "8c380926beaf7443509adf33288a6dcd59c810a4058f0e6adcb56ddf54073bba"
+    }
+  },
+  "originalFinding": {
+    "id": "F3-IA-001",
+    "verdict": "PASS",
+    "timings": [
+      {
+        "application": "kitchen",
+        "fault": "handshake",
+        "milliseconds": 2531
+      },
+      {
+        "application": "staff-dashboard",
+        "fault": "handshake",
+        "milliseconds": 2590
+      },
+      {
+        "application": "kitchen",
+        "fault": "auth-http",
+        "milliseconds": 2428
+      },
+      {
+        "application": "kitchen",
+        "fault": "server-http",
+        "milliseconds": 3652
+      },
+      {
+        "application": "staff-dashboard",
+        "fault": "room",
+        "milliseconds": 2794
+      },
+      {
+        "application": "staff-dashboard",
+        "fault": "revalidation",
+        "milliseconds": 1994
+      }
+    ],
+    "acceptanceWindowMilliseconds": 26000
+  },
+  "newBlockingFinding": {
+    "id": "F3-IA-002",
+    "verdict": "FAIL",
+    "denial": "409 INVALID_PREPARATION_TRANSITION",
+    "log": "docs/evidence/step-4a-f3-independent-reacceptance-v1/command-conflict-browser.log",
+    "details": "A definitive business refusal closed an already authorized Kitchen connection from the browser. HTTP remained authorized with original identity, tenant, binding and deadline. The order did not change. Staff stayed online. Kitchen presence did not recover automatically in the observation interval."
+  },
+  "fresh": {
+    "transport": {
+      "cwd": "frontend",
+      "command": [
+        "node",
+        "--test",
+        "test/security-transport.test.cjs"
+      ],
+      "exit": 0,
+      "counts": {
+        "tests": 43,
+        "pass": 43,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "log": "docs/evidence/step-4a-f3-independent-reacceptance-v1/transport.log",
+      "logSha256": "6369a9e842271fe3e4d1556af44f030264e84b54bcf694f6b3a3c3d75de138b1",
+      "exitEvidence": {
+        "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/transport.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      },
+      "candidateFingerprint": "8c380926beaf7443509adf33288a6dcd59c810a4058f0e6adcb56ddf54073bba"
+    },
+    "frontend": {
+      "cwd": "frontend",
+      "command": [
+        "npm",
+        "test"
+      ],
+      "exit": 0,
+      "counts": {
+        "tests": 83,
+        "pass": 83,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "log": "docs/evidence/step-4a-f3-independent-reacceptance-v1/frontend.log",
+      "logSha256": "1b282bbb40dc168de9d976a3466738d7cd305bc333e0e01036f95bc0506edc9c",
+      "exitEvidence": {
+        "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/frontend.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      },
+      "candidateFingerprint": "8c380926beaf7443509adf33288a6dcd59c810a4058f0e6adcb56ddf54073bba"
+    },
+    "types": {
+      "cwd": "frontend",
+      "command": [
+        "npm",
+        "run",
+        "typecheck:baseline"
+      ],
+      "exit": 0,
+      "counts": {},
+      "log": "docs/evidence/step-4a-f3-independent-reacceptance-v1/types.log",
+      "logSha256": "0a9f804e5dd84f0426df9927840777451f3668d5c5e0aed90f0ab10867433c0a",
+      "exitEvidence": {
+        "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/types.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      },
+      "candidateFingerprint": "8c380926beaf7443509adf33288a6dcd59c810a4058f0e6adcb56ddf54073bba"
+    },
+    "build": {
+      "cwd": "frontend",
+      "command": [
+        "npm",
+        "run",
+        "build:verify"
+      ],
+      "exit": 0,
+      "counts": {},
+      "log": "docs/evidence/step-4a-f3-independent-reacceptance-v1/build.log",
+      "logSha256": "9f220c5b97ca2282fdf3f37ad599a4257efa0f503f2b6bd48383390efa614bcb",
+      "exitEvidence": {
+        "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/build.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      },
+      "candidateFingerprint": "8c380926beaf7443509adf33288a6dcd59c810a4058f0e6adcb56ddf54073bba"
+    },
+    "inventory": {
+      "cwd": ".",
+      "command": [
+        "node",
+        "scripts/run-route-inventory.cjs",
+        "--check"
+      ],
+      "exit": 0,
+      "counts": {},
+      "log": "docs/evidence/step-4a-f3-independent-reacceptance-v1/inventory.log",
+      "logSha256": "ee243fd483cbdf6cf6f248ea815abf75b2fdbc49db979ad9aa594be4d61d2c33",
+      "exitEvidence": {
+        "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/inventory.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      },
+      "candidateFingerprint": "8c380926beaf7443509adf33288a6dcd59c810a4058f0e6adcb56ddf54073bba"
+    },
+    "sdk-heartbeat": {
+      "cwd": ".",
+      "command": [
+        "node",
+        "--test",
+        "docs/evidence/step-4a-f3-independent-reacceptance-v1/sdk-heartbeat.test.cjs"
+      ],
+      "exit": 0,
+      "counts": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "log": "docs/evidence/step-4a-f3-independent-reacceptance-v1/sdk-heartbeat.log",
+      "logSha256": "d5d765e7d5142aaec3de012fc88f5473e9ed7bd6ea05d48f35670a2f98a207c9",
+      "exitEvidence": {
+        "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/sdk-heartbeat.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      },
+      "candidateFingerprint": "8c380926beaf7443509adf33288a6dcd59c810a4058f0e6adcb56ddf54073bba",
+      "reviewerHarness": {
+        "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/sdk-heartbeat.test.cjs",
+        "sha256": "a785c138712f3fd5f4eccf1edb63d74795579d63c9de64d2c25b0c0b426ffe6c"
+      },
+      "installedInputs": {
+        "frontend/node_modules/socket.io-client/package.json": "69aacfccf32c81095a560cc29026eb79c3108ad28ae193bed54fb8f031b0cd9d",
+        "frontend/node_modules/engine.io-client/package.json": "d32667c28061bddd11c29789bc0bcd5dc36454fdbdf24f4719e274165dca2a50",
+        "backend/node_modules/socket.io/package.json": "1508f8ace1f6faf56a5ed767fe22e8af6026e1c4244ae7a8438f6a04e8c93f7e"
+      },
+      "environment": {
+        "NODE_ENV": "test",
+        "FIREBASE_PROJECT_ID": "demo-reztro-f3-reacceptance-sdk",
+        "FIRESTORE_EMULATOR_HOST": "127.0.0.1:28085"
+      }
+    },
+    "recovery-browser": {
+      "startedAt": "2026-12-11T20:18:08.075911+05:30",
+      "finishedAt": "2026-12-11T20:19:56.389563+05:30",
+      "command": [
+        "node",
+        "docs\\evidence\\step-4a-f3-independent-reacceptance-v1\\recovery-browser.cjs"
+      ],
+      "exit": 0,
+      "counts": {
+        "tests": 12,
+        "pass": 12,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "log": "docs/evidence/step-4a-f3-independent-reacceptance-v1/recovery-browser.log",
+      "sha256": "812617142c9430bf9161d176d5c11a00c999a2453df3686823948635c8b76697",
+      "fingerprints": "docs/evidence/step-4a-f3-independent-reacceptance-v1/recovery-browser.inputs.sha256",
+      "fingerprintSha256": "5bc0394c4e32f849752ebf8bfa2e9548613b7d22f0dfc034534f1a997be0e1ae",
+      "guardListenersAfter": [],
+      "ownerListenersBefore": [],
+      "ownerListenersAfter": [],
+      "logSha256": "812617142c9430bf9161d176d5c11a00c999a2453df3686823948635c8b76697",
+      "inputs": "docs/evidence/step-4a-f3-independent-reacceptance-v1/recovery-browser.inputs.sha256",
+      "inputsSha256": "5bc0394c4e32f849752ebf8bfa2e9548613b7d22f0dfc034534f1a997be0e1ae",
+      "checkpoint": {
+        "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/recovery-browser.json",
+        "sha256": "9ca2b76c40a4e4e034a3bce103ef56441fb0a976d1d0211c281a678e816dad61"
+      }
+    },
+    "recovery-expiry": {
+      "startedAt": "2026-12-11T20:19:56.625533+05:30",
+      "finishedAt": "2026-12-11T20:20:10.414419+05:30",
+      "command": [
+        "node",
+        "docs\\evidence\\step-4a-f3-independent-reacceptance-v1\\recovery-expiry.cjs"
+      ],
+      "exit": 0,
+      "counts": {
+        "tests": 3,
+        "pass": 3,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "log": "docs/evidence/step-4a-f3-independent-reacceptance-v1/recovery-expiry.log",
+      "sha256": "e6acca8583b7140c11c47ca6567719e19389719e0fcf355e748ae7490857ec93",
+      "fingerprints": "docs/evidence/step-4a-f3-independent-reacceptance-v1/recovery-expiry.inputs.sha256",
+      "fingerprintSha256": "5ce55c01198a983750543072a73a7ece6cfa992d348e6a601b047c816a9457df",
+      "guardListenersAfter": [],
+      "ownerListenersBefore": [],
+      "ownerListenersAfter": [],
+      "logSha256": "e6acca8583b7140c11c47ca6567719e19389719e0fcf355e748ae7490857ec93",
+      "inputs": "docs/evidence/step-4a-f3-independent-reacceptance-v1/recovery-expiry.inputs.sha256",
+      "inputsSha256": "5ce55c01198a983750543072a73a7ece6cfa992d348e6a601b047c816a9457df",
+      "checkpoint": {
+        "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/recovery-expiry.json",
+        "sha256": "d4e7c75362e1178b87ebfa5325f9b4836bd9d0efc40a003146e95d4a344e6d62"
+      }
+    },
+    "presence-browser": {
+      "startedAt": "2026-12-11T20:24:20.758013+05:30",
+      "finishedAt": "2026-12-11T20:26:59.182852+05:30",
+      "cwd": "backend",
+      "command": [
+        "node",
+        "scripts/run-emulator.cjs",
+        "--presence-browser"
+      ],
+      "firestore": "127.0.0.1:18085",
+      "exit": 0,
+      "counts": {
+        "tests": 9,
+        "pass": 9,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "log": "docs/evidence/step-4a-f3-independent-reacceptance-v1/presence-browser.log",
+      "logSha256": "4b4b377ce29f90ddd5d79f8fef82f73b94e69535315dc0e84ab7a04d7010f64f",
+      "inputs": "docs/evidence/step-4a-f3-independent-reacceptance-v1/presence-browser.inputs.sha256",
+      "inputsSha256": "88ee5a459bb9c31d28b3f7c5dfcad33a64c9fb72999107ffecd2fb188883475a",
+      "isolatedListenersAfter": [],
+      "checkpoint": {
+        "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/presence-browser.json",
+        "sha256": "2c6f24e194144700b07056b7093cdddb73aa7e1b51438afdae226db9546d16fe"
+      }
+    },
+    "original-presence-browser": {
+      "startedAt": "2026-12-11T20:28:24.704562+05:30",
+      "finishedAt": "2026-12-11T20:30:14.148921+05:30",
+      "command": [
+        "node",
+        "docs\\evidence\\step-4a-f3-independent-acceptance\\review-browser.cjs"
+      ],
+      "exit": 1,
+      "counts": {
+        "tests": 9,
+        "pass": 7,
+        "fail": 2,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "log": "docs/evidence/step-4a-f3-independent-reacceptance-v1/original-presence-browser.log",
+      "sha256": "aee594f69d5c16e8433ae54adf38b73f39aa6bcd25f904e777d5f40edee13b9c",
+      "fingerprints": "docs/evidence/step-4a-f3-independent-reacceptance-v1/original-presence-browser.inputs.sha256",
+      "fingerprintSha256": "3fe7f8e77b9cc6e12dd5c76f5ecf5464ca0029793cb275fe54a4d6621faf8461",
+      "guardListenersAfter": [],
+      "ownerListenersBefore": [],
+      "ownerListenersAfter": [],
+      "logSha256": "aee594f69d5c16e8433ae54adf38b73f39aa6bcd25f904e777d5f40edee13b9c",
+      "inputs": "docs/evidence/step-4a-f3-independent-reacceptance-v1/original-presence-browser.inputs.sha256",
+      "inputsSha256": "3fe7f8e77b9cc6e12dd5c76f5ecf5464ca0029793cb275fe54a4d6621faf8461",
+      "checkpoint": {
+        "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/original-presence-browser.json",
+        "sha256": "3f9ee3330a94434a07efc18f5d86381dc3d857a56a9169d322352d2f9cd36ba5"
+      }
+    },
+    "five-app-browser": {
+      "startedAt": "2026-12-11T20:26:59.333813+05:30",
+      "finishedAt": "2026-12-11T20:30:13.950625+05:30",
+      "cwd": "backend",
+      "command": [
+        "node",
+        "scripts/run-emulator.cjs",
+        "--browser"
+      ],
+      "firestore": "127.0.0.1:18085",
+      "exit": 0,
+      "counts": {
+        "tests": 49,
+        "pass": 49,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "log": "docs/evidence/step-4a-f3-independent-reacceptance-v1/five-app-browser.log",
+      "logSha256": "bebf5e49e4063e6cf66f014c7c5cbad0081967c0d0d6f28270a77b133f53a6e5",
+      "inputs": "docs/evidence/step-4a-f3-independent-reacceptance-v1/five-app-browser.inputs.sha256",
+      "inputsSha256": "88ee5a459bb9c31d28b3f7c5dfcad33a64c9fb72999107ffecd2fb188883475a",
+      "isolatedListenersAfter": [],
+      "checkpoint": {
+        "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/five-app-browser.json",
+        "sha256": "f013d214487ca23344aba6682e3fa216594ae0858e62c9275e21063dd310032d"
+      }
+    },
+    "command-conflict-browser": {
+      "startedAt": "2026-12-11T20:24:47.869263+05:30",
+      "finishedAt": "2026-12-11T20:25:48.128912+05:30",
+      "command": [
+        "node",
+        "docs\\evidence\\step-4a-f3-independent-reacceptance-v1\\command-conflict-browser.cjs"
+      ],
+      "exit": 1,
+      "counts": {
+        "tests": 7,
+        "pass": 5,
+        "fail": 2,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "log": "docs/evidence/step-4a-f3-independent-reacceptance-v1/command-conflict-browser.log",
+      "sha256": "30d2dfbc6810a7985126242099c92a0b3e4fa6b7c1babbc198ee85e8f2f0bc93",
+      "fingerprints": "docs/evidence/step-4a-f3-independent-reacceptance-v1/command-conflict-browser.inputs.sha256",
+      "fingerprintSha256": "ca3f8039d39635e4a647b77259355b334bb015d1371f8ea5662bfad31db3a264",
+      "guardListenersAfter": [],
+      "ownerListenersBefore": [],
+      "ownerListenersAfter": [],
+      "logSha256": "30d2dfbc6810a7985126242099c92a0b3e4fa6b7c1babbc198ee85e8f2f0bc93",
+      "inputs": "docs/evidence/step-4a-f3-independent-reacceptance-v1/command-conflict-browser.inputs.sha256",
+      "inputsSha256": "ca3f8039d39635e4a647b77259355b334bb015d1371f8ea5662bfad31db3a264",
+      "checkpoint": {
+        "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/command-conflict-browser.json",
+        "sha256": "987f3665e2d190826aeac6e6806a3bda1b2461ebcaa9f6efe0ff472b63564d32"
+      }
+    },
+    "five-app-browser-attempt1": {
+      "startedAt": "2026-12-11T20:19:59.810581+05:30",
+      "finishedAt": "2026-12-11T20:21:34.958365+05:30",
+      "cwd": "backend",
+      "command": [
+        "node",
+        "scripts/run-emulator.cjs",
+        "--browser"
+      ],
+      "firestore": "127.0.0.1:18085",
+      "exit": 1,
+      "counts": {
+        "tests": 16,
+        "pass": 14,
+        "fail": 2,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "log": "docs/evidence/step-4a-f3-independent-reacceptance-v1/five-app-browser-attempt1.log",
+      "logSha256": "0105dc6436467b805407116dfea5b5ea23ab9213dfe61b5c138c0872b322c42a",
+      "inputs": "docs/evidence/step-4a-f3-independent-reacceptance-v1/five-app-browser-attempt1.inputs.sha256",
+      "inputsSha256": "88ee5a459bb9c31d28b3f7c5dfcad33a64c9fb72999107ffecd2fb188883475a",
+      "isolatedListenersAfter": [],
+      "checkpoint": {
+        "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/five-app-browser-attempt1.json",
+        "sha256": "a2bc8a98c5c4cce9f1b6da51f46ad312c9c245190cd781df0568d0813b6a58ef"
+      }
+    },
+    "command-conflict-browser-attempt1": {
+      "startedAt": "2026-12-11T20:21:08.577658+05:30",
+      "finishedAt": "2026-12-11T20:21:53.337754+05:30",
+      "command": [
+        "node",
+        "docs\\evidence\\step-4a-f3-independent-reacceptance-v1\\command-conflict-browser.cjs"
+      ],
+      "exit": 1,
+      "counts": {
+        "tests": 6,
+        "pass": 4,
+        "fail": 2,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "log": "docs/evidence/step-4a-f3-independent-reacceptance-v1/command-conflict-browser-attempt1.log",
+      "sha256": "537141a0464ae92d98bbe7e48c9f6343adaae359a043e90f466e6ff9d6e8098c",
+      "fingerprints": "docs/evidence/step-4a-f3-independent-reacceptance-v1/command-conflict-browser.inputs.sha256",
+      "fingerprintSha256": "ded4c8cfc366c2ccfcfdc7a1f68f2e6d484dbb4f43eba2f623f38e04ae27db1e",
+      "guardListenersAfter": [],
+      "ownerListenersBefore": [],
+      "ownerListenersAfter": [],
+      "logSha256": "537141a0464ae92d98bbe7e48c9f6343adaae359a043e90f466e6ff9d6e8098c",
+      "inputs": "docs/evidence/step-4a-f3-independent-reacceptance-v1/command-conflict-browser-attempt1.inputs.sha256",
+      "inputsSha256": "ded4c8cfc366c2ccfcfdc7a1f68f2e6d484dbb4f43eba2f623f38e04ae27db1e",
+      "checkpoint": {
+        "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/command-conflict-browser-attempt1.json",
+        "sha256": "669798114be46e690f9a6828509ca794fbb443b7d19d74e2e4d89bed6912db55"
+      }
+    }
+  },
+  "reusedIndependentBackend": {
+    "unit": {
+      "startedAt": "2026-12-11T17:19:57.768827+05:30",
+      "finishedAt": "2026-12-11T17:20:09.147036+05:30",
+      "cwd": "backend",
+      "command": [
+        "node",
+        "scripts/run-tests.cjs"
+      ],
+      "firestore": null,
+      "exit": 0,
+      "counts": {
+        "tests": 72,
+        "pass": 72,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "log": "docs/evidence/step-4a-f3-independent-acceptance/unit.log",
+      "logSha256": "0f0d1e830c4696de944a29494e0a16090a6a0a9173f1840d20fafdb19133e619",
+      "inputs": "docs/evidence/step-4a-f3-independent-acceptance/unit.inputs.sha256",
+      "inputsSha256": "0f958ff6ef240c066cc84f88142503dbb62d41d7984ad0b1dd4d2ec5af912608",
+      "isolatedListenersAfter": [],
+      "totalRecordedInputs": 166,
+      "matchingRecordedInputs": 163,
+      "unconsumedFingerprintDifferences": [
+        "P0_ROUTE_EVENT_INVENTORY.md",
+        "frontend/src/utils/secureSocket.ts",
+        "frontend/test/security-transport.test.cjs"
+      ],
+      "rationale": "The explicit backend Node suite does not load the browser client, its frontend unit test or the human Markdown inventory. The backend runner, tests, backend source, package lock, emulator configuration, Firestore rules and machine-readable route inventory match."
+    },
+    "full": {
+      "startedAt": "2026-12-11T17:20:09.235443+05:30",
+      "finishedAt": "2026-12-11T17:32:37.904324+05:30",
+      "cwd": "backend",
+      "command": [
+        "node",
+        "scripts/run-emulator.cjs"
+      ],
+      "firestore": "127.0.0.1:18085",
+      "exit": 0,
+      "counts": {
+        "tests": 406,
+        "pass": 406,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "log": "docs/evidence/step-4a-f3-independent-acceptance/full.log",
+      "logSha256": "e47b076b9159c96be608fb943f29c52e0d3757af38a603987df0139e87dde48b",
+      "inputs": "docs/evidence/step-4a-f3-independent-acceptance/full.inputs.sha256",
+      "inputsSha256": "0f958ff6ef240c066cc84f88142503dbb62d41d7984ad0b1dd4d2ec5af912608",
+      "isolatedListenersAfter": [],
+      "totalRecordedInputs": 166,
+      "matchingRecordedInputs": 163,
+      "unconsumedFingerprintDifferences": [
+        "P0_ROUTE_EVENT_INVENTORY.md",
+        "frontend/src/utils/secureSocket.ts",
+        "frontend/test/security-transport.test.cjs"
+      ],
+      "rationale": "The explicit backend Node suite does not load the browser client, its frontend unit test or the human Markdown inventory. The backend runner, tests, backend source, package lock, emulator configuration, Firestore rules and machine-readable route inventory match."
+    }
+  },
+  "reviewerObservations": {
+    "five-app-browser-attempt1": "Customer QR received the cooked-item event, but the auto-collapsing dock was hidden at the observation. The unchanged rerun passed 49/49.",
+    "command-conflict-browser-attempt1": "The fixture encountered the initial presence reconnecting state before exercising the action. The later checked run tested and confirmed the independent product blocker.",
+    "original-presence-browser": "The original Admin continuity, canonical ID and stale-response assertions all passed. The transient case passed the real 503 assertions but timed out waiting for a brief Offline state to appear in the Admin polling UI. See the separate fresh API and browser recovery evidence.",
+    "sdk-heartbeat-attempt1": "Required synthetic runtime settings were missing. The process stopped before executing the test. The subsequent isolated real SDK run passed."
+  },
+  "assertionReconciliation": {
+    "redNames": 42,
+    "finalNames": 43,
+    "removed": [],
+    "added": [
+      "network authentication rejection retries and an older attempt cannot invalidate the resumed socket"
+    ],
+    "priorFrontendNames": 71,
+    "currentFrontendNames": 83,
+    "priorFrontendNamesMissing": [],
+    "redLog": {
+      "path": "docs/evidence/step-4a-f3-remediation-v1/red-unit.log",
+      "sha256": "d9b6ce41e3b808d604c059c78d7fa40fe826e01ebcabd7a0b5c0cb1a69787564"
+    }
+  },
+  "screenshots": [
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/command-conflict-browser/authorized-command-conflict-kitchen-offline.png",
+      "sha256": "b6c209cbbfa1a54bcf4652325c04d17ff10fe7ffbc4495ae13aad004f0eb4cc7"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/command-conflict-browser/f1-admin-alias.png",
+      "sha256": "05731ffe23d39974e21860a95dbb2568317f670f610912d80608d5f2f47f11cd"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/command-conflict-browser/f1-kitchen-alias.png",
+      "sha256": "e461f6bdfbea35128efd5eae80ab0f4104881567c52768a9f4aab366f6e7aa11"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/command-conflict-browser/f1-platform-alias.png",
+      "sha256": "6a9191fc9301fc9b047cecc26318e97b4c33b027b78cda2a33b7cd2daceb7be5"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/command-conflict-browser/f1-staff-dashboard-alias.png",
+      "sha256": "c98a39af993496fed82957527f2c0973a8c95650dff7830fa3a6cd452d718051"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/command-conflict-browser/f1-v1-admin-profile.png",
+      "sha256": "48ffd00f159c8b78a1c3fe84ec50af716a21ae5b18f5de90d456158202d9ae89"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/command-conflict-browser/f1-v1-platform.png",
+      "sha256": "be30e18a1153f6f8c0b7bc26159ed37b450142684621cccfec65eba921ae45e8"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/command-conflict-browser/f1-v1-staff-directory.png",
+      "sha256": "891816215e48b81424ce606e59fb4f6cf49666b6357c24a7a4cd6fbb0c4df3a2"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/command-conflict-browser/reztro-platform01b-failure-company.png",
+      "sha256": "37adb02562b502ca2218f586ce81729521a3ffc4999664c9129a717c72de3f2b"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/command-conflict-browser/reztro-platform01b-failure-onboarding-owner.png",
+      "sha256": "b6c209cbbfa1a54bcf4652325c04d17ff10fe7ffbc4495ae13aad004f0eb4cc7"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/command-conflict-browser-attempt1/f1-admin-alias.png",
+      "sha256": "fa5abed2d3719b50b68933206f47627e8e86f9194af0621c6bd539f117e6bcbe"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/command-conflict-browser-attempt1/f1-kitchen-alias.png",
+      "sha256": "95869a7ad1eea9db6a2f8c149585b0be5a7060da89b5853d75207310b246ac6b"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/command-conflict-browser-attempt1/f1-platform-alias.png",
+      "sha256": "2eb7cc7768ebaa35640fbe042d4a3d51314693464fbc8cdf3373081c11e6a3f5"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/command-conflict-browser-attempt1/f1-staff-dashboard-alias.png",
+      "sha256": "d2de8e838c21fb1c661913e2118de98f08ce461ee0945c4afeff8ef8b7f77dd6"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/command-conflict-browser-attempt1/f1-v1-admin-profile.png",
+      "sha256": "2de9495ca61c091c27967a25d4baee17ceae7e6ecff953bbfc9dd5ea384b98b1"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/command-conflict-browser-attempt1/f1-v1-platform.png",
+      "sha256": "641ebb54976911113c2a5f0262af6242b3c8f1c2c24c72491e7ec993ec7b7c09"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/command-conflict-browser-attempt1/f1-v1-staff-directory.png",
+      "sha256": "02c6f6c3e79435390b515565fa4af83fb01adea647f6c0b4a3901257014398d4"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/command-conflict-browser-attempt1/reztro-platform01b-failure-company.png",
+      "sha256": "61238c6d0f0023b8c15999ac7a05e065e9be239e0d4bdd85511ce49fc3c8c069"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/command-conflict-browser-attempt1/reztro-platform01b-failure-onboarding-owner.png",
+      "sha256": "fa5abed2d3719b50b68933206f47627e8e86f9194af0621c6bd539f117e6bcbe"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/five-app-browser/f1-admin-alias.png",
+      "sha256": "dd31c592330ef75fe0d2aa795c968c041911ae7c276c82bd05d2021a6220cbdc"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/five-app-browser/f1-kitchen-alias.png",
+      "sha256": "6b3ea8be3511f2892464898f011aaa8fcc5d57ce6a297595f0f8736360f2779e"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/five-app-browser/f1-platform-alias.png",
+      "sha256": "b2052e333c945b6be58e339cd12c9041749adb8a695a9f5f48dd0fe57c980a1e"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/five-app-browser/f1-staff-dashboard-alias.png",
+      "sha256": "401243ab970155eb3b90c62d0df6976ada76b85763bb1c93649e340fdec93bf0"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/five-app-browser/f1-v1-admin-profile.png",
+      "sha256": "bbaab3e36d53846e95c908ca3644e6f022a48bd6c1092a6e28bba464c33a2de6"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/five-app-browser/f1-v1-platform.png",
+      "sha256": "92927671b2fcc5f40ea6cb088e873b8c6c60a2480aefeee6cd26bb12fbe0aa16"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/five-app-browser/f1-v1-staff-directory.png",
+      "sha256": "3c417e5c45353f0efa2c6f26f5437b57c594d93b0fe65af6c79cef04bedb756b"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/five-app-browser/reztro-4a-access-admin-history.png",
+      "sha256": "4725f7dcfdebc52a84ac26663edfd75ab09b384074b24180a1c6f6d5c1b9112b"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/five-app-browser/reztro-4a-access-admin-roster.png",
+      "sha256": "c43f0810f31c16448848b78af7efd60a9c8fe0784c50e380369045a375759730"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/five-app-browser/reztro-4a-access-bulk-confirmation.png",
+      "sha256": "25652cf87fe86f2984622c809b8978c50588ca5dfc7c56a175743afc3f298bd5"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/five-app-browser/reztro-4a-access-bulk-unconfirmed.png",
+      "sha256": "886e924449827397454015b541e8b3df08bdadcce4c83a6056f602b5b269e5cc"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/five-app-browser/reztro-4a-access-kitchen-profile.png",
+      "sha256": "e42455e138f8af7d08bea65c446cad226d9925f89b26ac19e13cd4b056048bd9"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/five-app-browser/reztro-4a-access-kitchen-sign-in.png",
+      "sha256": "3af62b310b64ca4db7d732c6cdcbed6bd65a6b922df84fd63e0317a109542ef7"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/five-app-browser/reztro-4a-access-staff-profile.png",
+      "sha256": "45eb4e798719438c3d4419194ea5d91e7113bd8f010b473d83ac14b7705369d5"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/five-app-browser/reztro-platform01b-dashboard-1024.png",
+      "sha256": "6124d976655fe02ef075324df73ad0b33c4bd897be031b184cf17c720d839a3f"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/five-app-browser/reztro-platform01b-dashboard-1440.png",
+      "sha256": "b732d7ea99bd2be0acc563fc27bcee7da60e3406c51260debfb7bd91ae5ecff2"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/five-app-browser/reztro-platform01b-dashboard-390.png",
+      "sha256": "9bbe182ffe87239ee9af8c95b166e663d448f8b42b8efd3084154fc665b95ba0"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/five-app-browser/reztro-platform01b-dashboard-430.png",
+      "sha256": "27f232e4876ee78cfe58fd9fd177e8f31b7726ddc0a6387ed90d99fcbda5139b"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/five-app-browser/reztro-platform01cb-settings-1024.png",
+      "sha256": "9c8b20fa3cd8bb96e5183688f7b87f8810d2cce6639f2fd2f24d357b18b52d19"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/five-app-browser/reztro-platform01cb-settings-1440.png",
+      "sha256": "8eac5be7ab1b8d992011e980a784f992c3ab66ce90ad2d1e9148830f94965c0d"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/five-app-browser/reztro-platform01cb-settings-390.png",
+      "sha256": "88b52de89802ecfbe5d80c5dc4222ac94a283b1092e18ba3ae5617882d727454"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/five-app-browser/reztro-platform01cb-settings-430.png",
+      "sha256": "689d72d5c6c462aed3b48e7629cf6d84f22b52f981044195d9cde638e2a10575"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/five-app-browser-attempt1/reztro-4a-access-admin-history.png",
+      "sha256": "5263770d2ba0b4195ad5943a5df2a2408b5e32945bbc48bc7bf1d60468455bc1"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/five-app-browser-attempt1/reztro-4a-access-admin-roster.png",
+      "sha256": "f65891565b64d63e7ee12cf7de92a2943c0caca7ea2950f674f1d1b1bf678aee"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/five-app-browser-attempt1/reztro-4a-access-bulk-confirmation.png",
+      "sha256": "be8ca9a753bfadafd66f8f74e015bb863c6dd3d898c62d520d39b7491efe2691"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/five-app-browser-attempt1/reztro-4a-access-bulk-unconfirmed.png",
+      "sha256": "aa4a7b5a86481cfae8252484f7fbf060943cd871c3ab185f94a886742d21dd5f"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/five-app-browser-attempt1/reztro-4a-access-kitchen-profile.png",
+      "sha256": "3a7f26e1bdbe4f73f4accbd1070c48183f168fea8c6b2a6a33866dc07d28d885"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/five-app-browser-attempt1/reztro-4a-access-kitchen-sign-in.png",
+      "sha256": "d4dfd25b998735b1905d356f8c91b77aa1f4edb1258ae56303ed1dbe5e112ba1"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/five-app-browser-attempt1/reztro-4a-access-staff-profile.png",
+      "sha256": "98423eb983d4258f6a88aa88e8bfb1bef7e825d63cb45623ec490ec30f633f97"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/five-app-browser-attempt1/reztro-platform01b-failure-access-kitchen.png",
+      "sha256": "0aea68169b32b5c7cc14229f6aee80e70d08a93d30d9ceab5d5a12e8e8007951"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/five-app-browser-attempt1/reztro-platform01b-failure-access-owner.png",
+      "sha256": "aa4a7b5a86481cfae8252484f7fbf060943cd871c3ab185f94a886742d21dd5f"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/five-app-browser-attempt1/reztro-platform01b-failure-access-staff.png",
+      "sha256": "2a4a092c5c2b7b892d5d3e1a0c8c728eba8bea222da53871b30ec6eceb50cb59"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/original-presence-browser/canonical-mapping.png",
+      "sha256": "3ed8d33538bfb5713832299353aca4148f4244dc3ea2dcbf322362bb2dea15ad"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/original-presence-browser/f1-admin-alias.png",
+      "sha256": "00f20471c1c8ba2833c37fe5dfaccab8a728006231d68910395d3acb2aee6f95"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/original-presence-browser/f1-kitchen-alias.png",
+      "sha256": "06d2b440b5246abd1f0f18fe9bc98456160ac86acdf99f50b4128d6d3c0d5232"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/original-presence-browser/f1-platform-alias.png",
+      "sha256": "24a3eb0c981a3d289d262c4d53d8270cc60486673217f4160dbde40f8fb7ed6d"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/original-presence-browser/f1-staff-dashboard-alias.png",
+      "sha256": "909fe29a97204170456f8b1fd831181c0c8aa944fbc1b10153a842019ee1cc7c"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/original-presence-browser/f1-v1-admin-profile.png",
+      "sha256": "a197de94fb77d264e7d11e3a8a7b4ffb1bcf4ffb2a39b8e75e5663fb01a56a1a"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/original-presence-browser/f1-v1-platform.png",
+      "sha256": "a02e296bef33032a5111d51ccfcc87da3882623b626dbaa01d3597de2235faba"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/original-presence-browser/f1-v1-staff-directory.png",
+      "sha256": "45d8730f0d15714af9a71e39b8c154ac846b747cd17520ae9466e72724ef0723"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/original-presence-browser/reztro-platform01b-failure-company.png",
+      "sha256": "fbe32940e4ea9b3cb07456c7a55d339b8eda78f435f38b441758cfe75781460a"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/original-presence-browser/reztro-platform01b-failure-onboarding-owner.png",
+      "sha256": "bddd5b61f51b945bc4271e84426c7e3d7cb7afaae0c2312e96479ccbcb25aea8"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/original-presence-browser/stale-response-discarded.png",
+      "sha256": "31dc9617f4f26154e46b812e88a1b21e59c86557cf0a99c991e1dbd093833deb"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/presence-browser/f1-admin-alias.png",
+      "sha256": "b4771618851a9868b9e7d355a47ee99bb3b1e26554fdde6f43299414e220a868"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/presence-browser/f1-kitchen-alias.png",
+      "sha256": "caf9c6635438249c1b59efa19cfa1dbfadff19f380cb30dc43ba47d176bc017c"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/presence-browser/f1-platform-alias.png",
+      "sha256": "fe466ac2b97cb0bc460b84717967bcf8da9265d4cee718d430e010eae7daa557"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/presence-browser/f1-staff-dashboard-alias.png",
+      "sha256": "83fed9bedae2ea829af042bdc0c4e3af9e2aedd3cdfaeb3cc3facfa907f221e8"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/presence-browser/f1-v1-admin-profile.png",
+      "sha256": "d44aa011bf238faa4ba88f2772fc63f083be3a2342aede2c5c7e3d4584ac8891"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/presence-browser/f1-v1-platform.png",
+      "sha256": "558f47601c0b3af4ae33ef150da0635d2cd7aa7cdb517268a0cce6f6d3289811"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/presence-browser/f1-v1-staff-directory.png",
+      "sha256": "ff6e54884bc45affe03161f258ca0e50779b1b2f5bb0f13fac9aaf985be0a68a"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/presence-browser/presence-both.png",
+      "sha256": "44a7893a15dc1f1dd08ec47637433f509cb90babf0aa4c1946bfffa8e230a626"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/presence-browser/presence-kitchen.png",
+      "sha256": "ccb5bb0b324d810848d94a1de04b69b9443d5c82368dee9c1e43c3245173e642"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/presence-browser/presence-offline.png",
+      "sha256": "1597cd73a90fa45e1100884bee27d48c32dadbdcc61ff457a128ea948421dd0d"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/presence-browser/presence-staff.png",
+      "sha256": "3f9cbe6e8c429e6a6ca50d4641118d3ee8303303d3f9a6d0f7a2c9559e3b3db0"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/presence-browser/presence-unavailable.png",
+      "sha256": "dcce1dc968809a05c1876c7a19bfa7396188cebb63ae075231a9f59b3030a11a"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/recovery-browser/f1-admin-alias.png",
+      "sha256": "20629c3e3a9b0c520e06718993835004e7c7bd0af60a51e2d26d4beacf6d71c2"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/recovery-browser/f1-kitchen-alias.png",
+      "sha256": "fe981f27bac68d48af1ecef2266da4fc1acb7621168a33ffda50fea67a21f473"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/recovery-browser/f1-platform-alias.png",
+      "sha256": "7c086dd4e5861d4dc164348d9c44d8c7626508f00c5a7e01778d5a18a8af75e8"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/recovery-browser/f1-staff-dashboard-alias.png",
+      "sha256": "ff9feae195ab4954da5cc9db7f3b2db58c27488c1d58f32335d7d9d6bed82197"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/recovery-browser/f1-v1-admin-profile.png",
+      "sha256": "d24abeebd085874ac737e4ba489413fd296017877c481a50c4b58ee0c56072d8"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/recovery-browser/f1-v1-platform.png",
+      "sha256": "4cb8fb99526df16034820ffd42a111c9a390935f8414ee0b4e7fa7ac6bae193a"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/recovery-browser/f1-v1-staff-directory.png",
+      "sha256": "38e9bb18993e3a43bdc78ca1d454925ebdc70786c2f1cb6bd94d144c91a0a71b"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/recovery-browser/kitchen-auth-http-recovered.png",
+      "sha256": "f89e449888f3b7581f3c64a1c66fbcf44706d5b318b230d10f28f1ddce08293f"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/recovery-browser/kitchen-handshake-recovered.png",
+      "sha256": "f89e449888f3b7581f3c64a1c66fbcf44706d5b318b230d10f28f1ddce08293f"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/recovery-browser/kitchen-server-http-recovered.png",
+      "sha256": "f89e449888f3b7581f3c64a1c66fbcf44706d5b318b230d10f28f1ddce08293f"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/recovery-browser/staff-dashboard-handshake-recovered.png",
+      "sha256": "f89e449888f3b7581f3c64a1c66fbcf44706d5b318b230d10f28f1ddce08293f"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/recovery-browser/staff-dashboard-revalidation-recovered.png",
+      "sha256": "f89e449888f3b7581f3c64a1c66fbcf44706d5b318b230d10f28f1ddce08293f"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/screenshots/recovery-browser/staff-dashboard-room-recovered.png",
+      "sha256": "f89e449888f3b7581f3c64a1c66fbcf44706d5b318b230d10f28f1ddce08293f"
+    }
+  ],
+  "reviewerFixtures": [
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/command-conflict-browser.cjs",
+      "sha256": "7df18ef991b05ac31413c2431b3152677bf54b0b3f8801c7a95397fdd38d3357"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/command-conflict-cases-attempt1.cjs",
+      "sha256": "2977ecd6918a171b569b0c297ba71d7a8bd22513150641f45bcd92e9e850b941"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/command-conflict-cases.cjs",
+      "sha256": "060b55c8c444ee323aa8e7be20241323fda88aabbd93e5eaad8b9d3dbdc50e6d"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/recovery-browser.cjs",
+      "sha256": "3b3ca69c2232d4438ada4ddbab97c80abc6659f74231f337c62a494ce5ad59fd"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/recovery-cases.cjs",
+      "sha256": "eb4866e7fe31d13b089a2309dc7285aba3d65cf8a9c09c0ab093f0756d21d79b"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/recovery-expiry.cjs",
+      "sha256": "e22a7b5fe53fb1ef747b5c6257ff640061a5c2e26f0ac6851a810dbb97a31f99"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/sdk-heartbeat.test.cjs",
+      "sha256": "a785c138712f3fd5f4eccf1edb63d74795579d63c9de64d2c25b0c0b426ffe6c"
+    }
+  ],
+  "shutdown": {
+    "observedAt": "2026-12-11T20:30:49.095+05:30",
+    "reviewPorts": [
+      18085,
+      19150,
+      14400,
+      14500,
+      28085,
+      29150,
+      24400,
+      24500
+    ],
+    "reviewListeners": [],
+    "matchingGuardedProcesses": [],
+    "inspectedProcessCount": 21,
+    "ownerListeners": []
+  }
+}

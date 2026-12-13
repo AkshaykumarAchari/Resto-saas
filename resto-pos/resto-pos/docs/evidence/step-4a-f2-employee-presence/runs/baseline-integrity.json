@@ -1,0 +1,42 @@
+{
+  "time": "2026-12-11T15:09:26.855171+05:30",
+  "input": "docs/STEP_4A_F1_REMEDIATION_V2.sha256",
+  "inputDigest": "c27a0c47598f6a5c9f69894cb1e0878b3477b9318128755d5b72bc764980f29c",
+  "candidateCount": 347,
+  "candidateMismatch": [],
+  "protectedCount": 51,
+  "protectedDigest": "bb1faf5101a261a9efc2a9644b645ee1d08f7547684b194fd13f9dc90dc2df42",
+  "protectedMismatch": [],
+  "same": 323,
+  "modified": [
+    "IMPLEMENTATION_GUARDRAILS.md",
+    "frontend/src/pages/kitchen/KitchenGatekeeper.tsx",
+    "frontend/src/pages/staff-dashboard/StaffGatekeeper.css",
+    "frontend/src/pages/staff-dashboard/StaffGatekeeper.tsx",
+    "frontend/src/utils/employeeSignIn.ts",
+    "frontend/test/public-identifiers.test.cjs"
+  ],
+  "added": [
+    "backend/test/employee-id-signin-browser.cjs",
+    "docs/STEP_4A_F1_INDEPENDENT_REACCEPTANCE_V1.md",
+    "docs/STEP_4A_F1_REMEDIATION_V1.sha256",
+    "docs/STEP_4A_F1_REMEDIATION_V2.md",
+    "docs/evidence/step-4a-f1-independent-reacceptance-v1/f1-admin-alias.png",
+    "docs/evidence/step-4a-f1-independent-reacceptance-v1/f1-kitchen-alias.png",
+    "docs/evidence/step-4a-f1-independent-reacceptance-v1/f1-staff-dashboard-alias.png",
+    "docs/evidence/step-4a-f1-independent-reacceptance-v1/f1-v1-admin-profile.png",
+    "docs/evidence/step-4a-f1-independent-reacceptance-v1/f1-v1-platform.png",
+    "docs/evidence/step-4a-f1-independent-reacceptance-v1/f1-v1-staff-directory.png",
+    "docs/evidence/step-4a-f1-independent-reacceptance-v1/manual-canonical-kitchen.png",
+    "docs/evidence/step-4a-f1-independent-reacceptance-v1/manual-canonical-staff-dashboard.png",
+    "docs/evidence/step-4a-f1-independent-reacceptance-v1/verification.json",
+    "docs/evidence/step-4a-f1-remediation-v2/kitchen-legacy-option.png",
+    "docs/evidence/step-4a-f1-remediation-v2/kitchen-public-entry.png",
+    "docs/evidence/step-4a-f1-remediation-v2/staff-dashboard-legacy-option.png",
+    "docs/evidence/step-4a-f1-remediation-v2/staff-dashboard-public-entry.png",
+    "docs/evidence/step-4a-f1-remediation-v2/verification.json"
+  ],
+  "missing": [],
+  "unexplainedPaths": [],
+  "ownerListeners": []
+}

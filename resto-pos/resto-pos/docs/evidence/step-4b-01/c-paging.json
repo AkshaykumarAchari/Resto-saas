@@ -1,0 +1,24 @@
+{
+  "start": "2026-12-12T11:28:08.311446+05:30",
+  "end": "2026-12-12T11:28:10.317335+05:30",
+  "cwd": "frontend",
+  "command": [
+    "node",
+    "--test",
+    "test/kitchen-paging.test.cjs"
+  ],
+  "exit": 0,
+  "firestore": null,
+  "listenersAfter": [],
+  "counts": {
+    "tests": 4,
+    "pass": 4,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "log": "docs/evidence/step-4b-01/c-paging.log",
+  "logSha256": "a40e63977959682e90c084fba744462f864e226f361cd9f130fe2bba1bf7fbbd",
+  "inputs": "docs/evidence/step-4b-01/c-paging.inputs.sha256",
+  "inputsSha256": "bcecf171e15301eb08de6ac3b8f3542e7fc2e6f0f0fd3bfc328a8664353dcefa"
+}

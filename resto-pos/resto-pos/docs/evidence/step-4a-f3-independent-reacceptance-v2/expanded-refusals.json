@@ -1,0 +1,33 @@
+{
+  "startedAt": "2026-12-11T21:45:23.965507+05:30",
+  "finishedAt": "2026-12-11T21:46:27.435236+05:30",
+  "command": [
+    "node",
+    "docs/evidence/step-4a-f3-remediation-v2/scoped-refusal-browser.cjs"
+  ],
+  "exit": 0,
+  "counts": {
+    "tests": 9,
+    "pass": 9,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "log": "docs/evidence/step-4a-f3-independent-reacceptance-v2/expanded-refusals.log",
+  "logSha256": "6948eb01adc163dd472b905e730fb0d36932456bc64c1107ebe738b132995b47",
+  "inputs": "docs/evidence/step-4a-f3-independent-reacceptance-v2/expanded-refusals.inputs.sha256",
+  "inputsSha256": "3a9e7f951a713aef6602fe808b19b8df19edb01181cf585f6d41982dc67fe737",
+  "guardedListenersAfter": [],
+  "ownerListenersBefore": [
+    "TCP    0.0.0.0:5173           0.0.0.0:0              LISTENING       34548",
+    "TCP    127.0.0.1:5000         0.0.0.0:0              LISTENING       32924",
+    "TCP    127.0.0.1:8085         0.0.0.0:0              LISTENING       8656",
+    "TCP    127.0.0.1:9150         0.0.0.0:0              LISTENING       8656"
+  ],
+  "ownerListenersAfter": [
+    "TCP    0.0.0.0:5173           0.0.0.0:0              LISTENING       34548",
+    "TCP    127.0.0.1:5000         0.0.0.0:0              LISTENING       32924",
+    "TCP    127.0.0.1:8085         0.0.0.0:0              LISTENING       8656",
+    "TCP    127.0.0.1:9150         0.0.0.0:0              LISTENING       8656"
+  ]
+}

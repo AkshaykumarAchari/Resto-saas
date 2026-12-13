@@ -1,0 +1,24 @@
+.employee-access { padding: clamp(1rem, 3vw, 2rem); color: var(--text-main); }
+.employee-access h1, .employee-access h2, .employee-access h3 { margin: 0 0 .45rem; }
+.employee-access p { margin: .5rem 0 1rem; }
+.employee-access-links, .employee-access-filters, .employee-access-actions { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .75rem; }
+.employee-access-links a { text-decoration: underline; color: inherit; }
+.employee-access-filters { margin: 1.25rem 0 .75rem; }
+.employee-access label { display: grid; gap: .3rem; font-size: .9rem; }
+.employee-access input:not([type=checkbox]), .employee-access select, .employee-access button { min-height: 2.5rem; padding: .4rem .6rem; max-width: 100%; border: 1px solid var(--border, #8c939d); border-radius: .35rem; background: var(--bg-card, #fff); color: inherit; }
+.employee-access button { font-weight: 600; cursor: pointer; }
+.employee-access button:disabled { cursor: default; opacity: .55; }
+.employee-access input:focus-visible, .employee-access select:focus-visible, .employee-access button:focus-visible, .employee-access a:focus-visible { outline: 2px solid #285dba; outline-offset: 2px; }
+.employee-access-panel { padding: 1rem; margin: 1rem 0; max-width: 56rem; border: 1px solid var(--border, #8c939d); border-radius: .5rem; background: var(--bg-card, #fff); }
+.employee-access-panel fieldset { display: grid; gap: .75rem; margin: 0; padding: 0; border: 0; }
+.employee-access-panel .employee-access-check { display: flex; align-items: center; }
+.employee-access-error { color: #b22222; white-space: pre-line; }
+.employee-access-review { display: grid; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.employee-access-review li { display: grid; gap: .3rem; padding: .65rem; border: 1px solid var(--border, #8c939d); border-radius: .35rem; overflow-wrap: anywhere; }
+.employee-access-review small { display: block; }
+.employee-access-review-header { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: .5rem 1rem; }
+.employee-access-table { overflow-x: auto; }
+.employee-access-table table { width: 100%; border-collapse: collapse; text-align: left; }
+.employee-access-table th, .employee-access-table td { border-bottom: 1px solid var(--border, #c9cdd2); padding: .5rem; overflow-wrap: anywhere; }
+.employee-access-table small { display: block; font-weight: 400; }
+.employee-access-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

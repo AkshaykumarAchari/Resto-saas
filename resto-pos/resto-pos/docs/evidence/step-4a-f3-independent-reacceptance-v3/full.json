@@ -1,0 +1,35 @@
+{
+  "startedAt": "2026-12-12T10:18:33.473308+05:30",
+  "finishedAt": "2026-12-12T10:31:24.406166+05:30",
+  "cwd": "backend",
+  "command": [
+    "node",
+    "scripts/run-emulator.cjs"
+  ],
+  "firestore": "127.0.0.1:18085",
+  "exit": 0,
+  "counts": {
+    "tests": 407,
+    "pass": 407,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "log": "docs/evidence/step-4a-f3-independent-reacceptance-v3/full.log",
+  "logSha256": "553d254d7d5e2ad968091be03c12ae4d96ce7297d90a4b1a8b1a62810b29ae88",
+  "inputs": "docs/evidence/step-4a-f3-independent-reacceptance-v3/full.inputs.sha256",
+  "inputsSha256": "b535389f0ecd644c710821e7be32663aba5161099dde1df1b6c3ee2c79dc3002",
+  "isolatedListenersAfter": [],
+  "ownerListenersBefore": [
+    "TCP    0.0.0.0:5173           0.0.0.0:0              LISTENING       34548",
+    "TCP    127.0.0.1:5000         0.0.0.0:0              LISTENING       32924",
+    "TCP    127.0.0.1:8085         0.0.0.0:0              LISTENING       8656",
+    "TCP    127.0.0.1:9150         0.0.0.0:0              LISTENING       8656"
+  ],
+  "ownerListenersAfter": [
+    "TCP    0.0.0.0:5173           0.0.0.0:0              LISTENING       34548",
+    "TCP    127.0.0.1:5000         0.0.0.0:0              LISTENING       32924",
+    "TCP    127.0.0.1:8085         0.0.0.0:0              LISTENING       8656",
+    "TCP    127.0.0.1:9150         0.0.0.0:0              LISTENING       8656"
+  ]
+}

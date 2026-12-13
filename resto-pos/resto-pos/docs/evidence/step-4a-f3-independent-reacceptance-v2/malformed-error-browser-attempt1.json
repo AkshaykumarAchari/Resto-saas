@@ -1,0 +1,33 @@
+{
+  "startedAt": "2026-12-11T21:42:42.627168+05:30",
+  "finishedAt": "2026-12-11T21:43:32.197921+05:30",
+  "command": [
+    "node",
+    "docs/evidence/step-4a-f3-independent-reacceptance-v2/malformed-error-browser.cjs"
+  ],
+  "exit": 1,
+  "counts": {
+    "tests": 6,
+    "pass": 4,
+    "fail": 2,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "log": "docs/evidence/step-4a-f3-independent-reacceptance-v2/malformed-error-browser.log",
+  "logSha256": "fbef75573852d80385e181e614a312ceea2a3c0c57865847a5af3944ffa216e2",
+  "inputs": "docs/evidence/step-4a-f3-independent-reacceptance-v2/malformed-error-browser.inputs.sha256",
+  "inputsSha256": "e15ee28038b2f3909e655a499abcfcadacea554baa794abe85b76da19dcfdeec",
+  "guardedListenersAfter": [],
+  "ownerListenersBefore": [
+    "TCP    0.0.0.0:5173           0.0.0.0:0              LISTENING       34548",
+    "TCP    127.0.0.1:5000         0.0.0.0:0              LISTENING       32924",
+    "TCP    127.0.0.1:8085         0.0.0.0:0              LISTENING       8656",
+    "TCP    127.0.0.1:9150         0.0.0.0:0              LISTENING       8656"
+  ],
+  "ownerListenersAfter": [
+    "TCP    0.0.0.0:5173           0.0.0.0:0              LISTENING       34548",
+    "TCP    127.0.0.1:5000         0.0.0.0:0              LISTENING       32924",
+    "TCP    127.0.0.1:8085         0.0.0.0:0              LISTENING       8656",
+    "TCP    127.0.0.1:9150         0.0.0.0:0              LISTENING       8656"
+  ]
+}

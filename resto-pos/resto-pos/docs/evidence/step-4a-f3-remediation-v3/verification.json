@@ -1,0 +1,1024 @@
+{
+  "verdict": "DEVELOPER PASS",
+  "updatedAt": "2026-12-12T09:44:10.074475+05:30",
+  "intake": {
+    "candidateMatches": 752,
+    "candidateManifestSha256": "27e118730395c18c5a486332efe8e5b685465516f3117ca996669502c4f56d09",
+    "protectedMatches": 51,
+    "protectedManifestSha256": "bb1faf5101a261a9efc2a9644b645ee1d08f7547684b194fd13f9dc90dc2df42",
+    "observedAt": "2026-12-11T22:08:16.873476+05:30"
+  },
+  "closingProtectedMatches": 51,
+  "inheritedSourceChanges": [
+    "frontend/src/utils/secureSocket.ts",
+    "frontend/test/security-transport.test.cjs"
+  ],
+  "runtimeFingerprints": {
+    "frontend/src/utils/secureSocket.ts": "86dc97bfeec66f9a4b2aba19a3c0d6d54f668422560eda0f1d555c8e1e9081b3",
+    "backend/security-realtime.js": "356f1ea9f8f0639aeb7ed970e5077f137a2a74c651388cacd7b672e26eee445f"
+  },
+  "closingSourceManifest": {
+    "path": "docs/evidence/step-4a-f3-remediation-v3/current-source.sha256",
+    "sha256": "9e10ebbaa8879e0d61a72d59c5903d457648513ae0bb5a8208860a5bfceed503"
+  },
+  "previousFocusedAssertionsByteIdentical": true,
+  "redUnits": {
+    "cwd": "frontend",
+    "command": [
+      "node",
+      "--test",
+      "test/security-transport.test.cjs"
+    ],
+    "exit": 1,
+    "counts": {
+      "tests": 83,
+      "pass": 59,
+      "fail": 24
+    },
+    "log": {
+      "path": "docs/evidence/step-4a-f3-remediation-v3/red-unit.log",
+      "sha256": "69bd3eb4b837a016e13f0d62b7b27a38ac560cdfca6f1182a553b98235abb37b"
+    },
+    "inputs": {
+      "path": "docs/evidence/step-4a-f3-remediation-v3/red-unit.inputs.sha256",
+      "sha256": "20d1c6b0938588f663ac6b0a4ea3c7a731dae8d6d7ac1a202fea2ffc87a58d7c"
+    }
+  },
+  "fresh": {
+    "build": {
+      "startedAt": "2026-12-12T09:37:23.506894+05:30",
+      "finishedAt": "2026-12-12T09:37:46.075269+05:30",
+      "cwd": "frontend",
+      "command": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "npm.cmd",
+        "run",
+        "build:verify"
+      ],
+      "exit": 0,
+      "counts": {
+        "tests": null,
+        "pass": null,
+        "fail": null,
+        "skipped": null,
+        "cancelled": null
+      },
+      "log": {
+        "path": "docs/evidence/step-4a-f3-remediation-v3/build.log",
+        "sha256": "76664b429f56591a101adfed41c9104fdc79210b9a66386b66bec7151fe8fb8d"
+      },
+      "logSha256": "76664b429f56591a101adfed41c9104fdc79210b9a66386b66bec7151fe8fb8d",
+      "inputs": {
+        "path": "docs/evidence/step-4a-f3-remediation-v3/build.inputs.sha256",
+        "sha256": "24a80f296f4e1c28be9f1aac0b334db096eeaa2343c20eedc781d975c86379d5"
+      },
+      "inputsSha256": "24a80f296f4e1c28be9f1aac0b334db096eeaa2343c20eedc781d975c86379d5",
+      "checkpoint": {
+        "path": "docs/evidence/step-4a-f3-remediation-v3/build.json",
+        "sha256": "a001c4c1436e0d3f752be5a946e39673771a5be1284470e9edbb5371986ee3e1"
+      },
+      "differencesFromClosingSource": []
+    },
+    "expanded-refusals": {
+      "startedAt": "2026-12-12T09:38:26.727141+05:30",
+      "finishedAt": "2026-12-12T09:39:27.583146+05:30",
+      "command": [
+        "node",
+        "docs/evidence/step-4a-f3-remediation-v2/scoped-refusal-browser.cjs"
+      ],
+      "exit": 0,
+      "counts": {
+        "tests": 9,
+        "pass": 9,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "log": {
+        "path": "docs/evidence/step-4a-f3-remediation-v3/expanded-refusals.log",
+        "sha256": "24c2ba0bad788f574bba9a46ec0244ebb3c4af73af408dc5ad62cb982fbf498c"
+      },
+      "logSha256": "24c2ba0bad788f574bba9a46ec0244ebb3c4af73af408dc5ad62cb982fbf498c",
+      "inputs": {
+        "path": "docs/evidence/step-4a-f3-remediation-v3/expanded-refusals.inputs.sha256",
+        "sha256": "e0e9ff36336f6fd22e5cdebb92034d7c3597d14f79eaef992620ca3588c153f2"
+      },
+      "inputsSha256": "e0e9ff36336f6fd22e5cdebb92034d7c3597d14f79eaef992620ca3588c153f2",
+      "guardedListenersAfter": [],
+      "ownerListenersBefore": [
+        "TCP    0.0.0.0:5173           0.0.0.0:0              LISTENING       34548",
+        "TCP    127.0.0.1:5000         0.0.0.0:0              LISTENING       32924",
+        "TCP    127.0.0.1:8085         0.0.0.0:0              LISTENING       8656",
+        "TCP    127.0.0.1:9150         0.0.0.0:0              LISTENING       8656"
+      ],
+      "ownerListenersAfter": [
+        "TCP    0.0.0.0:5173           0.0.0.0:0              LISTENING       34548",
+        "TCP    127.0.0.1:5000         0.0.0.0:0              LISTENING       32924",
+        "TCP    127.0.0.1:8085         0.0.0.0:0              LISTENING       8656",
+        "TCP    127.0.0.1:9150         0.0.0.0:0              LISTENING       8656"
+      ],
+      "checkpoint": {
+        "path": "docs/evidence/step-4a-f3-remediation-v3/expanded-refusals.json",
+        "sha256": "45fcca16318142e45bced53195fe9e57f29e325fb70fe3b4941c63fcb0c71bee"
+      },
+      "differencesFromClosingSource": []
+    },
+    "five-app-browser": {
+      "startedAt": "2026-12-12T09:40:33.525683+05:30",
+      "finishedAt": "2026-12-12T09:43:51.172470+05:30",
+      "cwd": "backend",
+      "command": [
+        "node",
+        "C:\\Users\\Akshay\\Resto-saas\\resto-pos\\resto-pos\\docs\\evidence\\step-4a-f3-remediation-v2\\browser-lane.cjs",
+        "--browser"
+      ],
+      "firestore": "127.0.0.1:38085",
+      "exit": 0,
+      "counts": {
+        "tests": 49,
+        "pass": 49,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "log": {
+        "path": "docs/evidence/step-4a-f3-remediation-v3/five-app-browser.log",
+        "sha256": "e7f00bdab375b324f21a2ef616e86688af9b1f16287aa3985a2ce8f28b490dad"
+      },
+      "logSha256": "e7f00bdab375b324f21a2ef616e86688af9b1f16287aa3985a2ce8f28b490dad",
+      "inputs": {
+        "path": "docs/evidence/step-4a-f3-remediation-v3/five-app-browser.inputs.sha256",
+        "sha256": "d0b2889d7fb0b714e6b186ab3813068534133f6b00c1cb690857c7a27cc08f6e"
+      },
+      "inputsSha256": "d0b2889d7fb0b714e6b186ab3813068534133f6b00c1cb690857c7a27cc08f6e",
+      "isolatedListenersAfter": [],
+      "checkpoint": {
+        "path": "docs/evidence/step-4a-f3-remediation-v3/five-app-browser.json",
+        "sha256": "c2a9d2caf145c14665165e09a3459d7aadd3832e664f9216d4aa64bccc659fc8"
+      },
+      "differencesFromClosingSource": []
+    },
+    "frontend": {
+      "startedAt": "2026-12-12T09:37:17.965155+05:30",
+      "finishedAt": "2026-12-12T09:37:27.222279+05:30",
+      "cwd": "frontend",
+      "command": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "npm.cmd",
+        "test"
+      ],
+      "exit": 0,
+      "counts": {
+        "tests": 123,
+        "pass": 123,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "log": {
+        "path": "docs/evidence/step-4a-f3-remediation-v3/frontend.log",
+        "sha256": "65b37d52abf9cb27d2330887a491f0ba58f3810961fc40e0eda693e7c0b88457"
+      },
+      "logSha256": "65b37d52abf9cb27d2330887a491f0ba58f3810961fc40e0eda693e7c0b88457",
+      "inputs": {
+        "path": "docs/evidence/step-4a-f3-remediation-v3/frontend.inputs.sha256",
+        "sha256": "24a80f296f4e1c28be9f1aac0b334db096eeaa2343c20eedc781d975c86379d5"
+      },
+      "inputsSha256": "24a80f296f4e1c28be9f1aac0b334db096eeaa2343c20eedc781d975c86379d5",
+      "checkpoint": {
+        "path": "docs/evidence/step-4a-f3-remediation-v3/frontend.json",
+        "sha256": "8a0203c58ae1ecc3ee29689b1c46bf0fb60c67c3a9a5466fa37c8a619a7934fe"
+      },
+      "differencesFromClosingSource": []
+    },
+    "inventory": {
+      "startedAt": "2026-12-12T09:37:45.819267+05:30",
+      "finishedAt": "2026-12-12T09:37:49.981985+05:30",
+      "cwd": ".",
+      "command": [
+        "node",
+        "scripts/run-route-inventory.cjs",
+        "--check"
+      ],
+      "exit": 0,
+      "counts": {
+        "tests": null,
+        "pass": null,
+        "fail": null,
+        "skipped": null,
+        "cancelled": null
+      },
+      "log": {
+        "path": "docs/evidence/step-4a-f3-remediation-v3/inventory.log",
+        "sha256": "be99cc64de31ba742b02ebcdd18f79faabc7cadf3b69c87338fc0774bdaa05e0"
+      },
+      "logSha256": "be99cc64de31ba742b02ebcdd18f79faabc7cadf3b69c87338fc0774bdaa05e0",
+      "inputs": {
+        "path": "docs/evidence/step-4a-f3-remediation-v3/inventory.inputs.sha256",
+        "sha256": "3bb0a94f6f5b927be80da9ace7f832f81e27a125abe9ff2b071c1f5426554c76"
+      },
+      "inputsSha256": "3bb0a94f6f5b927be80da9ace7f832f81e27a125abe9ff2b071c1f5426554c76",
+      "checkpoint": {
+        "path": "docs/evidence/step-4a-f3-remediation-v3/inventory.json",
+        "sha256": "9e371eec942103d3f9da1700b0a8ceaeeca9d97eda4820cf899bd4eca8247b4f"
+      },
+      "differencesFromClosingSource": []
+    },
+    "malformed-browser-pre-es2020": {
+      "startedAt": "2026-12-12T09:36:17.099263+05:30",
+      "finishedAt": "2026-12-12T09:37:23.401182+05:30",
+      "command": [
+        "node",
+        "docs/evidence/step-4a-f3-independent-reacceptance-v2/malformed-error-browser.cjs"
+      ],
+      "exit": 0,
+      "counts": {
+        "tests": 8,
+        "pass": 8,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "log": {
+        "path": "docs/evidence/step-4a-f3-remediation-v3/malformed-browser-pre-es2020.log",
+        "sha256": "03a61b94659c3cb65c86368aadee6f3a45ce8e72af317d5b4a650f2a903c718e"
+      },
+      "logSha256": "03a61b94659c3cb65c86368aadee6f3a45ce8e72af317d5b4a650f2a903c718e",
+      "inputs": {
+        "path": "docs/evidence/step-4a-f3-remediation-v3/malformed-browser-pre-es2020.inputs.sha256",
+        "sha256": "0a24b594e9ccfee27709319bf43d5e6baea5663333ae589cb578f33aee05a0b1"
+      },
+      "inputsSha256": "0a24b594e9ccfee27709319bf43d5e6baea5663333ae589cb578f33aee05a0b1",
+      "guardedListenersAfter": [],
+      "ownerListenersBefore": [
+        "TCP    0.0.0.0:5173           0.0.0.0:0              LISTENING       34548",
+        "TCP    127.0.0.1:5000         0.0.0.0:0              LISTENING       32924",
+        "TCP    127.0.0.1:8085         0.0.0.0:0              LISTENING       8656",
+        "TCP    127.0.0.1:9150         0.0.0.0:0              LISTENING       8656"
+      ],
+      "ownerListenersAfter": [
+        "TCP    0.0.0.0:5173           0.0.0.0:0              LISTENING       34548",
+        "TCP    127.0.0.1:5000         0.0.0.0:0              LISTENING       32924",
+        "TCP    127.0.0.1:8085         0.0.0.0:0              LISTENING       8656",
+        "TCP    127.0.0.1:9150         0.0.0.0:0              LISTENING       8656"
+      ],
+      "checkpoint": {
+        "path": "docs/evidence/step-4a-f3-remediation-v3/malformed-browser-pre-es2020.json",
+        "sha256": "59805ac4a8c4873e104c041062e0883700ca11bcb591ba3e68e68531c7963732"
+      },
+      "differencesFromClosingSource": [
+        "frontend/src/utils/secureSocket.ts"
+      ]
+    },
+    "malformed-browser": {
+      "startedAt": "2026-12-12T09:41:40.187127+05:30",
+      "finishedAt": "2026-12-12T09:42:45.752326+05:30",
+      "command": [
+        "node",
+        "docs/evidence/step-4a-f3-independent-reacceptance-v2/malformed-error-browser.cjs"
+      ],
+      "exit": 0,
+      "counts": {
+        "tests": 8,
+        "pass": 8,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "log": {
+        "path": "docs/evidence/step-4a-f3-remediation-v3/malformed-browser.log",
+        "sha256": "7aed100d94a7b0a7ddc324a0fac8934357272d4ce514f83cabc8369b481cdb04"
+      },
+      "logSha256": "7aed100d94a7b0a7ddc324a0fac8934357272d4ce514f83cabc8369b481cdb04",
+      "inputs": {
+        "path": "docs/evidence/step-4a-f3-remediation-v3/malformed-browser.inputs.sha256",
+        "sha256": "88cb34c1f933c64c1f84fd0bceaf679ea647c8ada6c409f171e92488ee91f991"
+      },
+      "inputsSha256": "88cb34c1f933c64c1f84fd0bceaf679ea647c8ada6c409f171e92488ee91f991",
+      "guardedListenersAfter": [],
+      "ownerListenersBefore": [
+        "TCP    0.0.0.0:5173           0.0.0.0:0              LISTENING       34548",
+        "TCP    127.0.0.1:5000         0.0.0.0:0              LISTENING       32924",
+        "TCP    127.0.0.1:8085         0.0.0.0:0              LISTENING       8656",
+        "TCP    127.0.0.1:9150         0.0.0.0:0              LISTENING       8656"
+      ],
+      "ownerListenersAfter": [
+        "TCP    0.0.0.0:5173           0.0.0.0:0              LISTENING       34548",
+        "TCP    127.0.0.1:5000         0.0.0.0:0              LISTENING       32924",
+        "TCP    127.0.0.1:8085         0.0.0.0:0              LISTENING       8656",
+        "TCP    127.0.0.1:9150         0.0.0.0:0              LISTENING       8656"
+      ],
+      "checkpoint": {
+        "path": "docs/evidence/step-4a-f3-remediation-v3/malformed-browser.json",
+        "sha256": "3be2c9438536a8c9a8eb62bad47829df082023595052d6355043d7c31dba7ee6"
+      },
+      "differencesFromClosingSource": []
+    },
+    "original-conflict": {
+      "startedAt": "2026-12-12T09:37:23.561079+05:30",
+      "finishedAt": "2026-12-12T09:38:26.607413+05:30",
+      "command": [
+        "node",
+        "docs/evidence/step-4a-f3-independent-reacceptance-v1/command-conflict-browser.cjs"
+      ],
+      "exit": 0,
+      "counts": {
+        "tests": 7,
+        "pass": 7,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "log": {
+        "path": "docs/evidence/step-4a-f3-remediation-v3/original-conflict.log",
+        "sha256": "dc3abc71698ea0e214dca084253252e6d03f74a15fa3be7d109f69fb85d9472c"
+      },
+      "logSha256": "dc3abc71698ea0e214dca084253252e6d03f74a15fa3be7d109f69fb85d9472c",
+      "inputs": {
+        "path": "docs/evidence/step-4a-f3-remediation-v3/original-conflict.inputs.sha256",
+        "sha256": "d6948c60250a04f0b03e9870eb7178a62de5d9547efa9d4a296cc40bf7f7d02d"
+      },
+      "inputsSha256": "d6948c60250a04f0b03e9870eb7178a62de5d9547efa9d4a296cc40bf7f7d02d",
+      "guardedListenersAfter": [],
+      "ownerListenersBefore": [
+        "TCP    0.0.0.0:5173           0.0.0.0:0              LISTENING       34548",
+        "TCP    127.0.0.1:5000         0.0.0.0:0              LISTENING       32924",
+        "TCP    127.0.0.1:8085         0.0.0.0:0              LISTENING       8656",
+        "TCP    127.0.0.1:9150         0.0.0.0:0              LISTENING       8656"
+      ],
+      "ownerListenersAfter": [
+        "TCP    0.0.0.0:5173           0.0.0.0:0              LISTENING       34548",
+        "TCP    127.0.0.1:5000         0.0.0.0:0              LISTENING       32924",
+        "TCP    127.0.0.1:8085         0.0.0.0:0              LISTENING       8656",
+        "TCP    127.0.0.1:9150         0.0.0.0:0              LISTENING       8656"
+      ],
+      "checkpoint": {
+        "path": "docs/evidence/step-4a-f3-remediation-v3/original-conflict.json",
+        "sha256": "78320a61562aff120da4e7f2261b3ecb6f6f31eb3e66528f65fb506554fdc271"
+      },
+      "differencesFromClosingSource": []
+    },
+    "presence-browser": {
+      "startedAt": "2026-12-12T09:37:41.362041+05:30",
+      "finishedAt": "2026-12-12T09:40:33.403109+05:30",
+      "cwd": "backend",
+      "command": [
+        "node",
+        "C:\\Users\\Akshay\\Resto-saas\\resto-pos\\resto-pos\\docs\\evidence\\step-4a-f3-remediation-v2\\browser-lane.cjs",
+        "--presence-browser"
+      ],
+      "firestore": "127.0.0.1:38085",
+      "exit": 0,
+      "counts": {
+        "tests": 9,
+        "pass": 9,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "log": {
+        "path": "docs/evidence/step-4a-f3-remediation-v3/presence-browser.log",
+        "sha256": "5d9d29590e60142be0b43f85e7cfde471fb61754266e5271a15adc7c08ec341f"
+      },
+      "logSha256": "5d9d29590e60142be0b43f85e7cfde471fb61754266e5271a15adc7c08ec341f",
+      "inputs": {
+        "path": "docs/evidence/step-4a-f3-remediation-v3/presence-browser.inputs.sha256",
+        "sha256": "d0b2889d7fb0b714e6b186ab3813068534133f6b00c1cb690857c7a27cc08f6e"
+      },
+      "inputsSha256": "d0b2889d7fb0b714e6b186ab3813068534133f6b00c1cb690857c7a27cc08f6e",
+      "isolatedListenersAfter": [],
+      "checkpoint": {
+        "path": "docs/evidence/step-4a-f3-remediation-v3/presence-browser.json",
+        "sha256": "075924ee7469ed60897b8aa9e5ef6f3884faf214384b17eb5d498c80e69a8cea"
+      },
+      "differencesFromClosingSource": []
+    },
+    "recovery-browser": {
+      "startedAt": "2026-12-12T09:39:27.678853+05:30",
+      "finishedAt": "2026-12-12T09:41:09.733013+05:30",
+      "command": [
+        "node",
+        "docs/evidence/step-4a-f3-independent-reacceptance-v1/recovery-browser.cjs"
+      ],
+      "exit": 0,
+      "counts": {
+        "tests": 12,
+        "pass": 12,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "log": {
+        "path": "docs/evidence/step-4a-f3-remediation-v3/recovery-browser.log",
+        "sha256": "cee7e78c9663045fc79377ba532e0c36744be7a0d00771d399cff9383569756d"
+      },
+      "logSha256": "cee7e78c9663045fc79377ba532e0c36744be7a0d00771d399cff9383569756d",
+      "inputs": {
+        "path": "docs/evidence/step-4a-f3-remediation-v3/recovery-browser.inputs.sha256",
+        "sha256": "9883328f234e0b839bcda38307fd9c11b83f3437e38d1d35b42f79933379c4c8"
+      },
+      "inputsSha256": "9883328f234e0b839bcda38307fd9c11b83f3437e38d1d35b42f79933379c4c8",
+      "guardedListenersAfter": [],
+      "ownerListenersBefore": [
+        "TCP    0.0.0.0:5173           0.0.0.0:0              LISTENING       34548",
+        "TCP    127.0.0.1:5000         0.0.0.0:0              LISTENING       32924",
+        "TCP    127.0.0.1:8085         0.0.0.0:0              LISTENING       8656",
+        "TCP    127.0.0.1:9150         0.0.0.0:0              LISTENING       8656"
+      ],
+      "ownerListenersAfter": [
+        "TCP    0.0.0.0:5173           0.0.0.0:0              LISTENING       34548",
+        "TCP    127.0.0.1:5000         0.0.0.0:0              LISTENING       32924",
+        "TCP    127.0.0.1:8085         0.0.0.0:0              LISTENING       8656",
+        "TCP    127.0.0.1:9150         0.0.0.0:0              LISTENING       8656"
+      ],
+      "checkpoint": {
+        "path": "docs/evidence/step-4a-f3-remediation-v3/recovery-browser.json",
+        "sha256": "ccfde4d23277ce8b6a9b5154f334cd53410a46007bf5e88f535380750e63920b"
+      },
+      "differencesFromClosingSource": []
+    },
+    "recovery-expiry": {
+      "startedAt": "2026-12-12T09:41:09.846897+05:30",
+      "finishedAt": "2026-12-12T09:41:23.449411+05:30",
+      "command": [
+        "node",
+        "docs/evidence/step-4a-f3-independent-reacceptance-v1/recovery-expiry.cjs"
+      ],
+      "exit": 0,
+      "counts": {
+        "tests": 3,
+        "pass": 3,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "log": {
+        "path": "docs/evidence/step-4a-f3-remediation-v3/recovery-expiry.log",
+        "sha256": "8af1298d32b5ec2700ed7a0c4bfeb3ffd9768daf8854530ca275b90a2f4eceeb"
+      },
+      "logSha256": "8af1298d32b5ec2700ed7a0c4bfeb3ffd9768daf8854530ca275b90a2f4eceeb",
+      "inputs": {
+        "path": "docs/evidence/step-4a-f3-remediation-v3/recovery-expiry.inputs.sha256",
+        "sha256": "be5d23f92703b69994a0368f7096b15344397c7fde1f85ece0feab85e9ea9b4b"
+      },
+      "inputsSha256": "be5d23f92703b69994a0368f7096b15344397c7fde1f85ece0feab85e9ea9b4b",
+      "guardedListenersAfter": [],
+      "ownerListenersBefore": [
+        "TCP    0.0.0.0:5173           0.0.0.0:0              LISTENING       34548",
+        "TCP    127.0.0.1:5000         0.0.0.0:0              LISTENING       32924",
+        "TCP    127.0.0.1:8085         0.0.0.0:0              LISTENING       8656",
+        "TCP    127.0.0.1:9150         0.0.0.0:0              LISTENING       8656"
+      ],
+      "ownerListenersAfter": [
+        "TCP    0.0.0.0:5173           0.0.0.0:0              LISTENING       34548",
+        "TCP    127.0.0.1:5000         0.0.0.0:0              LISTENING       32924",
+        "TCP    127.0.0.1:8085         0.0.0.0:0              LISTENING       8656",
+        "TCP    127.0.0.1:9150         0.0.0.0:0              LISTENING       8656"
+      ],
+      "checkpoint": {
+        "path": "docs/evidence/step-4a-f3-remediation-v3/recovery-expiry.json",
+        "sha256": "df8e52a9839465ee5b493e39745751f030751d5ed84be62d4ce779f76b485a12"
+      },
+      "differencesFromClosingSource": []
+    },
+    "red-malformed-browser": {
+      "startedAt": "2026-12-11T22:08:27.152930+05:30",
+      "finishedAt": "2026-12-11T22:10:16.203869+05:30",
+      "command": [
+        "node",
+        "docs/evidence/step-4a-f3-independent-reacceptance-v2/malformed-error-browser.cjs"
+      ],
+      "exit": 1,
+      "counts": {
+        "tests": 8,
+        "pass": 6,
+        "fail": 2,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "log": {
+        "path": "docs/evidence/step-4a-f3-remediation-v3/red-malformed-browser.log",
+        "sha256": "248e5aa53cccadc3da69b8302e8cf142a1bad465150feda193476df2aefe66a7"
+      },
+      "logSha256": "248e5aa53cccadc3da69b8302e8cf142a1bad465150feda193476df2aefe66a7",
+      "inputs": {
+        "path": "docs/evidence/step-4a-f3-remediation-v3/red-malformed-browser.inputs.sha256",
+        "sha256": "db926f984556b687f7f359894996668a812f31a94b343aeef14a7956788ccaf4"
+      },
+      "inputsSha256": "db926f984556b687f7f359894996668a812f31a94b343aeef14a7956788ccaf4",
+      "guardedListenersAfter": [],
+      "ownerListenersBefore": [
+        "TCP    0.0.0.0:5173           0.0.0.0:0              LISTENING       34548",
+        "TCP    127.0.0.1:5000         0.0.0.0:0              LISTENING       32924",
+        "TCP    127.0.0.1:8085         0.0.0.0:0              LISTENING       8656",
+        "TCP    127.0.0.1:9150         0.0.0.0:0              LISTENING       8656"
+      ],
+      "ownerListenersAfter": [
+        "TCP    0.0.0.0:5173           0.0.0.0:0              LISTENING       34548",
+        "TCP    127.0.0.1:5000         0.0.0.0:0              LISTENING       32924",
+        "TCP    127.0.0.1:8085         0.0.0.0:0              LISTENING       8656",
+        "TCP    127.0.0.1:9150         0.0.0.0:0              LISTENING       8656"
+      ],
+      "checkpoint": {
+        "path": "docs/evidence/step-4a-f3-remediation-v3/red-malformed-browser.json",
+        "sha256": "6fc196f1c13131e36bcda0194f99c1ec14822081601163b3c24da7969575110a"
+      },
+      "differencesFromClosingSource": [
+        "frontend/src/utils/secureSocket.ts",
+        "frontend/test/security-transport.test.cjs"
+      ]
+    },
+    "sdk-heartbeat": {
+      "startedAt": "2026-12-12T09:37:19.413093+05:30",
+      "finishedAt": "2026-12-12T09:37:23.472288+05:30",
+      "cwd": ".",
+      "command": [
+        "node",
+        "--test",
+        "docs/evidence/step-4a-f3-independent-reacceptance-v1/sdk-heartbeat.test.cjs"
+      ],
+      "exit": 0,
+      "counts": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "log": {
+        "path": "docs/evidence/step-4a-f3-remediation-v3/sdk-heartbeat.log",
+        "sha256": "62109e9111573104b3e92473348b08a3cf62dec5c9acda6ff1687367c80a3609"
+      },
+      "logSha256": "62109e9111573104b3e92473348b08a3cf62dec5c9acda6ff1687367c80a3609",
+      "inputs": {
+        "path": "docs/evidence/step-4a-f3-remediation-v3/sdk-heartbeat.inputs.sha256",
+        "sha256": "49abfdf07505ccd142d85074a4bdc96288eaf1d9124c7199a2c9e99e94490305"
+      },
+      "inputsSha256": "49abfdf07505ccd142d85074a4bdc96288eaf1d9124c7199a2c9e99e94490305",
+      "environment": {
+        "NODE_ENV": "test",
+        "FIREBASE_PROJECT_ID": "demo-reztro-f3-v3-sdk",
+        "FIRESTORE_EMULATOR_HOST": "127.0.0.1:28085"
+      },
+      "checkpoint": {
+        "path": "docs/evidence/step-4a-f3-remediation-v3/sdk-heartbeat.json",
+        "sha256": "a79221e1d9fd2b9c17df3f279f4d7c8bbb5c113b2b6f50377a256c827e849539"
+      },
+      "differencesFromClosingSource": []
+    },
+    "transport": {
+      "startedAt": "2026-12-12T09:37:15.732091+05:30",
+      "finishedAt": "2026-12-12T09:37:17.951542+05:30",
+      "cwd": "frontend",
+      "command": [
+        "node",
+        "--test",
+        "test/security-transport.test.cjs"
+      ],
+      "exit": 0,
+      "counts": {
+        "tests": 83,
+        "pass": 83,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "log": {
+        "path": "docs/evidence/step-4a-f3-remediation-v3/transport.log",
+        "sha256": "1596a14a5a377f4ff28da9938b24cebc803524d02adb69ae966a4ff24f503d2a"
+      },
+      "logSha256": "1596a14a5a377f4ff28da9938b24cebc803524d02adb69ae966a4ff24f503d2a",
+      "inputs": {
+        "path": "docs/evidence/step-4a-f3-remediation-v3/transport.inputs.sha256",
+        "sha256": "24a80f296f4e1c28be9f1aac0b334db096eeaa2343c20eedc781d975c86379d5"
+      },
+      "inputsSha256": "24a80f296f4e1c28be9f1aac0b334db096eeaa2343c20eedc781d975c86379d5",
+      "checkpoint": {
+        "path": "docs/evidence/step-4a-f3-remediation-v3/transport.json",
+        "sha256": "63cd767c6e2a19832f7e2de1cc6292e2ed9a80441dea51cbbb7ff4c17fdbece3"
+      },
+      "differencesFromClosingSource": []
+    },
+    "types": {
+      "startedAt": "2026-12-12T09:37:27.263925+05:30",
+      "finishedAt": "2026-12-12T09:37:45.730684+05:30",
+      "cwd": "frontend",
+      "command": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "npm.cmd",
+        "run",
+        "typecheck:baseline"
+      ],
+      "exit": 0,
+      "counts": {
+        "tests": null,
+        "pass": null,
+        "fail": null,
+        "skipped": null,
+        "cancelled": null
+      },
+      "log": {
+        "path": "docs/evidence/step-4a-f3-remediation-v3/types.log",
+        "sha256": "333b6e56967bf09dd6627a9ef1a09fc88a3374cbcb4ada2f3fec5aa07be380b5"
+      },
+      "logSha256": "333b6e56967bf09dd6627a9ef1a09fc88a3374cbcb4ada2f3fec5aa07be380b5",
+      "inputs": {
+        "path": "docs/evidence/step-4a-f3-remediation-v3/types.inputs.sha256",
+        "sha256": "24a80f296f4e1c28be9f1aac0b334db096eeaa2343c20eedc781d975c86379d5"
+      },
+      "inputsSha256": "24a80f296f4e1c28be9f1aac0b334db096eeaa2343c20eedc781d975c86379d5",
+      "checkpoint": {
+        "path": "docs/evidence/step-4a-f3-remediation-v3/types.json",
+        "sha256": "e65515d3e6c740a11bc9198e380bd75638911e9380f035004a084d0d2a767756"
+      },
+      "differencesFromClosingSource": []
+    }
+  },
+  "required": {
+    "transport": 83,
+    "frontend": 123,
+    "malformed-browser": 8,
+    "original-conflict": 7,
+    "expanded-refusals": 9,
+    "recovery-browser": 12,
+    "presence-browser": 9,
+    "five-app-browser": 49,
+    "recovery-expiry": 3,
+    "sdk-heartbeat": 1,
+    "build": null,
+    "types": null,
+    "inventory": null
+  },
+  "pending": [],
+  "nonpassing": [],
+  "browserRedObservations": [
+    {
+      "scenario": "missing scope",
+      "actualServerStatus": 400,
+      "actualServerScope": "operation",
+      "deliveredStatusPresent": true,
+      "deliveredScope": null,
+      "clientDisconnects": 1,
+      "serverDisconnects": 0,
+      "handshakes": 1,
+      "joined": 1,
+      "verifiedApplications": [
+        "staff-dashboard"
+      ],
+      "orderUnchanged": true,
+      "authenticatedSessionUnchanged": true,
+      "replayed": 0
+    },
+    {
+      "scenario": "unknown scope",
+      "actualServerStatus": 400,
+      "actualServerScope": "operation",
+      "deliveredStatusPresent": true,
+      "deliveredScope": "unclassified-test-response",
+      "clientDisconnects": 1,
+      "serverDisconnects": 0,
+      "handshakes": 1,
+      "joined": 1,
+      "verifiedApplications": [
+        "staff-dashboard"
+      ],
+      "orderUnchanged": true,
+      "authenticatedSessionUnchanged": true,
+      "replayed": 0
+    },
+    {
+      "scenario": "operation scope with missing status",
+      "actualServerStatus": 400,
+      "actualServerScope": "operation",
+      "deliveredStatusPresent": false,
+      "deliveredScope": "operation",
+      "clientDisconnects": 0,
+      "serverDisconnects": 0,
+      "handshakes": 1,
+      "joined": 1,
+      "verifiedApplications": [
+        "staff-dashboard",
+        "kitchen"
+      ],
+      "orderUnchanged": true,
+      "authenticatedSessionUnchanged": true,
+      "replayed": 0
+    }
+  ],
+  "browserGreenObservations": [
+    {
+      "scenario": "missing scope",
+      "actualServerStatus": 400,
+      "actualServerScope": "operation",
+      "deliveredStatusPresent": true,
+      "deliveredScope": null,
+      "clientDisconnects": 1,
+      "serverDisconnects": 0,
+      "handshakes": 1,
+      "joined": 1,
+      "verifiedApplications": [
+        "staff-dashboard"
+      ],
+      "orderUnchanged": true,
+      "authenticatedSessionUnchanged": true,
+      "replayed": 0
+    },
+    {
+      "scenario": "unknown scope",
+      "actualServerStatus": 400,
+      "actualServerScope": "operation",
+      "deliveredStatusPresent": true,
+      "deliveredScope": "unclassified-test-response",
+      "clientDisconnects": 1,
+      "serverDisconnects": 0,
+      "handshakes": 1,
+      "joined": 1,
+      "verifiedApplications": [
+        "staff-dashboard"
+      ],
+      "orderUnchanged": true,
+      "authenticatedSessionUnchanged": true,
+      "replayed": 0
+    },
+    {
+      "scenario": "operation scope with missing status",
+      "actualServerStatus": 400,
+      "actualServerScope": "operation",
+      "deliveredStatusPresent": false,
+      "deliveredScope": "operation",
+      "clientDisconnects": 1,
+      "serverDisconnects": 0,
+      "handshakes": 1,
+      "joined": 1,
+      "verifiedApplications": [
+        "staff-dashboard"
+      ],
+      "orderUnchanged": true,
+      "authenticatedSessionUnchanged": true,
+      "replayed": 0
+    }
+  ],
+  "recoveryMilliseconds": [
+    {
+      "application": "kitchen",
+      "fault": "handshake",
+      "milliseconds": 4484
+    },
+    {
+      "application": "staff-dashboard",
+      "fault": "handshake",
+      "milliseconds": 2247
+    },
+    {
+      "application": "kitchen",
+      "fault": "auth-http",
+      "milliseconds": 1852
+    },
+    {
+      "application": "kitchen",
+      "fault": "server-http",
+      "milliseconds": 3460
+    },
+    {
+      "application": "staff-dashboard",
+      "fault": "room",
+      "milliseconds": 2605
+    },
+    {
+      "application": "staff-dashboard",
+      "fault": "revalidation",
+      "milliseconds": 2267
+    }
+  ],
+  "reusedBackend": {
+    "unit": {
+      "origin": "developer",
+      "sourceLedger": {
+        "path": "docs/evidence/step-4a-f3-remediation-v2/verification.json",
+        "sha256": "ddb46a9da26ae112b60bf958ec9c67328a3402a963f673956548e12ba2609f62"
+      },
+      "command": [
+        "node",
+        "scripts/run-tests.cjs"
+      ],
+      "counts": {
+        "tests": 72,
+        "pass": 72,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "exit": 0,
+      "inputs": {
+        "path": "docs/evidence/step-4a-f3-remediation-v2/unit.inputs.sha256",
+        "sha256": "ec16c80a738ac2a01d7846bdfbfc32e1997808605c004878842362433167946f"
+      },
+      "log": {
+        "path": "docs/evidence/step-4a-f3-remediation-v2/unit.log",
+        "sha256": "f2e148e4a436dce36e214fc4941d00e724294e5ff6b217820a2d3cb9f9e9523b"
+      },
+      "recordedInputs": 166,
+      "matchingInputs": 164,
+      "nonconsumedChangedPaths": [
+        "frontend/src/utils/secureSocket.ts",
+        "frontend/test/security-transport.test.cjs"
+      ],
+      "justification": "The explicit backend runner loads Node backend tests only. It does not compile the frontend transport or load its unit test. The full mode excludes the baseline test and loads neither inventory artifact. The fresh V3 inventory check verified the current generated inventory."
+    },
+    "full": {
+      "origin": "developer",
+      "sourceLedger": {
+        "path": "docs/evidence/step-4a-f3-remediation-v2/verification.json",
+        "sha256": "ddb46a9da26ae112b60bf958ec9c67328a3402a963f673956548e12ba2609f62"
+      },
+      "command": [
+        "node",
+        "scripts/run-emulator.cjs"
+      ],
+      "counts": {
+        "tests": 407,
+        "pass": 407,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "exit": 0,
+      "inputs": {
+        "path": "docs/evidence/step-4a-f3-remediation-v2/full.inputs.sha256",
+        "sha256": "8f94ca26643796d81a577b17df9837cbd98869b1aff39ebc5f8f1a5360c1ef36"
+      },
+      "log": {
+        "path": "docs/evidence/step-4a-f3-remediation-v2/full.log",
+        "sha256": "7e89b9eece72edecb59dc71ba192a4a3fc09ae884b5966f2b1fc399e4c79786a"
+      },
+      "recordedInputs": 166,
+      "matchingInputs": 162,
+      "nonconsumedChangedPaths": [
+        "P0_ROUTE_EVENT_INVENTORY.md",
+        "docs/route-event-inventory.json",
+        "frontend/src/utils/secureSocket.ts",
+        "frontend/test/security-transport.test.cjs"
+      ],
+      "justification": "The explicit backend runner loads Node backend tests only. It does not compile the frontend transport or load its unit test. The full mode excludes the baseline test and loads neither inventory artifact. The fresh V3 inventory check verified the current generated inventory."
+    },
+    "socket": {
+      "origin": "independent",
+      "sourceLedger": {
+        "path": "docs/evidence/step-4a-f3-independent-reacceptance-v2/verification.json",
+        "sha256": "3d1bb6b56a2ade667d95beb2246c1e4c3d97a157f42b2bdd2d299c2e0b22fd10"
+      },
+      "command": [
+        "node",
+        "scripts/run-emulator.cjs",
+        "--socket"
+      ],
+      "counts": {
+        "tests": 39,
+        "pass": 39,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "exit": 0,
+      "inputs": {
+        "path": "docs/evidence/step-4a-f3-independent-reacceptance-v2/socket.inputs.sha256",
+        "sha256": "ec16c80a738ac2a01d7846bdfbfc32e1997808605c004878842362433167946f"
+      },
+      "log": {
+        "path": "docs/evidence/step-4a-f3-independent-reacceptance-v2/socket.log",
+        "sha256": "7e4dd3c373a4d3dccde89816a9230720ce8b14914d1fc2f0b55327f1cd7cb7ae"
+      },
+      "recordedInputs": 166,
+      "matchingInputs": 164,
+      "nonconsumedChangedPaths": [
+        "frontend/src/utils/secureSocket.ts",
+        "frontend/test/security-transport.test.cjs"
+      ],
+      "justification": "The explicit backend runner loads Node backend tests only. It does not compile the frontend transport or load its unit test. The full mode excludes the baseline test and loads neither inventory artifact. The fresh V3 inventory check verified the current generated inventory."
+    }
+  },
+  "independentClosureOutstanding": [
+    "Backend baseline units",
+    "Complete Firestore"
+  ],
+  "matrix": {
+    "path": "docs/evidence/step-4a-f3-remediation-v3/error-disposition.md",
+    "sha256": "3591c12011ec7fb94be7da7601ff111735c97824192437f02e8aaabc254dfa4e"
+  },
+  "screenshots": [
+    {
+      "path": "docs/evidence/step-4a-f3-remediation-v3/screenshots/expanded-refusals/combined-presence-after-scoped-refusals.png",
+      "sha256": "84ccb693c4d940c94f7891a2903de7f1ed4cd650bcd899269ea4bd270413b20b"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-remediation-v3/screenshots/five-app-browser/f1-admin-alias.png",
+      "sha256": "fc47cee08d946f042c7ff94d6ba5ab81be960ace60d0cfe6302697553d8f774c"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-remediation-v3/screenshots/five-app-browser/f1-kitchen-alias.png",
+      "sha256": "b792f4825c370ef3a5383a1f6b3a78ec048169942a1adc1cd0cd5849bc53fb91"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-remediation-v3/screenshots/five-app-browser/f1-platform-alias.png",
+      "sha256": "5fb3ad8e78f25998a17202e94e11d322850a445c96c316801096cb60ec34ace4"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-remediation-v3/screenshots/five-app-browser/f1-staff-dashboard-alias.png",
+      "sha256": "d7614e36c40d448da8a60138ee95b82eb29f63e1b91587b31e3a20da29981400"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-remediation-v3/screenshots/malformed-browser/f1-kitchen-alias.png",
+      "sha256": "723a4b925fcd16510fbe9662bb6b8e5c57e808034b56fe5db2e987dae7fbeda3"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-remediation-v3/screenshots/original-conflict/f1-kitchen-alias.png",
+      "sha256": "d747e939a30a7108a7adb0ec368505115ed0ef74d2a46c4f89f8c4a42632e12b"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-remediation-v3/screenshots/presence-browser/presence-both.png",
+      "sha256": "4059cf93ae3382ca35f16c091362178336555ca2407ed36ecca9b5d9ffcf87b9"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-remediation-v3/screenshots/presence-browser/presence-unavailable.png",
+      "sha256": "03fcc1e3add21253ea43b0e4635be71431a4838cd761a3a18a7a7a47deb8aa3a"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-remediation-v3/screenshots/recovery-browser/kitchen-auth-http-recovered.png",
+      "sha256": "02be25b1a39d294f0009f78c531a71cccdc662d229ed6a24cc6c123029b9b45a"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-remediation-v3/screenshots/recovery-browser/kitchen-handshake-recovered.png",
+      "sha256": "02be25b1a39d294f0009f78c531a71cccdc662d229ed6a24cc6c123029b9b45a"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-remediation-v3/screenshots/recovery-browser/kitchen-server-http-recovered.png",
+      "sha256": "02be25b1a39d294f0009f78c531a71cccdc662d229ed6a24cc6c123029b9b45a"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-remediation-v3/screenshots/recovery-browser/staff-dashboard-handshake-recovered.png",
+      "sha256": "02be25b1a39d294f0009f78c531a71cccdc662d229ed6a24cc6c123029b9b45a"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-remediation-v3/screenshots/recovery-browser/staff-dashboard-revalidation-recovered.png",
+      "sha256": "02be25b1a39d294f0009f78c531a71cccdc662d229ed6a24cc6c123029b9b45a"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-remediation-v3/screenshots/recovery-browser/staff-dashboard-room-recovered.png",
+      "sha256": "02be25b1a39d294f0009f78c531a71cccdc662d229ed6a24cc6c123029b9b45a"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-remediation-v3/screenshots/red-malformed-browser/malformed-error-kept-kitchen-online.png",
+      "sha256": "d276ed4ebcb61971d3013946078710d993ac1474651af535d7bdd5cbad121611"
+    }
+  ],
+  "preliminaryVerification": {
+    "typescriptES2022Method": {
+      "log": {
+        "path": "docs/evidence/step-4a-f3-remediation-v3/types-pre-es2020.log",
+        "sha256": "a46b8c7dc73dc8d1d6503fc284d9a2d47237ce5110708b51327be1956616514a"
+      },
+      "exit": 1,
+      "classification": "The project targets ES2020. Replaced Object.hasOwn with an ES2020-compatible own-property check."
+    },
+    "browserFirstGreenRun": {
+      "log": {
+        "path": "docs/evidence/step-4a-f3-remediation-v3/malformed-browser-pre-es2020.log",
+        "sha256": "03a61b94659c3cb65c86368aadee6f3a45ce8e72af317d5b4a650f2a903c718e"
+      },
+      "fingerprint": "f3c302c9b4faeba2eff52ca7e9f3adde39b2828641d326b90cd280e2eebda333",
+      "classification": "Passed on the earlier syntax. The exact final source was verified separately."
+    }
+  },
+  "portAndProcessShutdown": {
+    "observedAt": "2026-12-12T09:43:56.297+05:30",
+    "reviewPorts": [
+      28085,
+      29150,
+      24400,
+      24500,
+      38085,
+      39150,
+      34400,
+      34500
+    ],
+    "reviewListeners": [],
+    "matchingGuardedProcesses": [],
+    "ownerListeners": [
+      "TCP    0.0.0.0:5173           0.0.0.0:0              LISTENING       34548",
+      "TCP    127.0.0.1:5000         0.0.0.0:0              LISTENING       32924",
+      "TCP    127.0.0.1:8085         0.0.0.0:0              LISTENING       8656",
+      "TCP    127.0.0.1:9150         0.0.0.0:0              LISTENING       8656"
+    ],
+    "ownerPortsAndPidsMatch": true,
+    "inspections": [
+      "netstat -ano -p tcp",
+      "Get-CimInstance Win32_Process matching names and PIDs"
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "startedAt": "2026-12-11T15:29:43.408947+05:30",
+  "finishedAt": "2026-12-11T15:29:49.044807+05:30",
+  "cwd": "backend",
+  "command": [
+    "node",
+    "scripts/run-tests.cjs"
+  ],
+  "firestore": null,
+  "exit": 0,
+  "counts": {
+    "tests": 72,
+    "pass": 72,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "log": "backend/node_modules/.cache/reztro-4a-f2-employee-presence/unit.log",
+  "logSha256": "b971e2d4bcc9c3df34d6dc41a710076f42d556a141ee9dab841a78515b96843c",
+  "inputs": "backend/node_modules/.cache/reztro-4a-f2-employee-presence/unit.inputs.sha256",
+  "inputsSha256": "eb96219cbc78cb91de3c23844c919e9c4143b5b47e310cfb888dabbbdbd67e4e",
+  "isolatedListenersAfter": []
+}

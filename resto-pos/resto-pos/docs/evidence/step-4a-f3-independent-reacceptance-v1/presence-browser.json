@@ -1,0 +1,24 @@
+{
+  "startedAt": "2026-12-11T20:24:20.758013+05:30",
+  "finishedAt": "2026-12-11T20:26:59.182852+05:30",
+  "cwd": "backend",
+  "command": [
+    "node",
+    "scripts/run-emulator.cjs",
+    "--presence-browser"
+  ],
+  "firestore": "127.0.0.1:18085",
+  "exit": 0,
+  "counts": {
+    "tests": 9,
+    "pass": 9,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "log": "docs/evidence/step-4a-f3-independent-reacceptance-v1/presence-browser.log",
+  "logSha256": "4b4b377ce29f90ddd5d79f8fef82f73b94e69535315dc0e84ab7a04d7010f64f",
+  "inputs": "docs/evidence/step-4a-f3-independent-reacceptance-v1/presence-browser.inputs.sha256",
+  "inputsSha256": "88ee5a459bb9c31d28b3f7c5dfcad33a64c9fb72999107ffecd2fb188883475a",
+  "isolatedListenersAfter": []
+}

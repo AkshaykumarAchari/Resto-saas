@@ -1,0 +1,16 @@
+.staff-container { display: flex; flex-direction: column; gap: 20px; padding: 24px; background: var(--bg-main, #f9f4f0); min-height: 100vh; color: var(--text-main, #131313); }
+.staff-tabs { display: flex; gap: 25px; border-bottom: 1px solid var(--border); padding-bottom: 1px; }
+.staff-tab-btn { background: transparent; border: none; color: var(--text-muted); font-size: 14px; font-weight: 600; padding: 10px 0; cursor: pointer; position: relative; }
+.staff-tab-btn.active { color: var(--accent-orange, #ff6d22); }
+.staff-tab-btn.active::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 100%; height: 2px; background-color: var(--accent-orange); }
+.staff-card { background: var(--bg-card, #fff); border-radius: 12px; padding: 24px; border: 1px solid var(--border); box-shadow: 0 2px 4px rgba(0,0,0,0.02); }
+.staff-form-row { display: flex; gap: 15px; flex-wrap: wrap; margin-bottom: 15px; }
+.staff-input-group { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 150px; }
+.staff-input-group label { font-size: 11px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; }
+.staff-input { padding: 10px; border-radius: 6px; border: 1px solid var(--border); font-size: 13px; width: 100%; box-sizing: border-box; outline: none; background: var(--bg-main); }
+.staff-btn { background: var(--accent-orange); color: #fff; border: none; padding: 10px 16px; border-radius: 6px; font-weight: 700; cursor: pointer; white-space: nowrap; height: 38px; align-self: flex-end; }
+.staff-table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; }
+.staff-table th { background: var(--bg-main); color: var(--text-muted); padding: 12px; font-weight: 600; border-bottom: 1px solid var(--border); }
+.staff-table td { padding: 12px; border-bottom: 1px solid var(--border); }
+.pill-active { background: #dcfce7; color: #16a34a; padding: 4px 8px; border-radius: 4px; font-size: 10px; font-weight: 700; }
+.pill-inactive { background: #f3f4f6; color: #6b7280; padding: 4px 8px; border-radius: 4px; font-size: 10px; font-weight: 700; }

@@ -1,0 +1,23 @@
+{
+  "start": "2026-12-12T18:26:10.003707+05:30",
+  "end": "2026-12-12T18:27:25.407391+05:30",
+  "cwd": "backend",
+  "command": [
+    "node",
+    "scripts/check-syntax.cjs"
+  ],
+  "exit": 0,
+  "firestore": null,
+  "listenersAfter": [],
+  "counts": {
+    "tests": null,
+    "pass": null,
+    "fail": null,
+    "skipped": null,
+    "cancelled": null
+  },
+  "log": "docs/evidence/step-4b-01-r1/syntax-final.log",
+  "logSha256": "ff47b05536279ea154c25e3c830dc64c062860d2be8d0d925c7b6c130aa97d10",
+  "inputs": "docs/evidence/step-4b-01-r1/syntax-final.inputs.sha256",
+  "inputsSha256": "4c22aca9a7ef8ed94006b0ef7879c12775908a22cd2757111b571080786980b8"
+}

@@ -1,0 +1,23 @@
+{
+  "startedAt": "2026-12-11T20:19:56.625533+05:30",
+  "finishedAt": "2026-12-11T20:20:10.414419+05:30",
+  "command": [
+    "node",
+    "docs\\evidence\\step-4a-f3-independent-reacceptance-v1\\recovery-expiry.cjs"
+  ],
+  "exit": 0,
+  "counts": {
+    "tests": 3,
+    "pass": 3,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "log": "docs/evidence/step-4a-f3-independent-reacceptance-v1/recovery-expiry.log",
+  "sha256": "e6acca8583b7140c11c47ca6567719e19389719e0fcf355e748ae7490857ec93",
+  "fingerprints": "docs/evidence/step-4a-f3-independent-reacceptance-v1/recovery-expiry.inputs.sha256",
+  "fingerprintSha256": "5ce55c01198a983750543072a73a7ece6cfa992d348e6a601b047c816a9457df",
+  "guardListenersAfter": [],
+  "ownerListenersBefore": [],
+  "ownerListenersAfter": []
+}

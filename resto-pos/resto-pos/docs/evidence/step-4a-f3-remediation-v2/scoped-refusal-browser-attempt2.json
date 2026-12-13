@@ -1,0 +1,23 @@
+{
+  "startedAt": "2026-12-11T20:58:38.775110+05:30",
+  "finishedAt": "2026-12-11T20:59:52.702636+05:30",
+  "command": [
+    "node",
+    "docs\\evidence\\step-4a-f3-remediation-v2\\scoped-refusal-browser.cjs"
+  ],
+  "exit": 1,
+  "counts": {
+    "tests": 7,
+    "pass": 5,
+    "fail": 2,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "log": "docs/evidence/step-4a-f3-remediation-v2/scoped-refusal-browser.log",
+  "sha256": "5dbfc86b420dd04cbdafedbcea06373a212fa6d449b60a10778e70e373fe420e",
+  "fingerprints": "docs/evidence/step-4a-f3-remediation-v2/scoped-refusal-browser.inputs.sha256",
+  "fingerprintSha256": "03b5bcd62c713b8aed7ab7d63f4a4080cf34faa370546d968c0e8f67296f4f0b",
+  "guardListenersAfter": [],
+  "ownerListenersBefore": [],
+  "ownerListenersAfter": []
+}

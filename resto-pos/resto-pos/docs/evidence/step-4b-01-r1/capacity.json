@@ -1,0 +1,23 @@
+{
+  "start": "2026-12-12T18:27:08.282016+05:30",
+  "end": "2026-12-12T18:27:55.023026+05:30",
+  "cwd": ".",
+  "command": [
+    "node",
+    "docs\\evidence\\step-4b-01-r1\\capacity-lane.cjs"
+  ],
+  "exit": 0,
+  "firestore": "127.0.0.1:58085",
+  "listenersAfter": [],
+  "counts": {
+    "tests": 2,
+    "pass": 2,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "log": "docs/evidence/step-4b-01-r1/capacity.log",
+  "logSha256": "75dc15f9b775e60b1e219e6a4bd8ac98b477b41955d5245e652176dde1f15ea3",
+  "inputs": "docs/evidence/step-4b-01-r1/capacity.inputs.sha256",
+  "inputsSha256": "8f7a1f43d40749a9afc83ddb5965a3691bafe7a64e2419fc6dc20cff742cb08e"
+}

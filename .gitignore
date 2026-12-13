@@ -1,0 +1,35 @@
+﻿**/node_modules/
+**/dist/
+**/coverage/
+**/.env
+**/.env.*
+!**/.env.example
+**/*service-account*.json
+**/*service_account*.json
+**/*serviceAccount*.json
+**/*firebase-adminsdk*.json
+**/*credentials*.json
+**/credentials/
+**/*.pem
+**/*.key
+**/*.p12
+**/*.pfx
+**/*.log
+**/logs/
+**/.firebase/
+**/emulator-data/
+**/firebase-export-*/
+**/firestore_export/
+**/.cache/
+**/.vite/
+**/__pycache__/
+**/*.pyc
+**/tmp/
+**/temp/
+**/*.tmp
+**/*.temp
+**/*.tsbuildinfo
+**/.DS_Store
+**/Thumbs.db
+saas - company platform login.md
+resto-pos/saas - company platform login.md

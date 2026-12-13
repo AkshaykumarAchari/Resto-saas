@@ -1,0 +1,56 @@
+{
+  "P0_ROUTE_EVENT_INVENTORY.md": {
+    "beforeCRLF": 240,
+    "afterCRLF": 242,
+    "addedLines": 164,
+    "removedLines": 162
+  },
+  "backend/security-policy.js": {
+    "beforeCRLF": 0,
+    "afterCRLF": 0,
+    "addedLines": 7,
+    "removedLines": 4
+  },
+  "backend/server.js": {
+    "beforeCRLF": 3369,
+    "afterCRLF": 0,
+    "addedLines": 13,
+    "removedLines": 1
+  },
+  "backend/test/baseline.test.cjs": {
+    "beforeCRLF": 0,
+    "afterCRLF": 467,
+    "addedLines": 4,
+    "removedLines": 2
+  },
+  "backend/test/frontend-security.test.cjs": {
+    "beforeCRLF": 0,
+    "afterCRLF": 1642,
+    "addedLines": 3,
+    "removedLines": 3
+  },
+  "docs/route-event-inventory.json": {
+    "beforeCRLF": 1869,
+    "afterCRLF": 1887,
+    "addedLines": 218,
+    "removedLines": 200
+  },
+  "firestore.indexes.json": {
+    "beforeCRLF": 0,
+    "afterCRLF": 0,
+    "addedLines": 8,
+    "removedLines": 0
+  },
+  "frontend/src/pages/kitchen/KitchenApp.tsx": {
+    "beforeCRLF": 0,
+    "afterCRLF": 1233,
+    "addedLines": 116,
+    "removedLines": 48
+  },
+  "frontend/src/pages/kitchen/kitchen.css": {
+    "beforeCRLF": 0,
+    "afterCRLF": 1931,
+    "addedLines": 12,
+    "removedLines": 0
+  }
+}

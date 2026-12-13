@@ -1,0 +1,38 @@
+{
+  "ledger": {
+    "path": "docs/evidence/step-4a-f3-independent-reacceptance-v2/verification.json",
+    "sha256": "3d1bb6b56a2ade667d95beb2246c1e4c3d97a157f42b2bdd2d299c2e0b22fd10"
+  },
+  "command": [
+    "node",
+    "scripts/run-emulator.cjs",
+    "--socket"
+  ],
+  "counts": {
+    "tests": 39,
+    "pass": 39,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "exit": 0,
+  "log": {
+    "path": "docs/evidence/step-4a-f3-independent-reacceptance-v2/socket.log",
+    "sha256": "7e4dd3c373a4d3dccde89816a9230720ce8b14914d1fc2f0b55327f1cd7cb7ae"
+  },
+  "inputs": {
+    "path": "docs/evidence/step-4a-f3-independent-reacceptance-v2/socket.inputs.sha256",
+    "sha256": "ec16c80a738ac2a01d7846bdfbfc32e1997808605c004878842362433167946f"
+  },
+  "checkpoint": {
+    "path": "docs/evidence/step-4a-f3-independent-reacceptance-v2/socket.json",
+    "sha256": "c015ac12007af1c98dfffab1f38aa413dccd24b0e1ef6489629f899b10380431"
+  },
+  "recordedInputs": 166,
+  "matches": 164,
+  "unconsumedDifferencePaths": [
+    "frontend/src/utils/secureSocket.ts",
+    "frontend/test/security-transport.test.cjs"
+  ],
+  "applicability": "The unchanged --socket selector starts only backend/test/socket-security.test.cjs under the Node guard. It loads the unchanged backend runtime, socket.io-client package (not the frontend wrapper), original fixtures, package lock, emulator runner, rules and indexes. The only differences in the broad fingerprint are frontend implementation and tests excluded by this runner. V3 complete Firestore also includes the same backend Socket.IO test file."
+}

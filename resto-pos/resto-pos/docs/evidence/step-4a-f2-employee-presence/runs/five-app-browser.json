@@ -1,0 +1,24 @@
+{
+  "startedAt": "2026-12-11T16:04:58.615267+05:30",
+  "finishedAt": "2026-12-11T16:08:23.850076+05:30",
+  "cwd": "backend",
+  "command": [
+    "node",
+    "scripts/run-emulator.cjs",
+    "--browser"
+  ],
+  "firestore": "127.0.0.1:18085",
+  "exit": 0,
+  "counts": {
+    "tests": 49,
+    "pass": 49,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "log": "backend/node_modules/.cache/reztro-4a-f2-employee-presence/five-app-browser.log",
+  "logSha256": "4a5f9371cbc7120421077a6668452b251a9b347138f57e10b49972ae77128184",
+  "inputs": "backend/node_modules/.cache/reztro-4a-f2-employee-presence/five-app-browser.inputs.sha256",
+  "inputsSha256": "0f958ff6ef240c066cc84f88142503dbb62d41d7984ad0b1dd4d2ec5af912608",
+  "isolatedListenersAfter": []
+}

@@ -1,0 +1,25 @@
+{
+  "startedAt": "2026-12-12T10:53:46.774482+05:30",
+  "finishedAt": "2026-12-12T10:54:02.313077+05:30",
+  "cwd": "frontend",
+  "command": [
+    "cmd.exe",
+    "/d",
+    "/c",
+    "npm.cmd",
+    "run",
+    "build:verify"
+  ],
+  "exit": 0,
+  "counts": {
+    "tests": null,
+    "pass": null,
+    "fail": null,
+    "skipped": null,
+    "cancelled": null
+  },
+  "log": "docs/evidence/step-4b-00/build.log",
+  "logSha256": "23ef154219955039b20250164b25fb31d22ad0f2d485e37d0bb9372790ae4293",
+  "inputs": "docs/evidence/step-4b-00/build.inputs.sha256",
+  "inputsSha256": "24a80f296f4e1c28be9f1aac0b334db096eeaa2343c20eedc781d975c86379d5"
+}

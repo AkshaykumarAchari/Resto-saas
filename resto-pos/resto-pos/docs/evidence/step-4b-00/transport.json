@@ -1,0 +1,22 @@
+{
+  "startedAt": "2026-12-12T10:53:51.328381+05:30",
+  "finishedAt": "2026-12-12T10:53:53.886029+05:30",
+  "cwd": "frontend",
+  "command": [
+    "node",
+    "--test",
+    "test/security-transport.test.cjs"
+  ],
+  "exit": 0,
+  "counts": {
+    "tests": 83,
+    "pass": 83,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "log": "docs/evidence/step-4b-00/transport.log",
+  "logSha256": "dc5d4b3da30bcf0e4500532904b062fb847022c24d4d2b625ef3c1d76a936209",
+  "inputs": "docs/evidence/step-4b-00/transport.inputs.sha256",
+  "inputsSha256": "24a80f296f4e1c28be9f1aac0b334db096eeaa2343c20eedc781d975c86379d5"
+}

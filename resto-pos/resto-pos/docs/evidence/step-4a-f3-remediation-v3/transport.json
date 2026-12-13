@@ -1,0 +1,22 @@
+{
+  "startedAt": "2026-12-12T09:37:15.732091+05:30",
+  "finishedAt": "2026-12-12T09:37:17.951542+05:30",
+  "cwd": "frontend",
+  "command": [
+    "node",
+    "--test",
+    "test/security-transport.test.cjs"
+  ],
+  "exit": 0,
+  "counts": {
+    "tests": 83,
+    "pass": 83,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "log": "docs/evidence/step-4a-f3-remediation-v3/transport.log",
+  "logSha256": "1596a14a5a377f4ff28da9938b24cebc803524d02adb69ae966a4ff24f503d2a",
+  "inputs": "docs/evidence/step-4a-f3-remediation-v3/transport.inputs.sha256",
+  "inputsSha256": "24a80f296f4e1c28be9f1aac0b334db096eeaa2343c20eedc781d975c86379d5"
+}

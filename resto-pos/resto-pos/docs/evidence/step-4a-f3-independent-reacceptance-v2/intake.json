@@ -1,0 +1,19 @@
+{
+  "submittedManifestSha256": "27e118730395c18c5a486332efe8e5b685465516f3117ca996669502c4f56d09",
+  "runtimeSourceManifestSha256": "79de3f518572978073fb098d06d398e692886bdb540c0c1fc922711829ad845e",
+  "protectedManifestSha256": "bb1faf5101a261a9efc2a9644b645ee1d08f7547684b194fd13f9dc90dc2df42",
+  "candidateMatches": 752,
+  "unchangedInherited": 515,
+  "changedInherited": [
+    "P0_ROUTE_EVENT_INVENTORY.md",
+    "backend/security-realtime.js",
+    "backend/test/socket-security.test.cjs",
+    "docs/route-event-inventory.json",
+    "frontend/src/utils/secureSocket.ts",
+    "frontend/test/security-transport.test.cjs"
+  ],
+  "added": 231,
+  "missing": 0,
+  "protectedMatches": 51,
+  "observedAt": "2026-12-11T21:40:34.814084+05:30"
+}

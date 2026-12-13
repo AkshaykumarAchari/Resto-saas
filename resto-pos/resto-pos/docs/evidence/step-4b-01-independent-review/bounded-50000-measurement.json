@@ -1,0 +1,12 @@
+{
+  "corpus": 50000,
+  "requestCount": 24,
+  "dataQueries": 24,
+  "documentReads": 1728,
+  "authorityDocLookups": 288,
+  "firstRequestMs": 1726,
+  "elapsedMs": 22178,
+  "displayedRows": 0,
+  "heapDelta": -107250456,
+  "rssDelta": -177475584
+}

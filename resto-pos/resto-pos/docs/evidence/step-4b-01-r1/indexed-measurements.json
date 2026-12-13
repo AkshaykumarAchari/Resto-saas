@@ -1,0 +1,32 @@
+{
+  "capacity": {
+    "tenants": 2,
+    "concurrentHistoryRequests": 4,
+    "cancelled": 1,
+    "overloadStatus": 429,
+    "retryStatus": 200,
+    "withoutHistory": {
+      "order": 484,
+      "socketOrder": 543,
+      "active": 249,
+      "activeDocumentReads": 14,
+      "start": 638,
+      "advance": 604,
+      "ready": 510,
+      "clear": 424,
+      "receipt": 205
+    },
+    "underHistory": {
+      "order": 474,
+      "socketOrder": 526,
+      "active": 260,
+      "activeDocumentReads": 15,
+      "start": 588,
+      "advance": 518,
+      "ready": 494,
+      "clear": 351,
+      "receipt": 151
+    },
+    "concurrentWriterVerified": 94
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "name": "resto-pos-frontend",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:lan": "node ../scripts/dev-network.cjs",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit --pretty false",
+    "typecheck:baseline": "node scripts/check-type-baseline.cjs",
+    "test": "node --test test/*.test.cjs",
+    "build:verify": "npm run build && node scripts/verify-build.cjs"
+  },
+  "dependencies": {
+    "@react-oauth/google": "^0.13.5",
+    "browser-image-compression": "^2.0.2",
+    "cloudinary": "^2.10.0",
+    "exceljs": "^4.4.0",
+    "file-saver": "^2.0.5",
+    "firebase": "^12.13.0",
+    "lucide-react": "^1.14.0",
+    "multer": "^2.1.1",
+    "qrcode.react": "^4.2.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "socket.io-client": "^4.8.3",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.45",
+    "@types/react-dom": "^18.2.18",
+    "@vitejs/plugin-react": "^4.2.1",
+    "autoprefixer": "^10.4.19",
+    "playwright-core": "1.58.2",
+    "postcss": "^8.4.38",
+    "tailwindcss": "^3.4.1",
+    "typescript": "^5.2.2",
+    "vite": "^4.5.14"
+  },
+  "engines": {
+    "node": ">=24 <25 || >=26 <27"
+  }
+}

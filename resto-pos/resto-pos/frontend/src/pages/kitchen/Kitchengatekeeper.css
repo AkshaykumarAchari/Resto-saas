@@ -1,0 +1,256 @@
+/**
+ * KitchenGatekeeper.css — Staff Login / Pairing Screen
+ *
+ * Intentionally standalone: does NOT read from or write to kitchen.css's
+ * :root tokens, and uses a distinct `kgk-` class prefix. This screen can be
+ * restyled, swapped, or removed without ever touching the Kitchen Display
+ * System theme, and vice versa.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap');
+
+/* ── Locally-scoped tokens — live only inside .kgk-wrapper, never on :root ── */
+.kgk-wrapper {
+    --kgk-bg-main: #10131a;
+    --kgk-bg-card: #1a1d27;
+    --kgk-bg-input: #252933;
+    --kgk-bg-input-hover: #2e3240;
+
+    --kgk-text-main: #e4e6f2;
+    --kgk-text-muted: #8891a8;
+    --kgk-text-faint: #555d73;
+
+    --kgk-border-strong: #363c4e;
+
+    --kgk-accent-primary: #4d7fff;
+    --kgk-accent-primary-soft: rgba(77, 127, 255, 0.15);
+    --kgk-accent-primary-text: #aac4ff;
+    --kgk-accent-purple-soft: rgba(177, 138, 255, 0.18);
+    --kgk-accent-danger: #ff6b6b;
+
+    --kgk-radius-md: 8px;
+    --kgk-radius-lg: 12px;
+    --kgk-shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.65);
+
+    --kgk-sp2: 8px;
+    --kgk-sp3: 12px;
+    --kgk-sp4: 16px;
+    --kgk-sp5: 20px;
+    --kgk-sp6: 24px;
+    --kgk-sp8: 32px;
+
+    height: 100vh;
+    width: 100%;
+    background: var(--kgk-bg-main);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    box-sizing: border-box;
+}
+
+.kgk-wrapper *,
+.kgk-wrapper *::before,
+.kgk-wrapper *::after {
+    box-sizing: border-box;
+}
+
+/* ── Ambient background orbs (purely decorative) ── */
+.kgk-orb {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.kgk-orb--1 {
+    top: -110px;
+    left: -110px;
+    width: 420px;
+    height: 420px;
+    background: radial-gradient(circle, var(--kgk-accent-primary-soft) 0%, transparent 70%);
+}
+
+.kgk-orb--2 {
+    bottom: -130px;
+    right: -130px;
+    width: 480px;
+    height: 480px;
+    background: radial-gradient(circle, var(--kgk-accent-purple-soft) 0%, transparent 70%);
+}
+
+/* ── Layout ── */
+.kgk-main {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: var(--kgk-sp6);
+}
+
+.kgk-card {
+    width: 100%;
+    max-width: 420px;
+    background: var(--kgk-bg-card);
+    border: 1px solid var(--kgk-border-strong);
+    border-radius: var(--kgk-radius-lg);
+    padding: 25px;
+    box-shadow: var(--kgk-shadow-lg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.kgk-icon-container {
+    width: 64px;
+    height: 64px;
+    border-radius: 30%;
+    background: var(--kgk-accent-primary-soft);
+    border: 1px solid rgba(77, 127, 255, 0.25);
+    display: grid;
+    place-items: center;
+    margin-bottom: var(--kgk-sp5);
+    color: var(--kgk-accent-primary-text);
+}
+
+.kgk-title {
+    margin: 0 0 2px;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--kgk-text-main);
+    letter-spacing: -0.2px;
+    text-align: center;
+}
+
+.kgk-subtitle {
+    margin: 0 0 var(--kgk-sp6);
+    font-size: 13px;
+    color: var(--kgk-text-muted);
+    text-align: center;
+    line-height: 1.55;
+}
+
+/* ── Form ── */
+.kgk-form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: var(--kgk-sp4);
+}
+
+.kgk-input-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--kgk-sp2);
+}
+
+.kgk-input-group label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--kgk-text-muted);
+}
+
+.kgk-input {
+    width: 100%;
+    height: 42px;
+    padding: 0 var(--kgk-sp3);
+    border-radius: var(--kgk-radius-md);
+    border: 1px solid var(--kgk-border-strong);
+    background: var(--kgk-bg-input);
+    color: var(--kgk-text-main);
+    font-size: 14px;
+    font-weight: 500;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.15s, background 0.15s;
+}
+
+.kgk-input::placeholder {
+    color: var(--kgk-text-faint);
+}
+
+.kgk-input:focus-visible {
+    border-color: var(--kgk-accent-primary);
+    background: var(--kgk-bg-input-hover);
+}
+
+.kgk-error {
+    margin: 0;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--kgk-accent-danger);
+    text-align: center;
+}
+
+/* ── Submit button ── */
+.kgk-btn {
+    width: 100%;
+    height: 46px;
+    margin-top: var(--kgk-sp2);
+    border-radius: var(--kgk-radius-md);
+    border: none;
+    background: var(--kgk-accent-primary);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    font-family: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--kgk-sp2);
+    transition: opacity 0.15s, transform 0.1s;
+}
+
+.kgk-btn:hover {
+    opacity: 0.9;
+}
+
+.kgk-btn:active {
+    transform: scale(0.98);
+}
+
+.kgk-btn:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+/* ── Trust badge + spinner ── */
+.kgk-trust-badge {
+    display: flex;
+    align-items: center;
+    gap: var(--kgk-sp2);
+    margin-top: var(--kgk-sp5);
+    padding-top: var(--kgk-sp4);
+    border-top: 1px dashed var(--kgk-border-strong);
+    width: 100%;
+    justify-content: center;
+    color: var(--kgk-text-faint);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.kgk-spinner {
+    width: 14px;
+    height: 14px;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: kgk-spin 0.7s linear infinite;
+    flex-shrink: 0;
+}
+
+@keyframes kgk-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (max-width: 480px) {
+    .kgk-card {
+        padding: var(--kgk-sp6) var(--kgk-sp4);
+    }
+}

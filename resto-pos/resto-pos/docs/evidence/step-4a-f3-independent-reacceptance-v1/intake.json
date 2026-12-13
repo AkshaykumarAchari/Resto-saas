@@ -1,0 +1,17 @@
+{
+  "observedAt": "2026-12-11T20:17:46.556470+05:30",
+  "candidate": 521,
+  "baseline": 413,
+  "same": 410,
+  "added": 108,
+  "changed": [
+    "P0_ROUTE_EVENT_INVENTORY.md",
+    "frontend/src/utils/secureSocket.ts",
+    "frontend/test/security-transport.test.cjs"
+  ],
+  "missing": 0,
+  "protected": 51,
+  "manifestSHA256": "8c380926beaf7443509adf33288a6dcd59c810a4058f0e6adcb56ddf54073bba",
+  "baselineSHA256": "9f587ff5dc987ecbcac8ffbf5b7a0300d2059fa4e52fb20c0a7ee5515b1c29cf",
+  "protectedSHA256": "bb1faf5101a261a9efc2a9644b645ee1d08f7547684b194fd13f9dc90dc2df42"
+}

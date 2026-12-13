@@ -1,0 +1,39 @@
+.public-id {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .375rem;
+}
+
+.public-id code {
+  white-space: nowrap;
+}
+
+.public-id > button {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.75rem;
+  min-height: 1.75rem;
+  padding: .25rem;
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: .25rem;
+  color: inherit;
+  cursor: pointer;
+}
+
+.identifier-details {
+  margin-top: .375rem;
+  font-size: .875em;
+  font-weight: normal;
+  overflow-wrap: anywhere;
+}
+
+.identifier-details summary {
+  cursor: pointer;
+}
+
+.identifier-details dl,
+.identifier-details dd {
+  margin: 0;
+}

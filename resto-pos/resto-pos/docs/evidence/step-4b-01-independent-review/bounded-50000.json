@@ -1,0 +1,24 @@
+{
+  "start": "2026-12-12T17:51:27.563922+05:30",
+  "end": "2026-12-12T17:52:24.682429+05:30",
+  "cwd": ".",
+  "command": [
+    "node",
+    "docs\\evidence\\step-4b-01-independent-review\\bounded-lane.cjs",
+    "review"
+  ],
+  "exit": 0,
+  "firestore": "127.0.0.1:48085",
+  "listenersAfter": [],
+  "counts": {
+    "tests": 1,
+    "pass": 1,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "log": "docs/evidence/step-4b-01-independent-review/bounded-50000.log",
+  "logSha256": "9d2d24aba157ad6be083d595c4f62de92ca5e8faf76c26d31084f2c5f0cdb595",
+  "inputs": "docs/evidence/step-4b-01-independent-review/bounded-50000.inputs.sha256",
+  "inputsSha256": "cb3d22b9298c131e7f71ba28f4b6070d1554b8476269444c3c4e9ce03450eb66"
+}

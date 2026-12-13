@@ -1,0 +1,33 @@
+{
+  "startedAt": "2026-12-11T17:26:48.540693+05:30",
+  "finishedAt": "2026-12-11T17:28:44.731871+05:30",
+  "command": [
+    "node",
+    "docs\\evidence\\step-4a-f3-independent-acceptance\\review-browser.cjs"
+  ],
+  "exit": 1,
+  "counts": {
+    "tests": 9,
+    "pass": 7,
+    "fail": 2,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "log": "docs/evidence/step-4a-f3-independent-acceptance/review-browser.log",
+  "sha256": "06fe024f13560b6eef1fe51cd0c226fbbfa0d6d0c1e3ae0c039a40a6f7925258",
+  "fingerprints": "docs/evidence/step-4a-f3-independent-acceptance/review-browser.inputs.sha256",
+  "fingerprintSha256": "35b3ddb0a0e9621831c482a6c9aeca5481b4a8aaae905dc517765c3d7ab47318",
+  "guardListenersAfter": [],
+  "ownerListenersBefore": [
+    "TCP    0.0.0.0:5173           0.0.0.0:0              LISTENING       15052",
+    "TCP    127.0.0.1:5000         0.0.0.0:0              LISTENING       6536",
+    "TCP    127.0.0.1:8085         0.0.0.0:0              LISTENING       21552",
+    "TCP    127.0.0.1:9150         0.0.0.0:0              LISTENING       21552"
+  ],
+  "ownerListenersAfter": [
+    "TCP    0.0.0.0:5173           0.0.0.0:0              LISTENING       15052",
+    "TCP    127.0.0.1:5000         0.0.0.0:0              LISTENING       6536",
+    "TCP    127.0.0.1:8085         0.0.0.0:0              LISTENING       21552",
+    "TCP    127.0.0.1:9150         0.0.0.0:0              LISTENING       21552"
+  ]
+}

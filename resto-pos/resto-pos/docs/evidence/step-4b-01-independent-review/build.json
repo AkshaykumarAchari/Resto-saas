@@ -1,0 +1,27 @@
+{
+  "start": "2026-12-12T17:11:34.645093+05:30",
+  "end": "2026-12-12T17:11:56.504810+05:30",
+  "cwd": "frontend",
+  "command": [
+    "cmd.exe",
+    "/d",
+    "/c",
+    "npm.cmd",
+    "run",
+    "build:verify"
+  ],
+  "exit": 0,
+  "firestore": null,
+  "listenersAfter": [],
+  "counts": {
+    "tests": null,
+    "pass": null,
+    "fail": null,
+    "skipped": null,
+    "cancelled": null
+  },
+  "log": "docs/evidence/step-4b-01-independent-review/build.log",
+  "logSha256": "101a770c919e9133e84956406405795d12fe10ff7df348c2c5b4859845b955da",
+  "inputs": "docs/evidence/step-4b-01-independent-review/build.inputs.sha256",
+  "inputsSha256": "43909577baec98f47390e567332da45afe2b15b40c2cfc3fe5370d2801d8d6ae"
+}

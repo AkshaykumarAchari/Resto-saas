@@ -1,0 +1,441 @@
+{
+  "checkedAt": "2026-12-12T11:10:59.513062+05:30",
+  "assessment": "STEP 4B-00",
+  "candidate": {
+    "entries": 882,
+    "matches": 882,
+    "differences": [],
+    "sha256": "cf501b1fee610f577e5e68a5e9bc4bbcdd8d8ce057dfeb2c7b651cbaaeae9b6d"
+  },
+  "protected": {
+    "entries": 51,
+    "matches": 51,
+    "differences": [],
+    "sha256": "bb1faf5101a261a9efc2a9644b645ee1d08f7547684b194fd13f9dc90dc2df42"
+  },
+  "git": {
+    "before": 775,
+    "after": 812,
+    "productChangesBefore": 775,
+    "productChangesAfter": 775,
+    "addedOutsideAssessment": [],
+    "missingOutsideAssessment": [],
+    "head": "b863cade9876afa44799d187cba23b382702bbf2",
+    "status": "docs/evidence/step-4b-00/git-close.txt"
+  },
+  "shutdown": {
+    "checkedAt": "2026-12-12T11:09:52.8241748+05:30",
+    "querySucceeded": true,
+    "guardedListeners": [],
+    "ownerListeners": [
+      "TCP    0.0.0.0:5173           0.0.0.0:0              LISTENING       34548",
+      "TCP    127.0.0.1:5000         0.0.0.0:0              LISTENING       32924",
+      "TCP    127.0.0.1:8085         0.0.0.0:0              LISTENING       8656",
+      "TCP    127.0.0.1:9150         0.0.0.0:0              LISTENING       8656"
+    ],
+    "guardedProcesses": []
+  },
+  "suites": {
+    "unit": {
+      "record": "docs/evidence/step-4b-00/unit.json",
+      "startedAt": "2026-12-12T10:53:40.323576+05:30",
+      "finishedAt": "2026-12-12T10:53:51.157189+05:30",
+      "cwd": "backend",
+      "command": [
+        "node",
+        "scripts/run-tests.cjs"
+      ],
+      "firestore": null,
+      "exit": 0,
+      "counts": {
+        "tests": 72,
+        "pass": 72,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "log": "docs/evidence/step-4b-00/unit.log",
+      "logSha256": "04dab39ccfb493b53ee8ab83ac39b4b9f0ab6138a716dc9ad70904f2aeb2347b",
+      "inputs": "docs/evidence/step-4b-00/unit.inputs.sha256",
+      "inputsSha256": "b535389f0ecd644c710821e7be32663aba5161099dde1df1b6c3ee2c79dc3002",
+      "isolatedListenersAfter": [],
+      "ownerListenersBefore": [
+        "TCP    0.0.0.0:5173           0.0.0.0:0              LISTENING       34548",
+        "TCP    127.0.0.1:5000         0.0.0.0:0              LISTENING       32924",
+        "TCP    127.0.0.1:8085         0.0.0.0:0              LISTENING       8656",
+        "TCP    127.0.0.1:9150         0.0.0.0:0              LISTENING       8656"
+      ],
+      "ownerListenersAfter": [
+        "TCP    0.0.0.0:5173           0.0.0.0:0              LISTENING       34548",
+        "TCP    127.0.0.1:5000         0.0.0.0:0              LISTENING       32924",
+        "TCP    127.0.0.1:8085         0.0.0.0:0              LISTENING       8656",
+        "TCP    127.0.0.1:9150         0.0.0.0:0              LISTENING       8656"
+      ],
+      "inputsAtClose": {
+        "entries": 166,
+        "matches": 166,
+        "differences": [],
+        "sha256": "b535389f0ecd644c710821e7be32663aba5161099dde1df1b6c3ee2c79dc3002"
+      },
+      "outputsMatch": true,
+      "expectedPasses": 72
+    },
+    "frontend": {
+      "record": "docs/evidence/step-4b-00/frontend.json",
+      "startedAt": "2026-12-12T10:53:53.899084+05:30",
+      "finishedAt": "2026-12-12T10:54:03.542692+05:30",
+      "cwd": "frontend",
+      "command": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "npm.cmd",
+        "test"
+      ],
+      "exit": 0,
+      "counts": {
+        "tests": 123,
+        "pass": 123,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "log": "docs/evidence/step-4b-00/frontend.log",
+      "logSha256": "a4f3b6b9f9ebb515eaa7f04a8512aad948ebed94685e710c4fa6ffd24a256b2f",
+      "inputs": "docs/evidence/step-4b-00/frontend.inputs.sha256",
+      "inputsSha256": "24a80f296f4e1c28be9f1aac0b334db096eeaa2343c20eedc781d975c86379d5",
+      "inputsAtClose": {
+        "entries": 92,
+        "matches": 92,
+        "differences": [],
+        "sha256": "24a80f296f4e1c28be9f1aac0b334db096eeaa2343c20eedc781d975c86379d5"
+      },
+      "outputsMatch": true,
+      "expectedPasses": 123
+    },
+    "full": {
+      "record": "docs/evidence/step-4b-00/full.json",
+      "startedAt": "2026-12-12T10:53:46.674799+05:30",
+      "finishedAt": "2026-12-12T11:07:51.848386+05:30",
+      "cwd": "backend",
+      "command": [
+        "node",
+        "scripts/run-emulator.cjs"
+      ],
+      "firestore": "127.0.0.1:18085",
+      "exit": 0,
+      "counts": {
+        "tests": 407,
+        "pass": 407,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "log": "docs/evidence/step-4b-00/full.log",
+      "logSha256": "b9eae295c7faa0d993a4a226b6364df13d65f1a5bd709c6688f180898ab08452",
+      "inputs": "docs/evidence/step-4b-00/full.inputs.sha256",
+      "inputsSha256": "b535389f0ecd644c710821e7be32663aba5161099dde1df1b6c3ee2c79dc3002",
+      "isolatedListenersAfter": [],
+      "ownerListenersBefore": [
+        "TCP    0.0.0.0:5173           0.0.0.0:0              LISTENING       34548",
+        "TCP    127.0.0.1:5000         0.0.0.0:0              LISTENING       32924",
+        "TCP    127.0.0.1:8085         0.0.0.0:0              LISTENING       8656",
+        "TCP    127.0.0.1:9150         0.0.0.0:0              LISTENING       8656"
+      ],
+      "ownerListenersAfter": [
+        "TCP    0.0.0.0:5173           0.0.0.0:0              LISTENING       34548",
+        "TCP    127.0.0.1:5000         0.0.0.0:0              LISTENING       32924",
+        "TCP    127.0.0.1:8085         0.0.0.0:0              LISTENING       8656",
+        "TCP    127.0.0.1:9150         0.0.0.0:0              LISTENING       8656"
+      ],
+      "inputsAtClose": {
+        "entries": 166,
+        "matches": 166,
+        "differences": [],
+        "sha256": "b535389f0ecd644c710821e7be32663aba5161099dde1df1b6c3ee2c79dc3002"
+      },
+      "outputsMatch": true,
+      "expectedPasses": 407
+    },
+    "five-app-browser": {
+      "record": "docs/evidence/step-4b-00/five-app-browser.json",
+      "startedAt": "2026-12-12T10:53:46.721662+05:30",
+      "finishedAt": "2026-12-12T10:57:33.315056+05:30",
+      "cwd": "backend",
+      "command": [
+        "node",
+        "C:\\Users\\Akshay\\Resto-saas\\resto-pos\\resto-pos\\docs\\evidence\\step-4a-f3-remediation-v2\\browser-lane.cjs",
+        "--browser"
+      ],
+      "firestore": "127.0.0.1:38085",
+      "exit": 0,
+      "counts": {
+        "tests": 49,
+        "pass": 49,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "log": "docs/evidence/step-4b-00/five-app-browser.log",
+      "logSha256": "927ebfcdfb6a1dd7c7fcbe76de196787539e6a7b90ecdb0a39fbc4e32494cddd",
+      "inputs": "docs/evidence/step-4b-00/five-app-browser.inputs.sha256",
+      "inputsSha256": "9ced2e460cb228ed811382809f735bddacafe4e1921d7a2ece1023b18c6b3457",
+      "isolatedListenersAfter": [],
+      "inputsAtClose": {
+        "entries": 168,
+        "matches": 168,
+        "differences": [],
+        "sha256": "9ced2e460cb228ed811382809f735bddacafe4e1921d7a2ece1023b18c6b3457"
+      },
+      "outputsMatch": true,
+      "expectedPasses": 49
+    },
+    "transport": {
+      "record": "docs/evidence/step-4b-00/transport.json",
+      "startedAt": "2026-12-12T10:53:51.328381+05:30",
+      "finishedAt": "2026-12-12T10:53:53.886029+05:30",
+      "cwd": "frontend",
+      "command": [
+        "node",
+        "--test",
+        "test/security-transport.test.cjs"
+      ],
+      "exit": 0,
+      "counts": {
+        "tests": 83,
+        "pass": 83,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "log": "docs/evidence/step-4b-00/transport.log",
+      "logSha256": "dc5d4b3da30bcf0e4500532904b062fb847022c24d4d2b625ef3c1d76a936209",
+      "inputs": "docs/evidence/step-4b-00/transport.inputs.sha256",
+      "inputsSha256": "24a80f296f4e1c28be9f1aac0b334db096eeaa2343c20eedc781d975c86379d5",
+      "inputsAtClose": {
+        "entries": 92,
+        "matches": 92,
+        "differences": [],
+        "sha256": "24a80f296f4e1c28be9f1aac0b334db096eeaa2343c20eedc781d975c86379d5"
+      },
+      "outputsMatch": true,
+      "expectedPasses": 83
+    },
+    "socket": {
+      "record": "docs/evidence/step-4b-00/socket.json",
+      "startedAt": "2026-12-12T11:07:52.099078+05:30",
+      "finishedAt": "2026-12-12T11:09:13.999438+05:30",
+      "cwd": "backend",
+      "command": [
+        "node",
+        "scripts/run-emulator.cjs",
+        "--socket"
+      ],
+      "firestore": "127.0.0.1:18085",
+      "exit": 0,
+      "counts": {
+        "tests": 39,
+        "pass": 39,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "log": "docs/evidence/step-4b-00/socket.log",
+      "logSha256": "8f972c41e5a1aec96586a05730c9bde743e22e924f7c8d69a07421f5e0088594",
+      "inputs": "docs/evidence/step-4b-00/socket.inputs.sha256",
+      "inputsSha256": "b535389f0ecd644c710821e7be32663aba5161099dde1df1b6c3ee2c79dc3002",
+      "isolatedListenersAfter": [],
+      "ownerListenersBefore": [
+        "TCP    0.0.0.0:5173           0.0.0.0:0              LISTENING       34548",
+        "TCP    127.0.0.1:5000         0.0.0.0:0              LISTENING       32924",
+        "TCP    127.0.0.1:8085         0.0.0.0:0              LISTENING       8656",
+        "TCP    127.0.0.1:9150         0.0.0.0:0              LISTENING       8656"
+      ],
+      "ownerListenersAfter": [
+        "TCP    0.0.0.0:5173           0.0.0.0:0              LISTENING       34548",
+        "TCP    127.0.0.1:5000         0.0.0.0:0              LISTENING       32924",
+        "TCP    127.0.0.1:8085         0.0.0.0:0              LISTENING       8656",
+        "TCP    127.0.0.1:9150         0.0.0.0:0              LISTENING       8656"
+      ],
+      "inputsAtClose": {
+        "entries": 166,
+        "matches": 166,
+        "differences": [],
+        "sha256": "b535389f0ecd644c710821e7be32663aba5161099dde1df1b6c3ee2c79dc3002"
+      },
+      "outputsMatch": true,
+      "expectedPasses": 39
+    },
+    "build": {
+      "record": "docs/evidence/step-4b-00/build.json",
+      "startedAt": "2026-12-12T10:53:46.774482+05:30",
+      "finishedAt": "2026-12-12T10:54:02.313077+05:30",
+      "cwd": "frontend",
+      "command": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "npm.cmd",
+        "run",
+        "build:verify"
+      ],
+      "exit": 0,
+      "counts": {
+        "tests": null,
+        "pass": null,
+        "fail": null,
+        "skipped": null,
+        "cancelled": null
+      },
+      "log": "docs/evidence/step-4b-00/build.log",
+      "logSha256": "23ef154219955039b20250164b25fb31d22ad0f2d485e37d0bb9372790ae4293",
+      "inputs": "docs/evidence/step-4b-00/build.inputs.sha256",
+      "inputsSha256": "24a80f296f4e1c28be9f1aac0b334db096eeaa2343c20eedc781d975c86379d5",
+      "inputsAtClose": {
+        "entries": 92,
+        "matches": 92,
+        "differences": [],
+        "sha256": "24a80f296f4e1c28be9f1aac0b334db096eeaa2343c20eedc781d975c86379d5"
+      },
+      "outputsMatch": true,
+      "expectedPasses": null
+    },
+    "syntax": {
+      "record": "docs/evidence/step-4b-00/syntax.json",
+      "startedAt": "2026-12-12T10:54:21.525317+05:30",
+      "finishedAt": "2026-12-12T10:55:37.938951+05:30",
+      "cwd": "backend",
+      "command": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "npm.cmd",
+        "run",
+        "check:syntax"
+      ],
+      "exit": 0,
+      "counts": {
+        "tests": null,
+        "pass": null,
+        "fail": null,
+        "skipped": null,
+        "cancelled": null
+      },
+      "log": "docs/evidence/step-4b-00/syntax.log",
+      "logSha256": "42e7543f4372de31971d26da102f4877feade88a7294033d43cdaba165987ad9",
+      "inputs": "docs/evidence/step-4b-00/syntax.inputs.sha256",
+      "inputsSha256": "3bb0a94f6f5b927be80da9ace7f832f81e27a125abe9ff2b071c1f5426554c76",
+      "inputsAtClose": {
+        "entries": 163,
+        "matches": 163,
+        "differences": [],
+        "sha256": "3bb0a94f6f5b927be80da9ace7f832f81e27a125abe9ff2b071c1f5426554c76"
+      },
+      "outputsMatch": true,
+      "expectedPasses": null
+    },
+    "types": {
+      "record": "docs/evidence/step-4b-00/types.json",
+      "startedAt": "2026-12-12T10:54:03.556166+05:30",
+      "finishedAt": "2026-12-12T10:54:16.881620+05:30",
+      "cwd": "frontend",
+      "command": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "npm.cmd",
+        "run",
+        "typecheck:baseline"
+      ],
+      "exit": 0,
+      "counts": {
+        "tests": null,
+        "pass": null,
+        "fail": null,
+        "skipped": null,
+        "cancelled": null
+      },
+      "log": "docs/evidence/step-4b-00/types.log",
+      "logSha256": "333b6e56967bf09dd6627a9ef1a09fc88a3374cbcb4ada2f3fec5aa07be380b5",
+      "inputs": "docs/evidence/step-4b-00/types.inputs.sha256",
+      "inputsSha256": "24a80f296f4e1c28be9f1aac0b334db096eeaa2343c20eedc781d975c86379d5",
+      "inputsAtClose": {
+        "entries": 92,
+        "matches": 92,
+        "differences": [],
+        "sha256": "24a80f296f4e1c28be9f1aac0b334db096eeaa2343c20eedc781d975c86379d5"
+      },
+      "outputsMatch": true,
+      "expectedPasses": null
+    },
+    "inventory": {
+      "record": "docs/evidence/step-4b-00/inventory.json",
+      "startedAt": "2026-12-12T10:54:16.910100+05:30",
+      "finishedAt": "2026-12-12T10:54:21.483387+05:30",
+      "cwd": ".",
+      "command": [
+        "node",
+        "scripts/run-route-inventory.cjs",
+        "--check"
+      ],
+      "exit": 0,
+      "counts": {
+        "tests": null,
+        "pass": null,
+        "fail": null,
+        "skipped": null,
+        "cancelled": null
+      },
+      "log": "docs/evidence/step-4b-00/inventory.log",
+      "logSha256": "be99cc64de31ba742b02ebcdd18f79faabc7cadf3b69c87338fc0774bdaa05e0",
+      "inputs": "docs/evidence/step-4b-00/inventory.inputs.sha256",
+      "inputsSha256": "3bb0a94f6f5b927be80da9ace7f832f81e27a125abe9ff2b071c1f5426554c76",
+      "inputsAtClose": {
+        "entries": 163,
+        "matches": 163,
+        "differences": [],
+        "sha256": "3bb0a94f6f5b927be80da9ace7f832f81e27a125abe9ff2b071c1f5426554c76"
+      },
+      "outputsMatch": true,
+      "expectedPasses": null
+    },
+    "history-cap": {
+      "record": "docs/evidence/step-4b-00/history-cap.json",
+      "startedAt": "2026-12-12T10:59:06.914976+05:30",
+      "finishedAt": "2026-12-12T10:59:26.821895+05:30",
+      "command": [
+        "node",
+        "docs/evidence/step-4b-00/history-lane.cjs"
+      ],
+      "cwd": ".",
+      "project": "demo-reztro-4b00-history",
+      "firestore": "127.0.0.1:28085",
+      "exit": 0,
+      "isolatedListenersAfter": [],
+      "log": "docs/evidence/step-4b-00/history-cap.log",
+      "logSha256": "62c0f3ea61e7588376f7d19874e0f0304af75da009647db93426f410e9df5084",
+      "inputs": "docs/evidence/step-4b-00/history-cap.inputs.sha256",
+      "inputsSha256": "59c841cb640820641108474a3e85276871a1afc2f0545d5cea26679aee21ddf0",
+      "inputsAtClose": {
+        "entries": 17,
+        "matches": 17,
+        "differences": [],
+        "sha256": "59c841cb640820641108474a3e85276871a1afc2f0545d5cea26679aee21ddf0"
+      },
+      "outputsMatch": true,
+      "expectedPasses": null
+    }
+  },
+  "localLinkIssues": [],
+  "ownerApprovalRequests": [
+    "H01a",
+    "H01b",
+    "H02",
+    "H03",
+    "H04",
+    "H05",
+    "H06",
+    "H07"
+  ],
+  "blockers": []
+}

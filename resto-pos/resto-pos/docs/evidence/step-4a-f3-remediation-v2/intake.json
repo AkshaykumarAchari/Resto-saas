@@ -1,0 +1,13 @@
+{
+  "candidate": {
+    "matches": 521,
+    "sha256": "8c380926beaf7443509adf33288a6dcd59c810a4058f0e6adcb56ddf54073bba",
+    "manifest": "docs/STEP_4A_F3_REMEDIATION_V1.sha256"
+  },
+  "protected": {
+    "matches": 51,
+    "sha256": "bb1faf5101a261a9efc2a9644b645ee1d08f7547684b194fd13f9dc90dc2df42",
+    "manifest": "backend/node_modules/.cache/reztro-4a-access-independent-20261204/protected.sha256"
+  },
+  "observedAt": "2026-12-11T20:50:33.987040+05:30"
+}

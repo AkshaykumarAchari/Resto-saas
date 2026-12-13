@@ -1,0 +1,27 @@
+﻿'use strict';
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const { createRequire } = require('node:module');
+const { compileFunction } = require('node:vm');
+const backend = path.resolve(__dirname, '../../../backend');
+const sourcePath = path.join(backend, 'scripts/run-emulator.cjs');
+assert.equal(process.env.FIRESTORE_EMULATOR_HOST, '127.0.0.1:28085');
+const scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'reztro-4b01r1-indexed-'));
+const child = path.join(__dirname, 'indexed-child.cjs').split(path.sep).join('/');
+const transforms = [
+  ['Number(port) === 18085', 'Number(port) === 28085', 1],
+  ['websocketPort = 19150', 'websocketPort = 29150', 1],
+  ['port: 14400', 'port: 24400', 1],
+  ['port: 14500', 'port: 24500', 1],
+  ["'demo-reztro-test'", "'demo-reztro-4b01r1-indexed'", 3],
+  ["cwd: path.resolve(__dirname, '..')", 'cwd: ' + JSON.stringify(scratch), 1],
+  ['node scripts/emulator-child.cjs --emulator', 'node ' + JSON.stringify(child), 1],
+];
+let source = fs.readFileSync(sourcePath, 'utf8');
+for (const [old, updated, count] of transforms) {
+  assert.equal(source.split(old).length - 1, count, old);
+  source = source.replaceAll(old, updated);
+}
+compileFunction(source, ['require', '__dirname'], { filename: sourcePath })(createRequire(sourcePath), path.dirname(sourcePath));

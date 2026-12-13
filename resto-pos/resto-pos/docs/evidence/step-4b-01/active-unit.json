@@ -1,0 +1,25 @@
+{
+  "start": "2026-12-12T11:22:19.706471+05:30",
+  "end": "2026-12-12T11:22:22.486663+05:30",
+  "cwd": "backend",
+  "command": [
+    "node",
+    "--test",
+    "test/kitchen-reads.test.cjs",
+    "test/kitchen-preparation.test.cjs"
+  ],
+  "exit": 0,
+  "firestore": null,
+  "listenersAfter": [],
+  "counts": {
+    "tests": 10,
+    "pass": 10,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "log": "docs/evidence/step-4b-01/active-unit.log",
+  "logSha256": "54aad9b81d60929c0e1275bdd2dfa032e6d06a20c0cc71c463d2f8c916bfe72f",
+  "inputs": "docs/evidence/step-4b-01/active-unit.inputs.sha256",
+  "inputsSha256": "21e8e3cd6e16a233703c2694629454823c8a346f779eca517348fe7cec55c144"
+}

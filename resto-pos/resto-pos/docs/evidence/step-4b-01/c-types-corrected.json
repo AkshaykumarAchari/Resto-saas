@@ -1,0 +1,23 @@
+{
+  "start": "2026-12-12T11:29:19.615382+05:30",
+  "end": "2026-12-12T11:29:25.911285+05:30",
+  "cwd": "frontend",
+  "command": [
+    "node",
+    "scripts/check-type-baseline.cjs"
+  ],
+  "exit": 0,
+  "firestore": null,
+  "listenersAfter": [],
+  "counts": {
+    "tests": null,
+    "pass": null,
+    "fail": null,
+    "skipped": null,
+    "cancelled": null
+  },
+  "log": "docs/evidence/step-4b-01/c-types-corrected.log",
+  "logSha256": "2fee7d2d1fbd56972ca99a3e4723997d8dab061715262689bb7dba01c4290252",
+  "inputs": "docs/evidence/step-4b-01/c-types-corrected.inputs.sha256",
+  "inputsSha256": "08eb4d129eeb09b8f602ea11cec1beb5daaf57de13ce37f843d8f6dbe72fffa1"
+}

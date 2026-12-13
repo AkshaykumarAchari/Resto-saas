@@ -1,0 +1,439 @@
+{
+  "verdict": "DEVELOPER PASS",
+  "updatedAt": "2026-12-11T20:04:45.263133+05:30",
+  "intake": {
+    "candidate": 413,
+    "protected": 51,
+    "candidateSHA256": "9f587ff5dc987ecbcac8ffbf5b7a0300d2059fa4e52fb20c0a7ee5515b1c29cf",
+    "protectedSHA256": "bb1faf5101a261a9efc2a9644b645ee1d08f7547684b194fd13f9dc90dc2df42"
+  },
+  "sourceChanges": {
+    "P0_ROUTE_EVENT_INVENTORY.md": {
+      "baseline": "8f0aff10831812f0064b91ad4180adf00c7c97da890aa05e142229f99697825c",
+      "candidate": "f92f02d8010ae9eb407a590160e60232f7ae8c4e5974dcdead7882b16f0c330b"
+    },
+    "frontend/src/utils/secureSocket.ts": {
+      "baseline": "4c0cf72158b4e2377461df0c3d25ab8c70124edb0e407206ed729c18e6afc457",
+      "candidate": "66b4a9199b2af389d06ee04b5776dd702d438d247ecb70b34ad09879c1a7675d"
+    },
+    "frontend/test/security-transport.test.cjs": {
+      "baseline": "49632437400da1dbe8521806e587a2745cbe47a69bd87ef480e85258f9e32273",
+      "candidate": "dfdaad093fd1e26c8ca53a1a78b08a92b60c3e41ebf5372d0a8aa0a70f8a2ece"
+    }
+  },
+  "protectedVerified": 51,
+  "redBrowser": {
+    "started": "2026-12-11T18:14:06.273995+05:30",
+    "exit": 1,
+    "transportSHA256": "4c0cf72158b4e2377461df0c3d25ab8c70124edb0e407206ed729c18e6afc457",
+    "logSHA256": "2126868c182c5cd5b55b717e4b6dff5d6c0d3bc5fdc50f7fd7eb9cf4e02f3bec",
+    "log": "docs/evidence/step-4a-f3-remediation-v1/red-browser.log",
+    "counts": {
+      "tests": 9,
+      "pass": 7,
+      "fail": 2,
+      "skipped": 0,
+      "cancelled": 0
+    },
+    "command": [
+      "node",
+      "docs/evidence/step-4a-f3-remediation-v1/red-browser.cjs"
+    ]
+  },
+  "redUnit": {
+    "exit": 1,
+    "log": "docs/evidence/step-4a-f3-remediation-v1/red-unit.log",
+    "logSHA256": "d9b6ce41e3b808d604c059c78d7fa40fe826e01ebcabd7a0b5c0cb1a69787564",
+    "counts": {
+      "tests": 42,
+      "pass": 32,
+      "fail": 10,
+      "skipped": 0,
+      "cancelled": 0
+    }
+  },
+  "fresh": {
+    "auth": {
+      "startedAt": "2026-12-11T18:25:29.866235+05:30",
+      "finishedAt": "2026-12-11T18:25:59.506985+05:30",
+      "cwd": "backend",
+      "command": [
+        "node",
+        "scripts/run-emulator.cjs",
+        "--auth"
+      ],
+      "firestore": "127.0.0.1:18085",
+      "exit": 0,
+      "counts": {
+        "tests": 9,
+        "pass": 9,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "log": "docs/evidence/step-4a-f3-remediation-v1/auth.log",
+      "logSha256": "18dbf03d545c724d8bbd054e52376e026def68144c1b6fd20e9c7267d023c82c",
+      "inputs": "docs/evidence/step-4a-f3-remediation-v1/auth.inputs.sha256",
+      "inputsSha256": "626a27073c586fe6e78fcdf9f8829ddf6b97c72bac4a1c7149546cf411620e98",
+      "isolatedListenersAfter": [],
+      "unconsumedDifferences": [
+        "P0_ROUTE_EVENT_INVENTORY.md"
+      ],
+      "dependencyProof": "The suite runs backend tests or compiles the frontend production entries. It does not load the frontend transport unit test or the generated Markdown subscriber inventory. The final focused and complete frontend test commands ran after the unit-only expiry case was tightened. The route inventory was regenerated and checked separately."
+    },
+    "access": {
+      "startedAt": "2026-12-11T18:25:59.644561+05:30",
+      "finishedAt": "2026-12-11T18:27:08.837926+05:30",
+      "cwd": "backend",
+      "command": [
+        "node",
+        "scripts/run-emulator.cjs",
+        "--access"
+      ],
+      "firestore": "127.0.0.1:18085",
+      "exit": 0,
+      "counts": {
+        "tests": 7,
+        "pass": 7,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "log": "docs/evidence/step-4a-f3-remediation-v1/access.log",
+      "logSha256": "e4f533689776f930fb3331864be1dc45d5aa2e1e58fd906353e5c6051550b1b7",
+      "inputs": "docs/evidence/step-4a-f3-remediation-v1/access.inputs.sha256",
+      "inputsSha256": "626a27073c586fe6e78fcdf9f8829ddf6b97c72bac4a1c7149546cf411620e98",
+      "isolatedListenersAfter": [],
+      "unconsumedDifferences": [
+        "P0_ROUTE_EVENT_INVENTORY.md"
+      ],
+      "dependencyProof": "The suite runs backend tests or compiles the frontend production entries. It does not load the frontend transport unit test or the generated Markdown subscriber inventory. The final focused and complete frontend test commands ran after the unit-only expiry case was tightened. The route inventory was regenerated and checked separately."
+    },
+    "socket": {
+      "startedAt": "2026-12-11T18:27:09.038858+05:30",
+      "finishedAt": "2026-12-11T18:28:28.128730+05:30",
+      "cwd": "backend",
+      "command": [
+        "node",
+        "scripts/run-emulator.cjs",
+        "--socket"
+      ],
+      "firestore": "127.0.0.1:18085",
+      "exit": 0,
+      "counts": {
+        "tests": 38,
+        "pass": 38,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "log": "docs/evidence/step-4a-f3-remediation-v1/socket.log",
+      "logSha256": "60d3a3483f705fa3370f5b277ce465790e3bf03be0c7b36eefa9a035bfd687dd",
+      "inputs": "docs/evidence/step-4a-f3-remediation-v1/socket.inputs.sha256",
+      "inputsSha256": "88ee5a459bb9c31d28b3f7c5dfcad33a64c9fb72999107ffecd2fb188883475a",
+      "isolatedListenersAfter": []
+    },
+    "five-app-browser": {
+      "startedAt": "2026-12-11T18:19:07.589716+05:30",
+      "finishedAt": "2026-12-11T18:22:26.930350+05:30",
+      "cwd": "backend",
+      "command": [
+        "node",
+        "scripts/run-emulator.cjs",
+        "--browser"
+      ],
+      "firestore": "127.0.0.1:18085",
+      "exit": 0,
+      "counts": {
+        "tests": 49,
+        "pass": 49,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "log": "docs/evidence/step-4a-f3-remediation-v1/five-app-browser.log",
+      "logSha256": "8b5e1ca0c47e081eeb2343d0f4f786a36ad63d28a9c11b222ea40e911847841e",
+      "inputs": "docs/evidence/step-4a-f3-remediation-v1/five-app-browser.inputs.sha256",
+      "inputsSha256": "c450e7e81c11e6909594ae4fb35cf52d2d83643d887d700303a631a68a33133a",
+      "isolatedListenersAfter": [],
+      "unconsumedDifferences": [
+        "P0_ROUTE_EVENT_INVENTORY.md",
+        "frontend/test/security-transport.test.cjs"
+      ],
+      "dependencyProof": "The suite runs backend tests or compiles the frontend production entries. It does not load the frontend transport unit test or the generated Markdown subscriber inventory. The final focused and complete frontend test commands ran after the unit-only expiry case was tightened. The route inventory was regenerated and checked separately."
+    },
+    "presence-browser": {
+      "startedAt": "2026-12-11T18:22:27.136088+05:30",
+      "finishedAt": "2026-12-11T18:25:29.701616+05:30",
+      "cwd": "backend",
+      "command": [
+        "node",
+        "scripts/run-emulator.cjs",
+        "--presence-browser"
+      ],
+      "firestore": "127.0.0.1:18085",
+      "exit": 0,
+      "counts": {
+        "tests": 9,
+        "pass": 9,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "log": "docs/evidence/step-4a-f3-remediation-v1/presence-browser.log",
+      "logSha256": "e4db34f6e148546251ddb9f5d73e4e74018fa40220cf3b8f4fb3d41c9f3b3b37",
+      "inputs": "docs/evidence/step-4a-f3-remediation-v1/presence-browser.inputs.sha256",
+      "inputsSha256": "c450e7e81c11e6909594ae4fb35cf52d2d83643d887d700303a631a68a33133a",
+      "isolatedListenersAfter": [],
+      "unconsumedDifferences": [
+        "P0_ROUTE_EVENT_INVENTORY.md",
+        "frontend/test/security-transport.test.cjs"
+      ],
+      "dependencyProof": "The suite runs backend tests or compiles the frontend production entries. It does not load the frontend transport unit test or the generated Markdown subscriber inventory. The final focused and complete frontend test commands ran after the unit-only expiry case was tightened. The route inventory was regenerated and checked separately."
+    },
+    "recovery-browser": {
+      "startedAt": "2026-12-11T18:21:13.828143+05:30",
+      "finishedAt": "2026-12-11T18:22:57.591110+05:30",
+      "command": [
+        "node",
+        "docs\\evidence\\step-4a-f3-remediation-v1\\recovery-browser.cjs"
+      ],
+      "exit": 0,
+      "counts": {
+        "tests": 12,
+        "pass": 12,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "log": "docs/evidence/step-4a-f3-remediation-v1/recovery-browser.log",
+      "sha256": "f7e6a0eefda6451a53894f29ff51eea74cc4b48cc1713809d01379a1555f0ab3",
+      "fingerprints": "docs/evidence/step-4a-f3-remediation-v1/recovery-browser.inputs.sha256",
+      "fingerprintSha256": "962a9e1ab1cdfc7ef5392c612fd324933d3823308274ee8af527f62bebca7c79",
+      "guardListenersAfter": [],
+      "ownerListenersBefore": [
+        "TCP    0.0.0.0:5173           0.0.0.0:0              LISTENING       15052",
+        "TCP    127.0.0.1:5000         0.0.0.0:0              LISTENING       6536",
+        "TCP    127.0.0.1:8085         0.0.0.0:0              LISTENING       21552",
+        "TCP    127.0.0.1:9150         0.0.0.0:0              LISTENING       21552"
+      ],
+      "ownerListenersAfter": [
+        "TCP    0.0.0.0:5173           0.0.0.0:0              LISTENING       15052",
+        "TCP    127.0.0.1:5000         0.0.0.0:0              LISTENING       6536",
+        "TCP    127.0.0.1:8085         0.0.0.0:0              LISTENING       21552",
+        "TCP    127.0.0.1:9150         0.0.0.0:0              LISTENING       21552"
+      ],
+      "unconsumedDifferences": [
+        "frontend/test/security-transport.test.cjs"
+      ],
+      "dependencyProof": "The suite runs backend tests or compiles the frontend production entries. It does not load the frontend transport unit test or the generated Markdown subscriber inventory. The final focused and complete frontend test commands ran after the unit-only expiry case was tightened. The route inventory was regenerated and checked separately."
+    },
+    "recovery-expiry": {
+      "startedAt": "2026-12-11T18:22:57.822256+05:30",
+      "finishedAt": "2026-12-11T18:23:16.181614+05:30",
+      "command": [
+        "node",
+        "docs\\evidence\\step-4a-f3-remediation-v1\\recovery-expiry.cjs"
+      ],
+      "exit": 0,
+      "counts": {
+        "tests": 3,
+        "pass": 3,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "log": "docs/evidence/step-4a-f3-remediation-v1/recovery-expiry.log",
+      "sha256": "884fc562f43b3f1ed36134b8f9b531fedf255e8ebb9324d595fa90c624dad3ff",
+      "fingerprints": "docs/evidence/step-4a-f3-remediation-v1/recovery-expiry.inputs.sha256",
+      "fingerprintSha256": "70bc99ff380e2b981f0d2d6f4b5871de5335245641111dd09fa0556e8db6c70a",
+      "guardListenersAfter": [],
+      "ownerListenersBefore": [
+        "TCP    0.0.0.0:5173           0.0.0.0:0              LISTENING       15052",
+        "TCP    127.0.0.1:5000         0.0.0.0:0              LISTENING       6536",
+        "TCP    127.0.0.1:8085         0.0.0.0:0              LISTENING       21552",
+        "TCP    127.0.0.1:9150         0.0.0.0:0              LISTENING       21552"
+      ],
+      "ownerListenersAfter": [
+        "TCP    0.0.0.0:5173           0.0.0.0:0              LISTENING       15052",
+        "TCP    127.0.0.1:5000         0.0.0.0:0              LISTENING       6536",
+        "TCP    127.0.0.1:8085         0.0.0.0:0              LISTENING       21552",
+        "TCP    127.0.0.1:9150         0.0.0.0:0              LISTENING       21552"
+      ]
+    },
+    "green-unit": {
+      "cwd": "frontend",
+      "command": [
+        "node",
+        "--test",
+        "test/security-transport.test.cjs"
+      ],
+      "exit": 0,
+      "counts": {
+        "tests": 43,
+        "pass": 43,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "log": "docs/evidence/step-4a-f3-remediation-v1/green-unit.log",
+      "logSha256": "ab1d6049cb2a4e68849d114f33fe17802afd07859866bda38acc32f9ef90f794",
+      "transportSHA256": "66b4a9199b2af389d06ee04b5776dd702d438d247ecb70b34ad09879c1a7675d",
+      "transportTestSHA256": "dfdaad093fd1e26c8ca53a1a78b08a92b60c3e41ebf5372d0a8aa0a70f8a2ece"
+    },
+    "frontend": {
+      "cwd": "frontend",
+      "command": [
+        "npm.cmd",
+        "test"
+      ],
+      "exit": 0,
+      "counts": {
+        "tests": 83,
+        "pass": 83,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "log": "docs/evidence/step-4a-f3-remediation-v1/frontend.log",
+      "logSha256": "08f13e2929f913b1affcc633ce35fce7b5b2a84a4e81f698b35d9bbc02258ad9",
+      "transportSHA256": "66b4a9199b2af389d06ee04b5776dd702d438d247ecb70b34ad09879c1a7675d",
+      "transportTestSHA256": "dfdaad093fd1e26c8ca53a1a78b08a92b60c3e41ebf5372d0a8aa0a70f8a2ece"
+    },
+    "types": {
+      "cwd": "frontend",
+      "command": [
+        "node",
+        "scripts/check-type-baseline.cjs"
+      ],
+      "exit": 0,
+      "counts": {
+        "tests": null,
+        "pass": null,
+        "fail": null,
+        "skipped": null,
+        "cancelled": null
+      },
+      "log": "docs/evidence/step-4a-f3-remediation-v1/types.log",
+      "logSha256": "0a9f804e5dd84f0426df9927840777451f3668d5c5e0aed90f0ab10867433c0a",
+      "transportSHA256": "66b4a9199b2af389d06ee04b5776dd702d438d247ecb70b34ad09879c1a7675d",
+      "transportTestSHA256": "dfdaad093fd1e26c8ca53a1a78b08a92b60c3e41ebf5372d0a8aa0a70f8a2ece"
+    },
+    "build": {
+      "cwd": "frontend",
+      "command": [
+        "npm.cmd",
+        "run",
+        "build:verify"
+      ],
+      "exit": 0,
+      "counts": {
+        "tests": null,
+        "pass": null,
+        "fail": null,
+        "skipped": null,
+        "cancelled": null
+      },
+      "log": "docs/evidence/step-4a-f3-remediation-v1/build.log",
+      "logSha256": "bafa5b2facace65b1b19adb2ea60aef98af2fdabb4c155561d65d33073f91cee",
+      "transportSHA256": "66b4a9199b2af389d06ee04b5776dd702d438d247ecb70b34ad09879c1a7675d",
+      "transportTestSHA256": "dfdaad093fd1e26c8ca53a1a78b08a92b60c3e41ebf5372d0a8aa0a70f8a2ece"
+    },
+    "inventory": {
+      "cwd": ".",
+      "command": [
+        "node",
+        "scripts/run-route-inventory.cjs",
+        "--check"
+      ],
+      "exit": 0,
+      "counts": {
+        "tests": null,
+        "pass": null,
+        "fail": null,
+        "skipped": null,
+        "cancelled": null
+      },
+      "log": "docs/evidence/step-4a-f3-remediation-v1/inventory.log",
+      "logSha256": "ee243fd483cbdf6cf6f248ea815abf75b2fdbc49db979ad9aa594be4d61d2c33",
+      "transportSHA256": "66b4a9199b2af389d06ee04b5776dd702d438d247ecb70b34ad09879c1a7675d",
+      "transportTestSHA256": "dfdaad093fd1e26c8ca53a1a78b08a92b60c3e41ebf5372d0a8aa0a70f8a2ece"
+    }
+  },
+  "reusedF3IndependentBackend": {
+    "unit": {
+      "command": [
+        "node",
+        "scripts/run-tests.cjs"
+      ],
+      "counts": {
+        "tests": 72,
+        "pass": 72,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "exit": 0,
+      "log": "docs/evidence/step-4a-f3-independent-acceptance/unit.log",
+      "inputs": "docs/evidence/step-4a-f3-independent-acceptance/unit.inputs.sha256",
+      "inputsSha256": "0f958ff6ef240c066cc84f88142503dbb62d41d7984ad0b1dd4d2ec5af912608",
+      "logSha256": "0f0d1e830c4696de944a29494e0a16090a6a0a9173f1840d20fafdb19133e619",
+      "matchingFingerprints": 163,
+      "unconsumedDifferences": [
+        "P0_ROUTE_EVENT_INVENTORY.md",
+        "frontend/src/utils/secureSocket.ts",
+        "frontend/test/security-transport.test.cjs"
+      ],
+      "dependencyProof": "The explicit backend-only Node test lists in backend/scripts/run-tests.cjs do not compile the socket client, load its frontend test, or read the human-readable socket subscriber inventory. The tests read the unchanged machine-readable route inventory. All backend, runner, policy and emulator input bytes match. Neither reused suite includes the production-entry browsers."
+    },
+    "full": {
+      "command": [
+        "node",
+        "scripts/run-emulator.cjs"
+      ],
+      "counts": {
+        "tests": 406,
+        "pass": 406,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "exit": 0,
+      "log": "docs/evidence/step-4a-f3-independent-acceptance/full.log",
+      "inputs": "docs/evidence/step-4a-f3-independent-acceptance/full.inputs.sha256",
+      "inputsSha256": "0f958ff6ef240c066cc84f88142503dbb62d41d7984ad0b1dd4d2ec5af912608",
+      "logSha256": "e47b076b9159c96be608fb943f29c52e0d3757af38a603987df0139e87dde48b",
+      "matchingFingerprints": 163,
+      "unconsumedDifferences": [
+        "P0_ROUTE_EVENT_INVENTORY.md",
+        "frontend/src/utils/secureSocket.ts",
+        "frontend/test/security-transport.test.cjs"
+      ],
+      "dependencyProof": "The explicit backend-only Node test lists in backend/scripts/run-tests.cjs do not compile the socket client, load its frontend test, or read the human-readable socket subscriber inventory. The tests read the unchanged machine-readable route inventory. All backend, runner, policy and emulator input bytes match. Neither reused suite includes the production-entry browsers."
+    }
+  },
+  "recoveryMilliseconds": {
+    "kitchen handshake": 2370,
+    "staff-dashboard handshake": 2606,
+    "kitchen auth-http": 2446,
+    "kitchen server-http": 4172,
+    "staff-dashboard room": 2638,
+    "staff-dashboard revalidation": 2315
+  },
+  "screenshots": {
+    "kitchen-handshake-recovered.png": "309249dd875cf98fb0f21b70962a8521f05db689c240ef5b6e96f62864c7ffb9",
+    "staff-dashboard-handshake-recovered.png": "309249dd875cf98fb0f21b70962a8521f05db689c240ef5b6e96f62864c7ffb9",
+    "kitchen-auth-http-recovered.png": "309249dd875cf98fb0f21b70962a8521f05db689c240ef5b6e96f62864c7ffb9",
+    "kitchen-server-http-recovered.png": "309249dd875cf98fb0f21b70962a8521f05db689c240ef5b6e96f62864c7ffb9",
+    "staff-dashboard-room-recovered.png": "309249dd875cf98fb0f21b70962a8521f05db689c240ef5b6e96f62864c7ffb9",
+    "staff-dashboard-revalidation-recovered.png": "309249dd875cf98fb0f21b70962a8521f05db689c240ef5b6e96f62864c7ffb9"
+  },
+  "pending": [],
+  "nonpassing": [],
+  "shutdown": {
+    "observedAt": "2026-12-11T20:04:27.3256950+05:30",
+    "reviewListeners": [],
+    "reviewProcesses": [],
+    "ownerListeners": []
+  }
+}

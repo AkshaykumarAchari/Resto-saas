@@ -1,0 +1,34 @@
+{
+  "backend/ordering.js": {
+    "original_sha256": "c3561525faf675f9df85d3029a708eb8572f4a5677cb0e2429b0e42573dd174f",
+    "candidate_sha256": "1d15ad9f94be374ac3b9376677db554f360a0fd718f12443e40cc360cda5fff3"
+  },
+  "backend/payments.js": {
+    "original_sha256": "010459a2f3b950d3d3d9938b6fe0ad5cc1c5f34b3583bd261a2c9f5bd37b471d",
+    "candidate_sha256": "939d21a729465ca12ca714653620fadbb059273edf9d98c5cf6cc7f578d19470"
+  },
+  "backend/test/baseline.test.cjs": {
+    "original_sha256": "e93bb3440baff782f1f466c020dcba41e1b0ea1485d769af33c1d53c0140a3b9",
+    "candidate_sha256": "c2bcdcc04eec1dd17df362fc51eb63ad73a1255e6e678fb9f41266e1db7ae558"
+  },
+  "backend/test/deferred-integrity.test.cjs": {
+    "original_sha256": null,
+    "candidate_sha256": "135ffd5dd4c549a776c8c2a2afb44731b864dc8c590173add9f2eb29b7ef9482"
+  },
+  "backend/scripts/run-tests.cjs": {
+    "original_sha256": "467f0362fb7049d63d6e928c9b3c5d5124cd54010acf8320727687b4719e0afb",
+    "candidate_sha256": "c73ed833dc359ca606ae0a7ebb2c7480679130f5d9e3f98a79093e440d679a9f"
+  },
+  "firestore.indexes.json": {
+    "original_sha256": "f9af1fc7b4c8095102eb9be2e59295fd83ba8ca04cdbd2d369b81a4745db0fdd",
+    "candidate_sha256": "a8cdf4f10723b427ba31bcbc278c098b766ca0a9bfdb5112637182cb5025c749"
+  },
+  "backend/test/ordering.test.cjs": {
+    "original_sha256": "021ff22d9fb19b19a4377855baf6cb4c27c1790e6bf0ee47ca6a26f067a02b26",
+    "candidate_sha256": "0881f5f8993ebeb25bb822024a604c2ce22bfc81c3b03769cc926cf366b5b751"
+  },
+  "backend/test/write-suspension-audit.test.cjs": {
+    "original_sha256": "8d2e24d3699902eb06eff69ee1b46111ef6b591ced178ec3780cb31c582397a0",
+    "candidate_sha256": "cb0f77c30691fa654fc1b62f67f33c2633a38617ad9883f5f9b3c11061a667a9"
+  }
+}

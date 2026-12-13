@@ -1,0 +1,39 @@
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "description": "",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "check:syntax": "node scripts/check-syntax.cjs",
+    "test": "node scripts/run-tests.cjs",
+    "test:emulator": "node scripts/run-emulator.cjs",
+    "inventory:check": "node ../scripts/run-route-inventory.cjs --check",
+    "test:browser": "node scripts/run-emulator.cjs --browser"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "bullmq": "^5.78.0",
+    "cloudinary": "^2.10.0",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "firebase-admin": "^13.9.0",
+    "google-auth-library": "^10.6.2",
+    "ioredis": "^5.11.1",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.6.1",
+    "multer": "^2.1.1",
+    "node-appwrite": "^24.1.0",
+    "socket.io": "^4.8.3"
+  },
+  "devDependencies": {
+    "firebase-tools": "15.30.2",
+    "socket.io-client": "4.8.3"
+  },
+  "engines": {
+    "node": ">=24 <25 || >=26 <27"
+  }
+}

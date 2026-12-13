@@ -1,0 +1,23 @@
+﻿{
+    "observedAt":  "2026-12-11T20:30:49.095+05:30",
+    "reviewPorts":  [
+                        18085,
+                        19150,
+                        14400,
+                        14500,
+                        28085,
+                        29150,
+                        24400,
+                        24500
+                    ],
+    "reviewListeners":  [
+
+                        ],
+    "matchingGuardedProcesses":  [
+
+                                 ],
+    "inspectedProcessCount":  21,
+    "ownerListeners":  [
+
+                       ]
+}

@@ -1,0 +1,24 @@
+{
+  "start": "2026-12-12T16:58:54.177064+05:30",
+  "end": "2026-12-12T17:02:13.800936+05:30",
+  "cwd": "backend",
+  "command": [
+    "node",
+    "C:\\Users\\Akshay\\Resto-saas\\resto-pos\\resto-pos\\docs\\evidence\\step-4a-f3-remediation-v2\\browser-lane.cjs",
+    "--browser"
+  ],
+  "exit": 0,
+  "firestore": "127.0.0.1:38085",
+  "listenersAfter": [],
+  "counts": {
+    "tests": 49,
+    "pass": 49,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "log": "docs/evidence/step-4b-01/browser.log",
+  "logSha256": "6f007a6224ff25674f3f1a9b27361cebaeb535830d720334c6cbf3d7825bf7f1",
+  "inputs": "docs/evidence/step-4b-01/browser.inputs.sha256",
+  "inputsSha256": "a4b061491f1926f097ee0c449e284388875db303e12214f190a8af73349c392b"
+}

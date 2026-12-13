@@ -1,0 +1,27 @@
+{
+  "start": "2026-12-12T18:28:34.096395+05:30",
+  "end": "2026-12-12T18:28:43.520321+05:30",
+  "cwd": "frontend",
+  "command": [
+    "cmd.exe",
+    "/d",
+    "/c",
+    "npm.cmd",
+    "run",
+    "build:verify"
+  ],
+  "exit": 1,
+  "firestore": null,
+  "listenersAfter": [],
+  "counts": {
+    "tests": null,
+    "pass": null,
+    "fail": null,
+    "skipped": null,
+    "cancelled": null
+  },
+  "log": "docs/evidence/step-4b-01-r1/build-retry.log",
+  "logSha256": "31c5ded1d8ba039cdf64c5b081bad2fd86b19dfc115b18c44f77c77834ebb5df",
+  "inputs": "docs/evidence/step-4b-01-r1/build-retry.inputs.sha256",
+  "inputsSha256": "5a92ecd7cd9fed0b4a7db6a3bc796cee3c4d9021bf939a2649df9ee076f9f820"
+}

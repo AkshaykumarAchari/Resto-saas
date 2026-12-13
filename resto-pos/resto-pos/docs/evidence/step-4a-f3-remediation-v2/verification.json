@@ -1,0 +1,951 @@
+{
+  "verdict": "DEVELOPER PASS",
+  "updatedAt": "2026-12-11T21:12:29.180369+05:30",
+  "intake": {
+    "candidate": {
+      "matches": 521,
+      "sha256": "8c380926beaf7443509adf33288a6dcd59c810a4058f0e6adcb56ddf54073bba",
+      "manifest": "docs/STEP_4A_F3_REMEDIATION_V1.sha256"
+    },
+    "protected": {
+      "matches": 51,
+      "sha256": "bb1faf5101a261a9efc2a9644b645ee1d08f7547684b194fd13f9dc90dc2df42",
+      "manifest": "backend/node_modules/.cache/reztro-4a-access-independent-20261204/protected.sha256"
+    },
+    "observedAt": "2026-12-11T20:50:33.987040+05:30"
+  },
+  "sourceChanges": [
+    "P0_ROUTE_EVENT_INVENTORY.md",
+    "backend/security-realtime.js",
+    "backend/test/socket-security.test.cjs",
+    "docs/route-event-inventory.json",
+    "frontend/src/utils/secureSocket.ts",
+    "frontend/test/security-transport.test.cjs"
+  ],
+  "protectedVerified": 51,
+  "closingSourceFingerprints": {
+    "path": "docs/evidence/step-4a-f3-remediation-v2/current-source.sha256",
+    "sha256": "79de3f518572978073fb098d06d398e692886bdb540c0c1fc922711829ad845e"
+  },
+  "mandatory": {
+    "transport": 46,
+    "frontend": 86,
+    "socket": 39,
+    "unit": 72,
+    "full": 407,
+    "green-conflict-browser": 7,
+    "scoped-refusal-browser": 9,
+    "recovery-browser": 12,
+    "recovery-expiry": 3,
+    "presence-browser": 9,
+    "five-app-browser": 49,
+    "sdk-heartbeat": 1,
+    "build": null,
+    "types": null,
+    "inventory": null,
+    "syntax": null
+  },
+  "suites": {
+    "syntax": {
+      "cwd": "backend",
+      "command": [
+        "npm",
+        "run",
+        "check:syntax"
+      ],
+      "exit": 0,
+      "counts": {},
+      "log": {
+        "path": "docs/evidence/step-4a-f3-remediation-v2/syntax.log",
+        "sha256": "42e7543f4372de31971d26da102f4877feade88a7294033d43cdaba165987ad9"
+      },
+      "exitFile": {
+        "path": "docs/evidence/step-4a-f3-remediation-v2/syntax.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      },
+      "currentSourceSnapshot": {
+        "path": "docs/evidence/step-4a-f3-remediation-v2/current-source.sha256",
+        "sha256": "79de3f518572978073fb098d06d398e692886bdb540c0c1fc922711829ad845e"
+      }
+    },
+    "red-unit": {
+      "cwd": "frontend",
+      "command": [
+        "node",
+        "--test",
+        "test/security-transport.test.cjs"
+      ],
+      "exit": 1,
+      "counts": {
+        "tests": 46,
+        "pass": 44,
+        "fail": 2,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "log": {
+        "path": "docs/evidence/step-4a-f3-remediation-v2/red-unit.log",
+        "sha256": "90f7a9b5d9c825539968e603dfd1f4d1a910d27fa7c21f0fbeffc0d2df9c4e32"
+      },
+      "exitFile": {
+        "path": "docs/evidence/step-4a-f3-remediation-v2/red-unit.exit",
+        "sha256": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+      },
+      "currentSourceSnapshot": {
+        "path": "docs/evidence/step-4a-f3-remediation-v2/current-source.sha256",
+        "sha256": "79de3f518572978073fb098d06d398e692886bdb540c0c1fc922711829ad845e"
+      },
+      "runtimeFingerprint": "66b4a9199b2af389d06ee04b5776dd702d438d247ecb70b34ad09879c1a7675d",
+      "testFingerprint": "e143a62cfe526ca69965f834db30dd07db4089575592787f444f193a40a09dba"
+    },
+    "transport": {
+      "cwd": "frontend",
+      "command": [
+        "node",
+        "--test",
+        "test/security-transport.test.cjs"
+      ],
+      "exit": 0,
+      "counts": {
+        "tests": 46,
+        "pass": 46,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "log": {
+        "path": "docs/evidence/step-4a-f3-remediation-v2/transport.log",
+        "sha256": "2963229f333a40b9635a8fbe2d2dd3dd348a8a8d50f08629ad77e31e9eef0933"
+      },
+      "exitFile": {
+        "path": "docs/evidence/step-4a-f3-remediation-v2/transport.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      },
+      "currentSourceSnapshot": {
+        "path": "docs/evidence/step-4a-f3-remediation-v2/current-source.sha256",
+        "sha256": "79de3f518572978073fb098d06d398e692886bdb540c0c1fc922711829ad845e"
+      }
+    },
+    "frontend": {
+      "cwd": "frontend",
+      "command": [
+        "npm",
+        "test"
+      ],
+      "exit": 0,
+      "counts": {
+        "tests": 86,
+        "pass": 86,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "log": {
+        "path": "docs/evidence/step-4a-f3-remediation-v2/frontend.log",
+        "sha256": "5e789a2ce0b6f6f2c1cfb6f82afa3dfbc2e637ea67487c3ce15956ddc9d141cd"
+      },
+      "exitFile": {
+        "path": "docs/evidence/step-4a-f3-remediation-v2/frontend.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      },
+      "currentSourceSnapshot": {
+        "path": "docs/evidence/step-4a-f3-remediation-v2/current-source.sha256",
+        "sha256": "79de3f518572978073fb098d06d398e692886bdb540c0c1fc922711829ad845e"
+      }
+    },
+    "types": {
+      "cwd": "frontend",
+      "command": [
+        "npm",
+        "run",
+        "typecheck:baseline"
+      ],
+      "exit": 0,
+      "counts": {},
+      "log": {
+        "path": "docs/evidence/step-4a-f3-remediation-v2/types.log",
+        "sha256": "cbc7d618b29e8a81965ec8719becc0b2441d44ceeb02a62cfb0ec5e161501b31"
+      },
+      "exitFile": {
+        "path": "docs/evidence/step-4a-f3-remediation-v2/types.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      },
+      "currentSourceSnapshot": {
+        "path": "docs/evidence/step-4a-f3-remediation-v2/current-source.sha256",
+        "sha256": "79de3f518572978073fb098d06d398e692886bdb540c0c1fc922711829ad845e"
+      }
+    },
+    "build": {
+      "cwd": "frontend",
+      "command": [
+        "npm",
+        "run",
+        "build:verify"
+      ],
+      "exit": 0,
+      "counts": {},
+      "log": {
+        "path": "docs/evidence/step-4a-f3-remediation-v2/build.log",
+        "sha256": "2288a36bbe19a4258ff0c1ffbafd89b4935a1eb51100234886dd66d88818d872"
+      },
+      "exitFile": {
+        "path": "docs/evidence/step-4a-f3-remediation-v2/build.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      },
+      "currentSourceSnapshot": {
+        "path": "docs/evidence/step-4a-f3-remediation-v2/current-source.sha256",
+        "sha256": "79de3f518572978073fb098d06d398e692886bdb540c0c1fc922711829ad845e"
+      }
+    },
+    "build-sandbox-attempt": {
+      "cwd": "frontend",
+      "command": [
+        "npm",
+        "run",
+        "build:verify"
+      ],
+      "exit": 1,
+      "counts": {},
+      "log": {
+        "path": "docs/evidence/step-4a-f3-remediation-v2/build-sandbox-attempt.log",
+        "sha256": "14dbff11a438366bcc97c086b084b4e6385d866023c7268a1c07e8d22109131a"
+      },
+      "exitFile": {
+        "path": "docs/evidence/step-4a-f3-remediation-v2/build-sandbox-attempt.exit",
+        "sha256": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+      },
+      "currentSourceSnapshot": {
+        "path": "docs/evidence/step-4a-f3-remediation-v2/current-source.sha256",
+        "sha256": "79de3f518572978073fb098d06d398e692886bdb540c0c1fc922711829ad845e"
+      }
+    },
+    "inventory": {
+      "cwd": ".",
+      "command": [
+        "node",
+        "scripts/run-route-inventory.cjs",
+        "--check"
+      ],
+      "exit": 0,
+      "counts": {},
+      "log": {
+        "path": "docs/evidence/step-4a-f3-remediation-v2/inventory.log",
+        "sha256": "ee243fd483cbdf6cf6f248ea815abf75b2fdbc49db979ad9aa594be4d61d2c33"
+      },
+      "exitFile": {
+        "path": "docs/evidence/step-4a-f3-remediation-v2/inventory.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      },
+      "currentSourceSnapshot": {
+        "path": "docs/evidence/step-4a-f3-remediation-v2/current-source.sha256",
+        "sha256": "79de3f518572978073fb098d06d398e692886bdb540c0c1fc922711829ad845e"
+      }
+    },
+    "sdk-heartbeat": {
+      "cwd": ".",
+      "command": [
+        "node",
+        "--test",
+        "docs/evidence/step-4a-f3-independent-reacceptance-v1/sdk-heartbeat.test.cjs"
+      ],
+      "exit": 0,
+      "counts": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "log": {
+        "path": "docs/evidence/step-4a-f3-remediation-v2/sdk-heartbeat.log",
+        "sha256": "a44f18dc4a7c3872f57bd8a77eabb0f3e98250aa2c9ee31d4586197ffcb7ee36"
+      },
+      "exitFile": {
+        "path": "docs/evidence/step-4a-f3-remediation-v2/sdk-heartbeat.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      },
+      "currentSourceSnapshot": {
+        "path": "docs/evidence/step-4a-f3-remediation-v2/current-source.sha256",
+        "sha256": "79de3f518572978073fb098d06d398e692886bdb540c0c1fc922711829ad845e"
+      },
+      "harness": {
+        "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/sdk-heartbeat.test.cjs",
+        "sha256": "a785c138712f3fd5f4eccf1edb63d74795579d63c9de64d2c25b0c0b426ffe6c"
+      },
+      "installedInputs": [
+        {
+          "path": "frontend/node_modules/socket.io-client/package.json",
+          "sha256": "69aacfccf32c81095a560cc29026eb79c3108ad28ae193bed54fb8f031b0cd9d"
+        },
+        {
+          "path": "frontend/node_modules/engine.io-client/package.json",
+          "sha256": "d32667c28061bddd11c29789bc0bcd5dc36454fdbdf24f4719e274165dca2a50"
+        },
+        {
+          "path": "backend/node_modules/socket.io/package.json",
+          "sha256": "1508f8ace1f6faf56a5ed767fe22e8af6026e1c4244ae7a8438f6a04e8c93f7e"
+        }
+      ]
+    },
+    "five-app-browser": {
+      "startedAt": "2026-12-11T20:59:48.023333+05:30",
+      "finishedAt": "2026-12-11T21:03:42.733171+05:30",
+      "cwd": "backend",
+      "command": [
+        "node",
+        "C:\\Users\\Akshay\\Resto-saas\\resto-pos\\resto-pos\\docs\\evidence\\step-4a-f3-remediation-v2\\browser-lane.cjs",
+        "--browser"
+      ],
+      "firestore": "127.0.0.1:38085",
+      "exit": 0,
+      "counts": {
+        "tests": 49,
+        "pass": 49,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "log": {
+        "path": "docs/evidence/step-4a-f3-remediation-v2/five-app-browser.log",
+        "sha256": "a95813d4b6015b594b2d9c64fc48a7dba6db38b180bddf9ac9a9f3164b254bff"
+      },
+      "logSha256": "a95813d4b6015b594b2d9c64fc48a7dba6db38b180bddf9ac9a9f3164b254bff",
+      "inputs": {
+        "path": "docs/evidence/step-4a-f3-remediation-v2/five-app-browser.inputs.sha256",
+        "sha256": "3254e097c69003500174d409f4159453f8c1f2a6d578aa99c2dabd41843cff1f"
+      },
+      "inputsSha256": "3254e097c69003500174d409f4159453f8c1f2a6d578aa99c2dabd41843cff1f",
+      "isolatedListenersAfter": [],
+      "checkpoint": {
+        "path": "docs/evidence/step-4a-f3-remediation-v2/five-app-browser.json",
+        "sha256": "7b3066ca7df8f088c6d4d8d3fc14530facffe0d17534bc87c5b8f026688a80e5"
+      },
+      "fingerprintDifferencesToClosingTree": []
+    },
+    "full": {
+      "startedAt": "2026-12-11T20:56:13.333037+05:30",
+      "finishedAt": "2026-12-11T21:11:36.304283+05:30",
+      "cwd": "backend",
+      "command": [
+        "node",
+        "scripts/run-emulator.cjs"
+      ],
+      "firestore": "127.0.0.1:18085",
+      "exit": 0,
+      "counts": {
+        "tests": 407,
+        "pass": 407,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "log": {
+        "path": "docs/evidence/step-4a-f3-remediation-v2/full.log",
+        "sha256": "7e89b9eece72edecb59dc71ba192a4a3fc09ae884b5966f2b1fc399e4c79786a"
+      },
+      "logSha256": "7e89b9eece72edecb59dc71ba192a4a3fc09ae884b5966f2b1fc399e4c79786a",
+      "inputs": {
+        "path": "docs/evidence/step-4a-f3-remediation-v2/full.inputs.sha256",
+        "sha256": "8f94ca26643796d81a577b17df9837cbd98869b1aff39ebc5f8f1a5360c1ef36"
+      },
+      "inputsSha256": "8f94ca26643796d81a577b17df9837cbd98869b1aff39ebc5f8f1a5360c1ef36",
+      "isolatedListenersAfter": [],
+      "checkpoint": {
+        "path": "docs/evidence/step-4a-f3-remediation-v2/full.json",
+        "sha256": "19baa64e13e1904a985dacc0873cd75a324c49ed66a6f53c9d137479a503f156"
+      },
+      "fingerprintDifferencesToClosingTree": [
+        "P0_ROUTE_EVENT_INVENTORY.md",
+        "docs/route-event-inventory.json"
+      ]
+    },
+    "green-conflict-browser": {
+      "startedAt": "2026-12-11T20:53:30.722607+05:30",
+      "finishedAt": "2026-12-11T20:54:42.670788+05:30",
+      "command": [
+        "node",
+        "docs\\evidence\\step-4a-f3-independent-reacceptance-v1\\command-conflict-browser.cjs"
+      ],
+      "exit": 0,
+      "counts": {
+        "tests": 7,
+        "pass": 7,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "log": {
+        "path": "docs/evidence/step-4a-f3-remediation-v2/green-conflict-browser.log",
+        "sha256": "4f6d1e6ad9831e81b05981f94c5dfcfddd4141d02ed0c81bb42da8046b9c561f"
+      },
+      "sha256": "4f6d1e6ad9831e81b05981f94c5dfcfddd4141d02ed0c81bb42da8046b9c561f",
+      "fingerprints": "docs/evidence/step-4a-f3-remediation-v2/green-conflict-browser.inputs.sha256",
+      "fingerprintSha256": "2201dd4f056c004dfb1b22bf51d47834961571e15b19900ccabf3133a3cc8bbd",
+      "guardListenersAfter": [],
+      "ownerListenersBefore": [],
+      "ownerListenersAfter": [],
+      "inputs": {
+        "path": "docs/evidence/step-4a-f3-remediation-v2/green-conflict-browser.inputs.sha256",
+        "sha256": "2201dd4f056c004dfb1b22bf51d47834961571e15b19900ccabf3133a3cc8bbd"
+      },
+      "checkpoint": {
+        "path": "docs/evidence/step-4a-f3-remediation-v2/green-conflict-browser.json",
+        "sha256": "3630be9157af16ab522fc2c484c74f66f2aa565e982499ea866a6c6184990f0f"
+      },
+      "fingerprintDifferencesToClosingTree": [
+        "backend/test/socket-security.test.cjs",
+        "docs/evidence/step-4a-f3-remediation-v2/run-conflict.py"
+      ],
+      "originalRunner": {
+        "path": "docs/evidence/step-4a-f3-remediation-v2/run-original-conflict.py",
+        "sha256": "6a5723924debe96a86e6fb0078efe5d877e4953a0a5b97b5f53d6cb65eca1a10"
+      }
+    },
+    "presence-browser": {
+      "startedAt": "2026-12-11T20:56:49.526805+05:30",
+      "finishedAt": "2026-12-11T20:59:47.726259+05:30",
+      "cwd": "backend",
+      "command": [
+        "node",
+        "C:\\Users\\Akshay\\Resto-saas\\resto-pos\\resto-pos\\docs\\evidence\\step-4a-f3-remediation-v2\\browser-lane.cjs",
+        "--presence-browser"
+      ],
+      "firestore": "127.0.0.1:38085",
+      "exit": 0,
+      "counts": {
+        "tests": 9,
+        "pass": 9,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "log": {
+        "path": "docs/evidence/step-4a-f3-remediation-v2/presence-browser.log",
+        "sha256": "9e3238dab9b217e5111fdaf6ee325768198aa4afc3a22e9f3253fc541c130b2a"
+      },
+      "logSha256": "9e3238dab9b217e5111fdaf6ee325768198aa4afc3a22e9f3253fc541c130b2a",
+      "inputs": {
+        "path": "docs/evidence/step-4a-f3-remediation-v2/presence-browser.inputs.sha256",
+        "sha256": "f389890f67dd8030200f564c4f99be921a84b49254d7e95bd4be564f30e40c32"
+      },
+      "inputsSha256": "f389890f67dd8030200f564c4f99be921a84b49254d7e95bd4be564f30e40c32",
+      "isolatedListenersAfter": [],
+      "checkpoint": {
+        "path": "docs/evidence/step-4a-f3-remediation-v2/presence-browser.json",
+        "sha256": "757609bc07dd5cc59552545414baa91683515d974bdb84917006c7da98c3a319"
+      },
+      "fingerprintDifferencesToClosingTree": [
+        "P0_ROUTE_EVENT_INVENTORY.md",
+        "docs/route-event-inventory.json"
+      ]
+    },
+    "recovery-browser": {
+      "startedAt": "2026-12-11T21:02:24.136679+05:30",
+      "finishedAt": "2026-12-11T21:04:21.806448+05:30",
+      "command": [
+        "node",
+        "docs\\evidence\\step-4a-f3-independent-reacceptance-v1\\recovery-browser.cjs"
+      ],
+      "exit": 0,
+      "counts": {
+        "tests": 12,
+        "pass": 12,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "log": {
+        "path": "docs/evidence/step-4a-f3-remediation-v2/recovery-browser.log",
+        "sha256": "87f4e575ebefb1132e4f826798ce05821ac9a85302ea75a7682eca4cc5a10574"
+      },
+      "sha256": "87f4e575ebefb1132e4f826798ce05821ac9a85302ea75a7682eca4cc5a10574",
+      "fingerprints": "docs/evidence/step-4a-f3-remediation-v2/recovery-browser.inputs.sha256",
+      "fingerprintSha256": "4dfc12cd5538ff107a06d0e0a2ffa7828197cc12d4d03c222196e506213c1fcb",
+      "guardListenersAfter": [],
+      "ownerListenersBefore": [],
+      "ownerListenersAfter": [],
+      "inputs": {
+        "path": "docs/evidence/step-4a-f3-remediation-v2/recovery-browser.inputs.sha256",
+        "sha256": "4dfc12cd5538ff107a06d0e0a2ffa7828197cc12d4d03c222196e506213c1fcb"
+      },
+      "checkpoint": {
+        "path": "docs/evidence/step-4a-f3-remediation-v2/recovery-browser.json",
+        "sha256": "f507c71b79b424152bda6c034f6bc209dc6cddfb4544d4470803d3922f36ff94"
+      },
+      "fingerprintDifferencesToClosingTree": []
+    },
+    "recovery-expiry": {
+      "startedAt": "2026-12-11T21:04:22.217190+05:30",
+      "finishedAt": "2026-12-11T21:04:45.819032+05:30",
+      "command": [
+        "node",
+        "docs\\evidence\\step-4a-f3-independent-reacceptance-v1\\recovery-expiry.cjs"
+      ],
+      "exit": 0,
+      "counts": {
+        "tests": 3,
+        "pass": 3,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "log": {
+        "path": "docs/evidence/step-4a-f3-remediation-v2/recovery-expiry.log",
+        "sha256": "f4902b6d015f615cc72de3f9bb6205522dcd8a1e6f4ce52d62112b77b0ae4606"
+      },
+      "sha256": "f4902b6d015f615cc72de3f9bb6205522dcd8a1e6f4ce52d62112b77b0ae4606",
+      "fingerprints": "docs/evidence/step-4a-f3-remediation-v2/recovery-expiry.inputs.sha256",
+      "fingerprintSha256": "9ae15832ba20c24e8ac11832c8be8ca58ee129476ec12b299dc899cffec5eced",
+      "guardListenersAfter": [],
+      "ownerListenersBefore": [],
+      "ownerListenersAfter": [],
+      "inputs": {
+        "path": "docs/evidence/step-4a-f3-remediation-v2/recovery-expiry.inputs.sha256",
+        "sha256": "9ae15832ba20c24e8ac11832c8be8ca58ee129476ec12b299dc899cffec5eced"
+      },
+      "checkpoint": {
+        "path": "docs/evidence/step-4a-f3-remediation-v2/recovery-expiry.json",
+        "sha256": "94508fbace81d16992b9b90dfd4d13c3b4aef7239d5a55444395aed24b103e30"
+      },
+      "fingerprintDifferencesToClosingTree": []
+    },
+    "red-conflict-browser": {
+      "startedAt": "2026-12-11T20:50:53.358413+05:30",
+      "finishedAt": "2026-12-11T20:51:57.111823+05:30",
+      "command": [
+        "node",
+        "docs\\evidence\\step-4a-f3-independent-reacceptance-v1\\command-conflict-browser.cjs"
+      ],
+      "exit": 1,
+      "counts": {
+        "tests": 7,
+        "pass": 5,
+        "fail": 2,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "log": {
+        "path": "docs/evidence/step-4a-f3-remediation-v2/red-conflict-browser.log",
+        "sha256": "154cb2e4dc07aa616b6c99d2c6de50bb73be13f37c1f9fef93a9ae268b4be4e8"
+      },
+      "sha256": "154cb2e4dc07aa616b6c99d2c6de50bb73be13f37c1f9fef93a9ae268b4be4e8",
+      "fingerprints": "docs/evidence/step-4a-f3-remediation-v2/red-conflict-browser.inputs.sha256",
+      "fingerprintSha256": "09834de44533f92eaaa3d6c6751d3d7d477e9b3cfbb75ab251af878bf0940713",
+      "guardListenersAfter": [],
+      "ownerListenersBefore": [],
+      "ownerListenersAfter": [],
+      "inputs": {
+        "path": "docs/evidence/step-4a-f3-remediation-v2/red-conflict-browser.inputs.sha256",
+        "sha256": "09834de44533f92eaaa3d6c6751d3d7d477e9b3cfbb75ab251af878bf0940713"
+      },
+      "checkpoint": {
+        "path": "docs/evidence/step-4a-f3-remediation-v2/red-conflict-browser.json",
+        "sha256": "a41c9e5c94e245935463b5084f3d748c1465829acf47aec900a4404661bc1314"
+      },
+      "fingerprintDifferencesToClosingTree": [
+        "backend/security-realtime.js",
+        "backend/test/socket-security.test.cjs",
+        "docs/evidence/step-4a-f3-remediation-v2/run-conflict.py",
+        "frontend/src/utils/secureSocket.ts",
+        "frontend/test/security-transport.test.cjs"
+      ],
+      "originalRunner": {
+        "path": "docs/evidence/step-4a-f3-remediation-v2/run-original-conflict.py",
+        "sha256": "6a5723924debe96a86e6fb0078efe5d877e4953a0a5b97b5f53d6cb65eca1a10"
+      }
+    },
+    "scoped-refusal-browser-attempt1": {
+      "startedAt": "2026-12-11T20:56:43.974148+05:30",
+      "finishedAt": "2026-12-11T20:58:02.685926+05:30",
+      "command": [
+        "node",
+        "docs\\evidence\\step-4a-f3-remediation-v2\\scoped-refusal-browser.cjs"
+      ],
+      "exit": 1,
+      "counts": {
+        "tests": 6,
+        "pass": 4,
+        "fail": 2,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "log": {
+        "path": "docs/evidence/step-4a-f3-remediation-v2/scoped-refusal-browser-attempt1.log",
+        "sha256": "147c5db0e6a95ee6f42d201baffab792f5352a5bc0becfadebffc3ffa39898b7"
+      },
+      "sha256": "147c5db0e6a95ee6f42d201baffab792f5352a5bc0becfadebffc3ffa39898b7",
+      "fingerprints": "docs/evidence/step-4a-f3-remediation-v2/scoped-refusal-browser.inputs.sha256",
+      "fingerprintSha256": "b557aeed5c8ec41750c8ef182681049856d6cc78c50ed09e17df10e8a131d4fa",
+      "guardListenersAfter": [],
+      "ownerListenersBefore": [],
+      "ownerListenersAfter": [],
+      "inputs": {
+        "path": "docs/evidence/step-4a-f3-remediation-v2/scoped-refusal-browser-attempt1.inputs.sha256",
+        "sha256": "b557aeed5c8ec41750c8ef182681049856d6cc78c50ed09e17df10e8a131d4fa"
+      },
+      "checkpoint": {
+        "path": "docs/evidence/step-4a-f3-remediation-v2/scoped-refusal-browser-attempt1.json",
+        "sha256": "de6319d0926951a43306d4e27985d09537c4498524fb71f0a434ebe2ca1f433d"
+      },
+      "fingerprintDifferencesToClosingTree": [
+        "docs/evidence/step-4a-f3-remediation-v2/scoped-refusal-cases.cjs"
+      ]
+    },
+    "scoped-refusal-browser-attempt2": {
+      "startedAt": "2026-12-11T20:58:38.775110+05:30",
+      "finishedAt": "2026-12-11T20:59:52.702636+05:30",
+      "command": [
+        "node",
+        "docs\\evidence\\step-4a-f3-remediation-v2\\scoped-refusal-browser.cjs"
+      ],
+      "exit": 1,
+      "counts": {
+        "tests": 7,
+        "pass": 5,
+        "fail": 2,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "log": {
+        "path": "docs/evidence/step-4a-f3-remediation-v2/scoped-refusal-browser-attempt2.log",
+        "sha256": "5dbfc86b420dd04cbdafedbcea06373a212fa6d449b60a10778e70e373fe420e"
+      },
+      "sha256": "5dbfc86b420dd04cbdafedbcea06373a212fa6d449b60a10778e70e373fe420e",
+      "fingerprints": "docs/evidence/step-4a-f3-remediation-v2/scoped-refusal-browser.inputs.sha256",
+      "fingerprintSha256": "03b5bcd62c713b8aed7ab7d63f4a4080cf34faa370546d968c0e8f67296f4f0b",
+      "guardListenersAfter": [],
+      "ownerListenersBefore": [],
+      "ownerListenersAfter": [],
+      "inputs": {
+        "path": "docs/evidence/step-4a-f3-remediation-v2/scoped-refusal-browser-attempt2.inputs.sha256",
+        "sha256": "03b5bcd62c713b8aed7ab7d63f4a4080cf34faa370546d968c0e8f67296f4f0b"
+      },
+      "checkpoint": {
+        "path": "docs/evidence/step-4a-f3-remediation-v2/scoped-refusal-browser-attempt2.json",
+        "sha256": "13b4f5c38b953798e9fc7c89790e0adbba1c528730a5ef2e58e1d403c4973423"
+      },
+      "fingerprintDifferencesToClosingTree": [
+        "docs/evidence/step-4a-f3-remediation-v2/scoped-refusal-cases.cjs"
+      ]
+    },
+    "scoped-refusal-browser": {
+      "startedAt": "2026-12-11T21:01:18.778245+05:30",
+      "finishedAt": "2026-12-11T21:02:23.747933+05:30",
+      "command": [
+        "node",
+        "docs\\evidence\\step-4a-f3-remediation-v2\\scoped-refusal-browser.cjs"
+      ],
+      "exit": 0,
+      "counts": {
+        "tests": 9,
+        "pass": 9,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "log": {
+        "path": "docs/evidence/step-4a-f3-remediation-v2/scoped-refusal-browser.log",
+        "sha256": "272bfc276891a1a65f1002b2b9ea3746791562e9e5ca699cb6ba69ca70bd4e14"
+      },
+      "sha256": "272bfc276891a1a65f1002b2b9ea3746791562e9e5ca699cb6ba69ca70bd4e14",
+      "fingerprints": "docs/evidence/step-4a-f3-remediation-v2/scoped-refusal-browser.inputs.sha256",
+      "fingerprintSha256": "cf2693ec632a4170c7f0816592ed4f81754ecbd252951d0ea4e0831f1311eecd",
+      "guardListenersAfter": [],
+      "ownerListenersBefore": [],
+      "ownerListenersAfter": [],
+      "inputs": {
+        "path": "docs/evidence/step-4a-f3-remediation-v2/scoped-refusal-browser.inputs.sha256",
+        "sha256": "cf2693ec632a4170c7f0816592ed4f81754ecbd252951d0ea4e0831f1311eecd"
+      },
+      "checkpoint": {
+        "path": "docs/evidence/step-4a-f3-remediation-v2/scoped-refusal-browser.json",
+        "sha256": "102e17ef3a4992daa18241df1f1a0d057a21cf1b8a1f26d85a6417f3fc35d1fd"
+      },
+      "fingerprintDifferencesToClosingTree": []
+    },
+    "socket": {
+      "startedAt": "2026-12-11T20:54:43.648410+05:30",
+      "finishedAt": "2026-12-11T20:56:13.018948+05:30",
+      "cwd": "backend",
+      "command": [
+        "node",
+        "scripts/run-emulator.cjs",
+        "--socket"
+      ],
+      "firestore": "127.0.0.1:18085",
+      "exit": 0,
+      "counts": {
+        "tests": 39,
+        "pass": 39,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "log": {
+        "path": "docs/evidence/step-4a-f3-remediation-v2/socket.log",
+        "sha256": "0ea452fb189b2b6c872526de2a6f31b7af76572607ced96fa7fdb5e454103252"
+      },
+      "logSha256": "0ea452fb189b2b6c872526de2a6f31b7af76572607ced96fa7fdb5e454103252",
+      "inputs": {
+        "path": "docs/evidence/step-4a-f3-remediation-v2/socket.inputs.sha256",
+        "sha256": "8f94ca26643796d81a577b17df9837cbd98869b1aff39ebc5f8f1a5360c1ef36"
+      },
+      "inputsSha256": "8f94ca26643796d81a577b17df9837cbd98869b1aff39ebc5f8f1a5360c1ef36",
+      "isolatedListenersAfter": [],
+      "checkpoint": {
+        "path": "docs/evidence/step-4a-f3-remediation-v2/socket.json",
+        "sha256": "cfbbc399d50773fc12e9bcde70880cd38df302efb70730b9c8e176ec7fc90105"
+      },
+      "fingerprintDifferencesToClosingTree": [
+        "P0_ROUTE_EVENT_INVENTORY.md",
+        "docs/route-event-inventory.json"
+      ]
+    },
+    "unit-pre-inventory": {
+      "startedAt": "2026-12-11T20:54:39.303777+05:30",
+      "finishedAt": "2026-12-11T20:54:53.998050+05:30",
+      "cwd": "backend",
+      "command": [
+        "node",
+        "scripts/run-tests.cjs"
+      ],
+      "firestore": null,
+      "exit": 1,
+      "counts": {
+        "tests": 72,
+        "pass": 71,
+        "fail": 1,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "log": {
+        "path": "docs/evidence/step-4a-f3-remediation-v2/unit-pre-inventory.log",
+        "sha256": "abb3c82ba0337f8444409205047569e38884d74df3448d7e36a27a4da924be2b"
+      },
+      "logSha256": "abb3c82ba0337f8444409205047569e38884d74df3448d7e36a27a4da924be2b",
+      "inputs": {
+        "path": "docs/evidence/step-4a-f3-remediation-v2/unit-pre-inventory.inputs.sha256",
+        "sha256": "8f94ca26643796d81a577b17df9837cbd98869b1aff39ebc5f8f1a5360c1ef36"
+      },
+      "inputsSha256": "8f94ca26643796d81a577b17df9837cbd98869b1aff39ebc5f8f1a5360c1ef36",
+      "isolatedListenersAfter": [],
+      "checkpoint": {
+        "path": "docs/evidence/step-4a-f3-remediation-v2/unit-pre-inventory.json",
+        "sha256": "8a80331dc2ac77157afbdf381448a2b686f8e10d123cd90d9de22be8b84cda6b"
+      },
+      "fingerprintDifferencesToClosingTree": [
+        "P0_ROUTE_EVENT_INVENTORY.md",
+        "docs/route-event-inventory.json"
+      ]
+    },
+    "unit": {
+      "startedAt": "2026-12-11T20:57:19.567149+05:30",
+      "finishedAt": "2026-12-11T20:57:36.067171+05:30",
+      "cwd": "backend",
+      "command": [
+        "node",
+        "scripts/run-tests.cjs"
+      ],
+      "firestore": null,
+      "exit": 0,
+      "counts": {
+        "tests": 72,
+        "pass": 72,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "log": {
+        "path": "docs/evidence/step-4a-f3-remediation-v2/unit.log",
+        "sha256": "f2e148e4a436dce36e214fc4941d00e724294e5ff6b217820a2d3cb9f9e9523b"
+      },
+      "logSha256": "f2e148e4a436dce36e214fc4941d00e724294e5ff6b217820a2d3cb9f9e9523b",
+      "inputs": {
+        "path": "docs/evidence/step-4a-f3-remediation-v2/unit.inputs.sha256",
+        "sha256": "ec16c80a738ac2a01d7846bdfbfc32e1997808605c004878842362433167946f"
+      },
+      "inputsSha256": "ec16c80a738ac2a01d7846bdfbfc32e1997808605c004878842362433167946f",
+      "isolatedListenersAfter": [],
+      "checkpoint": {
+        "path": "docs/evidence/step-4a-f3-remediation-v2/unit.json",
+        "sha256": "e98e9b53aa1a26ab4cd6b5df8f303ac95b93b01ac62be320e584d69533451e9c"
+      },
+      "fingerprintDifferencesToClosingTree": []
+    }
+  },
+  "pending": [],
+  "nonpassing": [],
+  "recoveryMilliseconds": [
+    {
+      "application": "kitchen",
+      "scenario": "handshake",
+      "milliseconds": 2534
+    },
+    {
+      "application": "staff-dashboard",
+      "scenario": "handshake",
+      "milliseconds": 2013
+    },
+    {
+      "application": "kitchen",
+      "scenario": "auth-http",
+      "milliseconds": 2691
+    },
+    {
+      "application": "kitchen",
+      "scenario": "server-http",
+      "milliseconds": 4777
+    },
+    {
+      "application": "staff-dashboard",
+      "scenario": "room",
+      "milliseconds": 2562
+    },
+    {
+      "application": "staff-dashboard",
+      "scenario": "revalidation",
+      "milliseconds": 2654
+    }
+  ],
+  "historicalBackendEvidence": {
+    "unit": {
+      "priorPass": 72,
+      "exit": 0,
+      "inputs": {
+        "path": "docs/evidence/step-4a-f3-independent-acceptance/unit.inputs.sha256",
+        "sha256": "0f958ff6ef240c066cc84f88142503dbb62d41d7984ad0b1dd4d2ec5af912608"
+      },
+      "mismatchesAgainstV2": [
+        "P0_ROUTE_EVENT_INVENTORY.md",
+        "backend/security-realtime.js",
+        "backend/test/socket-security.test.cjs",
+        "docs/route-event-inventory.json",
+        "frontend/src/utils/secureSocket.ts",
+        "frontend/test/security-transport.test.cjs"
+      ],
+      "disposition": "Comparison only. Backend runtime change invalidated prior acceptance evidence for affected behavior."
+    },
+    "full": {
+      "priorPass": 406,
+      "exit": 0,
+      "inputs": {
+        "path": "docs/evidence/step-4a-f3-independent-acceptance/full.inputs.sha256",
+        "sha256": "0f958ff6ef240c066cc84f88142503dbb62d41d7984ad0b1dd4d2ec5af912608"
+      },
+      "mismatchesAgainstV2": [
+        "P0_ROUTE_EVENT_INVENTORY.md",
+        "backend/security-realtime.js",
+        "backend/test/socket-security.test.cjs",
+        "docs/route-event-inventory.json",
+        "frontend/src/utils/secureSocket.ts",
+        "frontend/test/security-transport.test.cjs"
+      ],
+      "disposition": "Comparison only. Backend runtime change invalidated prior acceptance evidence for affected behavior."
+    }
+  },
+  "historicalIndependentEvidence": {
+    "path": "docs/evidence/step-4a-f3-independent-reacceptance-v1/verification.json",
+    "sha256": "f903700e0531f542bdd7409ae107707edaded4b3a73686adb1b231889a080b5b"
+  },
+  "scopeMatrix": {
+    "path": "docs/evidence/step-4a-f3-remediation-v2/error-disposition.md",
+    "sha256": "a6a4cd5034ee85d0922bce2da1dc90a34a18a2d946cf3171b4e6480e71f12eb9"
+  },
+  "shutdown": {
+    "observedAt": "2026-12-11T21:12:04.001+05:30",
+    "reviewPorts": [
+      18085,
+      19150,
+      14400,
+      14500,
+      28085,
+      29150,
+      24400,
+      24500,
+      38085,
+      39150,
+      34400,
+      34500
+    ],
+    "reviewListeners": [],
+    "matchingGuardedProcesses": [],
+    "inspectedProcessCount": 21,
+    "ownerListeners": [],
+    "checks": [
+      "netstat -ano -p tcp",
+      "Get-CimInstance Win32_Process, scoped match and recorded names/PIDs only"
+    ]
+  },
+  "historicalFixtureLimits": {
+    "notificationDock": "The original cooked-item event arrived, but its automatic dock collapse outlasted the visual wait. The unchanged previous rerun and the V2 run passed.",
+    "offlinePoll": "The original historical fixture required an Offline UI sample despite a 10-second poll. The unchanged six-path fixture verifies absence in the authoritative API and requires eventual correct rendering."
+  },
+  "v2FixtureCorrections": {
+    "scoped-refusal-browser-attempt1": "The disposable QR menu did not contain a category and the test stopped before exercising refusals.",
+    "scoped-refusal-browser-attempt2": "A one-socket assumption was incorrect for the Admin home and notification consumers. The final test records the original count, instance and disconnect counters before sending commands, and requires them to remain unchanged.",
+    "build-sandbox-attempt": "esbuild could not read a parent directory in the sandbox. The normal five-entry build and verification passed with approved directory read access.",
+    "unit-pre-inventory": "The baseline checks found stale generated line references. Regeneration and the fresh full unit suite passed."
+  },
+  "screenshots": [
+    {
+      "path": "docs/evidence/step-4a-f3-remediation-v2/screenshots/five-app-browser/f1-admin-alias.png",
+      "sha256": "cb682bdb39e1233a50e4730256a9f8b94adf5df88170cfad5e35d37eac187831"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-remediation-v2/screenshots/five-app-browser/f1-kitchen-alias.png",
+      "sha256": "71d4a3115a2da8d0495db22a28d21320036aa4ea1c72753431f46f5c6454d3cc"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-remediation-v2/screenshots/five-app-browser/f1-platform-alias.png",
+      "sha256": "82afb0047ba5a4488554d6fbf731741ca763ffe983ad7113cb8a6835aadae887"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-remediation-v2/screenshots/five-app-browser/f1-staff-dashboard-alias.png",
+      "sha256": "ace7492b13b4e37a4fad045b85f3e04af1d96b1793d9001a0ed4f6304706ac4c"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-remediation-v2/screenshots/green-conflict-browser/f1-kitchen-alias.png",
+      "sha256": "c450c41e6a3e7ff019af370ecfc345977a10b73490f13d69ac4965c4f37627ac"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-remediation-v2/screenshots/presence-browser/presence-both.png",
+      "sha256": "8417e461fc44380cae74c2725b9045305c06bbd459a69fb191def7f4cbc1cbbb"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-remediation-v2/screenshots/presence-browser/presence-unavailable.png",
+      "sha256": "4f3e3473d943fb94ccfe5e0d42622cf88c920ede3ff08c2561189dae266e7054"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-remediation-v2/screenshots/recovery-browser/kitchen-auth-http-recovered.png",
+      "sha256": "82adaac73c6bdb649c530fb7583d45f3d4ebcea8477063bcc6b3dd0650e03257"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-remediation-v2/screenshots/recovery-browser/kitchen-handshake-recovered.png",
+      "sha256": "82adaac73c6bdb649c530fb7583d45f3d4ebcea8477063bcc6b3dd0650e03257"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-remediation-v2/screenshots/recovery-browser/kitchen-server-http-recovered.png",
+      "sha256": "82adaac73c6bdb649c530fb7583d45f3d4ebcea8477063bcc6b3dd0650e03257"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-remediation-v2/screenshots/recovery-browser/staff-dashboard-handshake-recovered.png",
+      "sha256": "82adaac73c6bdb649c530fb7583d45f3d4ebcea8477063bcc6b3dd0650e03257"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-remediation-v2/screenshots/recovery-browser/staff-dashboard-revalidation-recovered.png",
+      "sha256": "82adaac73c6bdb649c530fb7583d45f3d4ebcea8477063bcc6b3dd0650e03257"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-remediation-v2/screenshots/recovery-browser/staff-dashboard-room-recovered.png",
+      "sha256": "82adaac73c6bdb649c530fb7583d45f3d4ebcea8477063bcc6b3dd0650e03257"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-remediation-v2/screenshots/red-conflict-browser/authorized-command-conflict-kitchen-offline.png",
+      "sha256": "90339467d53cfbc9387dd60345c17006025b1b3a3381f157bac98224b580bfcd"
+    },
+    {
+      "path": "docs/evidence/step-4a-f3-remediation-v2/screenshots/scoped-refusal-browser/combined-presence-after-scoped-refusals.png",
+      "sha256": "534874730db5e1a66ef1a5b7306a324d1d2720c41a9ae5f9819971e6d7bb1fcb"
+    }
+  ]
+}

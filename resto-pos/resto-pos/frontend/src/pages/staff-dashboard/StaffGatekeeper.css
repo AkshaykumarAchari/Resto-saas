@@ -1,0 +1,205 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap');
+
+:root {
+  --surface-container-lowest: #ffffff;
+  --surface-container: #eeedf4;
+  --surface-variant: #e3e1e9;
+  --on-surface: #1a1b21;
+  --on-surface-variant: #444651;
+  --outline-variant: #c5c5d3;
+  --primary-container: #1e3a8a;
+  --primary-fixed: #dce1ff;
+  --primary-fixed-dim: #b6c4ff;
+  --on-primary-fixed: #00164e;
+  --error: #ba1a1a;
+  
+  --shadow-level-1: 0px 1px 3px rgba(0,0,0,0.05);
+}
+
+.staff-login-wrapper {
+  background-color: var(--surface-container);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: var(--on-surface);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.staff-login-main {
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 10;
+}
+
+.staff-login-card {
+  background-color: var(--surface-container-lowest);
+  border: 1px solid var(--outline-variant);
+  border-radius: 12px;
+  box-shadow: var(--shadow-level-1);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.staff-login-icon-container {
+  height: 56px;
+  width: 56px;
+  background-color: rgba(220, 225, 255, 0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary-container);
+  margin-bottom: 16px;
+  border: 1px solid rgba(220, 225, 255, 0.3);
+}
+
+.staff-login-icon {
+  font-size: 28px;
+}
+
+.staff-login-title {
+  font-size: 20px;
+  line-height: 28px;
+  letter-spacing: -0.01em;
+  font-weight: 600;
+  color: var(--on-surface);
+  margin-top: 0;
+  margin-bottom: 4px;
+}
+
+.staff-login-subtitle {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 400;
+  color: var(--on-surface-variant);
+  text-align: center;
+  margin-top: 0;
+  margin-bottom: 32px;
+}
+
+.staff-login-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.staff-login-input-group {
+  position: relative;
+}
+
+.staff-login-legacy {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--on-surface);
+  font-size: 13px;
+}
+
+.staff-login-input-group label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.staff-login-input {
+  width: 100%;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 8px;
+  border: 1px solid var(--outline-variant);
+  background-color: var(--surface-container-lowest);
+  color: var(--on-surface);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  transition: all 0.2s;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.staff-login-input::placeholder {
+  color: rgba(68, 70, 81, 0.6);
+}
+
+.staff-login-input:focus {
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+  border-color: #3B82F6;
+}
+
+.staff-login-error {
+  color: var(--error);
+  font-size: 13px;
+  text-align: center;
+  margin-top: -4px;
+  margin-bottom: 0px;
+}
+
+.staff-login-btn {
+  margin-top: 8px;
+  width: 100%;
+  height: 40px;
+  background-color: var(--primary-container);
+  color: var(--surface-container-lowest);
+  border-radius: 8px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.staff-login-btn:hover {
+  opacity: 0.9;
+}
+
+.staff-login-btn:active {
+  transform: scale(0.98);
+}
+
+.staff-login-trust-badge {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--surface-variant);
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: var(--on-surface-variant);
+  opacity: 0.7;
+}
+
+.staff-login-trust-badge-icon {
+  font-size: 14px;
+}
+
+.staff-login-trust-badge-text {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+}

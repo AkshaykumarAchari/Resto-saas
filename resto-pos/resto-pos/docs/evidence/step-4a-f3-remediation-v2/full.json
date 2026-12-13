@@ -1,0 +1,23 @@
+{
+  "startedAt": "2026-12-11T20:56:13.333037+05:30",
+  "finishedAt": "2026-12-11T21:11:36.304283+05:30",
+  "cwd": "backend",
+  "command": [
+    "node",
+    "scripts/run-emulator.cjs"
+  ],
+  "firestore": "127.0.0.1:18085",
+  "exit": 0,
+  "counts": {
+    "tests": 407,
+    "pass": 407,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "log": "docs/evidence/step-4a-f3-remediation-v2/full.log",
+  "logSha256": "7e89b9eece72edecb59dc71ba192a4a3fc09ae884b5966f2b1fc399e4c79786a",
+  "inputs": "docs/evidence/step-4a-f3-remediation-v2/full.inputs.sha256",
+  "inputsSha256": "8f94ca26643796d81a577b17df9837cbd98869b1aff39ebc5f8f1a5360c1ef36",
+  "isolatedListenersAfter": []
+}

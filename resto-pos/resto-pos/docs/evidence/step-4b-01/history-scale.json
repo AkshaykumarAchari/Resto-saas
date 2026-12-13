@@ -1,0 +1,37 @@
+{
+  "start": "2026-12-12T17:02:55.797973+05:30",
+  "end": "2026-12-12T17:04:04.050606+05:30",
+  "command": [
+    "node",
+    "docs/evidence/step-4b-01/scale-lane.cjs"
+  ],
+  "cwd": ".",
+  "exit": 0,
+  "firestore": "127.0.0.1:58085",
+  "listenersAfter": [],
+  "counts": {},
+  "metrics": {
+    "warm": {
+      "records": 2400,
+      "unknown": 122,
+      "requests": 194,
+      "documentReads": 4800,
+      "queries": 195,
+      "maxBytes": 5690,
+      "elapsedMilliseconds": 38121
+    },
+    "cold": {
+      "visitedRecords": 2400,
+      "returned": 15,
+      "requests": 34,
+      "documentReads": 2415,
+      "queries": 35,
+      "maxBytes": 5708,
+      "elapsedMilliseconds": 6604
+    }
+  },
+  "inputs": "docs/evidence/step-4b-01/history-scale.inputs.sha256",
+  "inputsSha256": "88312fe3612e5e0dc0bde213b8b07a4f5810ee3f4b25652f94a824f277d59ef5",
+  "log": "docs/evidence/step-4b-01/history-scale.log",
+  "logSha256": "cb1fe0b1ea7807dbd503ee2816a2d75d5f26c31c9e4fbf9a0ae84381db1778c1"
+}

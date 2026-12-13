@@ -1,0 +1,4 @@
+interface:
+  display_name: "Reztro KDS Development"
+  short_description: "Plan and verify Reztro Kitchen Display changes"
+  default_prompt: "Use $reztro-kds-development to review an authorized Reztro KDS change and its acceptance evidence."

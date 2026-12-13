@@ -1,0 +1,30 @@
+{
+  "observedAt": "2026-12-12T10:16:27.700503+05:30",
+  "candidateMatches": 882,
+  "protectedMatches": 51,
+  "priorInherited": 752,
+  "unchangedInherited": 750,
+  "changedInherited": [
+    "frontend/src/utils/secureSocket.ts",
+    "frontend/test/security-transport.test.cjs"
+  ],
+  "addedEntries": 130,
+  "missingInherited": 0,
+  "manifestSha256": "cf501b1fee610f577e5e68a5e9bc4bbcdd8d8ce057dfeb2c7b651cbaaeae9b6d",
+  "closingSourceSha256": "9e10ebbaa8879e0d61a72d59c5903d457648513ae0bb5a8208860a5bfceed503",
+  "protectedManifestSha256": "bb1faf5101a261a9efc2a9644b645ee1d08f7547684b194fd13f9dc90dc2df42",
+  "previousTransportAssertionsByteIdentical": true,
+  "runtimeFingerprints": {
+    "frontend/src/utils/secureSocket.ts": "86dc97bfeec66f9a4b2aba19a3c0d6d54f668422560eda0f1d555c8e1e9081b3",
+    "frontend/test/security-transport.test.cjs": "626a674065819c471f292c6c84ef767607c48b2463e69667f525dc4f3934f2a1",
+    "backend/security-realtime.js": "356f1ea9f8f0639aeb7ed970e5077f137a2a74c651388cacd7b672e26eee445f"
+  },
+  "guardedListenersBefore": [],
+  "ownerListenersBefore": [
+    "TCP    0.0.0.0:5173           0.0.0.0:0              LISTENING       34548",
+    "TCP    127.0.0.1:5000         0.0.0.0:0              LISTENING       32924",
+    "TCP    127.0.0.1:8085         0.0.0.0:0              LISTENING       8656",
+    "TCP    127.0.0.1:9150         0.0.0.0:0              LISTENING       8656"
+  ],
+  "node": "v26.13.1"
+}

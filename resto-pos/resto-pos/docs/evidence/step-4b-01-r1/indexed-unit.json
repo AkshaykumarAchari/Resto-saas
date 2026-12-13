@@ -1,0 +1,24 @@
+{
+  "start": "2026-12-12T18:15:57.274746+05:30",
+  "end": "2026-12-12T18:15:59.312872+05:30",
+  "cwd": "backend",
+  "command": [
+    "node",
+    "--test",
+    "test/kitchen-history-index.test.cjs"
+  ],
+  "exit": 0,
+  "firestore": null,
+  "listenersAfter": [],
+  "counts": {
+    "tests": 4,
+    "pass": 4,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "log": "docs/evidence/step-4b-01-r1/indexed-unit.log",
+  "logSha256": "b1dec03b63203c02afedde927c36832ea14ca22162ee1ec0d081ef5e6ef7d138",
+  "inputs": "docs/evidence/step-4b-01-r1/indexed-unit.inputs.sha256",
+  "inputsSha256": "30a7913826eb76ba14804d3b42e928bafadbbd535d816bec7698f546be432bf6"
+}

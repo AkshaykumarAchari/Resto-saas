@@ -1,0 +1,24 @@
+{
+  "startedAt": "2026-12-12T10:53:53.899084+05:30",
+  "finishedAt": "2026-12-12T10:54:03.542692+05:30",
+  "cwd": "frontend",
+  "command": [
+    "cmd.exe",
+    "/d",
+    "/c",
+    "npm.cmd",
+    "test"
+  ],
+  "exit": 0,
+  "counts": {
+    "tests": 123,
+    "pass": 123,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "log": "docs/evidence/step-4b-00/frontend.log",
+  "logSha256": "a4f3b6b9f9ebb515eaa7f04a8512aad948ebed94685e710c4fa6ffd24a256b2f",
+  "inputs": "docs/evidence/step-4b-00/frontend.inputs.sha256",
+  "inputsSha256": "24a80f296f4e1c28be9f1aac0b334db096eeaa2343c20eedc781d975c86379d5"
+}

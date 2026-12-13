@@ -1,0 +1,31 @@
+{
+  "checkedAt": "2026-12-12T18:07:38.877811+05:30",
+  "head": "b863cade9876afa44799d187cba23b382702bbf2",
+  "candidate": {
+    "matched": 910,
+    "sha256": "af10f685d66def96ba21d5e37762f189cd6e6951a963817e3161dd75364cc7de"
+  },
+  "baseline": {
+    "matchedUnchanged": 873,
+    "entries": 882,
+    "sha256": "cf501b1fee610f577e5e68a5e9bc4bbcdd8d8ce057dfeb2c7b651cbaaeae9b6d"
+  },
+  "protected": {
+    "matched": 51,
+    "sha256": "bb1faf5101a261a9efc2a9644b645ee1d08f7547684b194fd13f9dc90dc2df42"
+  },
+  "priorLedgers": {
+    "docs/evidence/step-4b-01/verification.json": "d4748144032ec0d453ffbe27ff51944d9753f7d916f22d8de5e9b724bbaf134a",
+    "docs/evidence/step-4b-01-independent-review/verification.json": "d139508ae3b930fdf623a99aa5cd430c1fd9647645d8bdc5979836fd2863475e"
+  },
+  "locks": {
+    "backend/package-lock.json": "40f369c21a55cea3ebeb436ccb00b4e897fdcc4e621e8efa4ff175c25cc8a3bc",
+    "frontend/package-lock.json": "4e3a6e74dbbff3ef43228caff4021ddb7a1a1175dc5eab1a9e9c6a8f2071dca0"
+  },
+  "ownerListeners": [
+    "TCP    0.0.0.0:5173           0.0.0.0:0              LISTENING       34548",
+    "TCP    127.0.0.1:5000         0.0.0.0:0              LISTENING       32924",
+    "TCP    127.0.0.1:8085         0.0.0.0:0              LISTENING       8656",
+    "TCP    127.0.0.1:9150         0.0.0.0:0              LISTENING       8656"
+  ]
+}
